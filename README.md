@@ -131,6 +131,12 @@ My personal projects are how I stay curious and keep learning.
 - Website: https://benoitmignault.ca
 - GitHub: https://github.com/benoitmignault
 
+**My web projects — the 2.0 versions:**
+
+- [Golf League Montérégie](https://golf.benoitmignault.ca/league-monteregie/) — my golf league site
+- [Poker Tournament Timer (2.0)](https://poker.benoitmignault.ca/timer-poker/) — timer for our Friday poker tournaments
+- [Poker Night Stats (2.0)](https://poker.benoitmignault.ca/stats-poker/) — statistics from our Friday poker nights, tracked since 2011
+
 ---
 
 *Puzzle texts and inputs belong to Advent of Code (Eric Wastl). This repository only contains my own solutions and notes — puzzle inputs are not committed.*
