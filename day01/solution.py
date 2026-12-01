@@ -95,8 +95,46 @@ def parse(data):
         Remplacer le ``return 0`` par le vrai calcul du jour.
 """
 def part1(lines) -> int:
-    # TODO
-    return 0
+    
+    # Création d'un dictionnaire pour compter les occurrences de chaque nombre
+    occurrences = {}
+    
+    for nombre in lines:
+        
+        # On compte combien de fois chaque nombre apparaît dans la liste
+        if nombre in occurrences:
+            occurrences[nombre] += 1
+        else:                        
+            # On ajoute le nombre au dictionnaire avec une occurrence initiale de 1
+            occurrences[nombre] = 1
+            
+    # On trie les occurrences par fréquence décroissante  
+    occurrences = sorted(occurrences.items(), key=par_frequence, reverse=True)
+    
+    # On multiplie les 3 nombres les plus fréquents pour obtenir la réponse finale
+    top_three_product = 0
+    if len(occurrences) >= 3:
+        top_three_product = occurrences[0][0] * occurrences[1][0] * occurrences[2][0]    
+    
+    return top_three_product if len(occurrences) >= 3 else 0
+
+
+"""
+    Retourne la fréquence contenue dans une paire (ID, fréquence).
+
+    Cette fonction sert de critère de tri pour sorted() : elle dit
+    à sorted() quelle valeur regarder pour comparer les paires.
+
+    Paramètres :
+        paire (tuple) : Une paire clé-valeur provenant du dictionnaire
+                        des comptes, ex. : (57, 6), où 57 est l'ID
+                        et 6 est son nombre d'apparitions.
+
+    Retour :
+        int : La fréquence, soit le deuxième élément de la paire.
+    """
+def par_frequence(paire):
+    return paire[1]
 
 
 """
