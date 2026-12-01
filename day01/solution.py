@@ -109,14 +109,14 @@ def part1(lines) -> int:
             occurrences[nombre] = 1
             
     # On trie les occurrences par fréquence décroissante  
-    occurrences = sorted(occurrences.items(), key=par_frequence, reverse=True)
+    occurrences_sorted = sorted(occurrences.items(), key=par_frequence, reverse=True)
     
     # On multiplie les 3 nombres les plus fréquents pour obtenir la réponse finale
     top_three_product = 0
-    if len(occurrences) >= 3:
+    if len(occurrences_sorted) >= 3:
         
         # [0] est le nombre, [1] est la fréquence
-        top_three_product = occurrences[0][0] * occurrences[1][0] * occurrences[2][0]    
+        top_three_product = occurrences_sorted[0][0] * occurrences_sorted[1][0] * occurrences_sorted[2][0]    
     
     return top_three_product
 
