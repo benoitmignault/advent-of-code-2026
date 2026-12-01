@@ -126,13 +126,19 @@ def part2(lines) -> int:
         None : Cette fonction ne retourne rien, elle affiche.
     """
 def main():
+    # --- Étape 1 (active) : l'exemple, partie 1 ---
     example = parse(read_input("example.txt"))
     print("Example - Part 1:", part1(example))
+
+    # --- Étape 2 : le vrai input, partie 1 ---
+    # data = parse(read_input("input.txt"))
+    # print("Part 1:", part1(data))
+
+    # --- Étape 3 : l'exemple, partie 2 ---
     # print("Example - Part 2:", part2(example))
 
-    data = parse(read_input("input.txt"))
-    print("Part 1:", part1(data))
-    print("Part 2:", part2(data))
+    # --- Étape 4 : le vrai input, partie 2 ---
+    # print("Part 2:", part2(data))
 
 
 # Cette condition signifie : « roule main() seulement si on lance
