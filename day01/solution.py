@@ -114,9 +114,11 @@ def part1(lines) -> int:
     # On multiplie les 3 nombres les plus fréquents pour obtenir la réponse finale
     top_three_product = 0
     if len(occurrences) >= 3:
+        
+        # [0] est le nombre, [1] est la fréquence
         top_three_product = occurrences[0][0] * occurrences[1][0] * occurrences[2][0]    
     
-    return top_three_product if len(occurrences) >= 3 else 0
+    return top_three_product
 
 
 """
