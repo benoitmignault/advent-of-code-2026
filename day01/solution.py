@@ -60,17 +60,30 @@ def read_input(filename: str) -> str:
         >>> parse("ligne 1\\nligne 2")
         ['ligne 1', 'ligne 2']
 """
-def parse(data: str):
-    return data.splitlines()
+def parse(data):
+    
+    # Pour l'exemple du jour 1, on veut une liste de nombres entiers.
+    nombres = []
+    
+    # On parcourt chaque ligne du texte, on convertit en int et on ajoute à la liste.
+    for ligne in data.splitlines(): 
+        
+        # On ignore les lignes vides (ex. : à la fin du fichier).
+        if ligne.strip() == "":
+            continue   
+            
+        nombres.append(int(ligne))
+        
+    return nombres
 
 
 """
     Résout la partie 1 du puzzle.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse().
-                            Ce sont soit les lignes de l'exemple,
-                            soit les lignes du vrai input : la
+        lines (list[int]) : Les données déjà parsées par parse().
+                            Ce sont soit les nombres de l'exemple,
+                            soit les nombres du vrai input : la
                             fonction ne fait aucune différence.
 
     Retour :
