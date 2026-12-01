@@ -21,6 +21,26 @@ Python is not the language I use every day at work. I use it for personal projec
 
 I learn with AI tools (Muse, ChatGPT and GitHub Copilot), the same way I've described on my GitHub profile: as learning companions, not as a shortcut.
 
+**Before AI — the pre-ChatGPT reality**
+
+Learning like this is not new for me. Long before ChatGPT, I was
+already doing exactly this, for fun, on my own time.
+
+Back then, I built web projects in PHP just because I loved it.
+When I got stuck, my tools were Google and Stack Overflow —
+rest in peace — reading other people's questions, answers and
+examples until it finally clicked. It worked, but it could take
+hours to find the one explanation that actually made sense to me.
+
+**What AI changes for me**
+
+AI doesn't replace that curiosity. It speeds it up.
+
+Instead of searching through ten pages hoping to find the right
+thread, I can now ask *why*, get an explanation adapted to my
+exact problem, and understand things faster — so I can get back
+to building.
+
 My rules for myself:
 
 1. **Try first.** Read the puzzle, work on the example by hand, and make a real attempt on my own.
