@@ -108,7 +108,7 @@ def part1(lines) -> int:
     du travail de part1(), sans le copier-coller au complet.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse(),
+        lines (list[int]) : Les données déjà parsées par parse(),
                             exactement comme pour part1().
 
     Retour :
@@ -141,11 +141,13 @@ def part2(lines) -> int:
 def main():
     # --- Étape 1 (active) : l'exemple, partie 1 ---
     example = parse(read_input("example.txt"))
+    print(example)
     print("Example - Part 1:", part1(example))
 
     # --- Étape 2 : le vrai input, partie 1 ---
-    # data = parse(read_input("input.txt"))
-    # print("Part 1:", part1(data))
+    data = parse(read_input("input.txt"))
+    print(data)
+    print("Part 1:", part1(data))
 
     # --- Étape 3 : l'exemple, partie 2 ---
     # print("Example - Part 2:", part2(example))
