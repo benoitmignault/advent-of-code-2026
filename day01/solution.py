@@ -60,17 +60,30 @@ def read_input(filename: str) -> str:
         >>> parse("ligne 1\\nligne 2")
         ['ligne 1', 'ligne 2']
 """
-def parse(data: str):
-    return data.splitlines()
+def parse(data):
+    
+    # Pour l'exemple du jour 1, on veut une liste de nombres entiers.
+    nombres = []
+    
+    # On parcourt chaque ligne du texte, on convertit en int et on ajoute à la liste.
+    for ligne in data.splitlines(): 
+        
+        # On ignore les lignes vides (ex. : à la fin du fichier).
+        if ligne.strip() == "":
+            continue   
+            
+        nombres.append(int(ligne))
+        
+    return nombres
 
 
 """
     Résout la partie 1 du puzzle.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse().
-                            Ce sont soit les lignes de l'exemple,
-                            soit les lignes du vrai input : la
+        lines (list[int]) : Les données déjà parsées par parse().
+                            Ce sont soit les nombres de l'exemple,
+                            soit les nombres du vrai input : la
                             fonction ne fait aucune différence.
 
     Retour :
@@ -82,8 +95,48 @@ def parse(data: str):
         Remplacer le ``return 0`` par le vrai calcul du jour.
 """
 def part1(lines) -> int:
-    # TODO
-    return 0
+    
+    # Création d'un dictionnaire pour compter les occurrences de chaque nombre
+    occurrences = {}
+    
+    for nombre in lines:
+        
+        # On compte combien de fois chaque nombre apparaît dans la liste
+        if nombre in occurrences:
+            occurrences[nombre] += 1
+        else:                        
+            # On ajoute le nombre au dictionnaire avec une occurrence initiale de 1
+            occurrences[nombre] = 1
+            
+    # On trie les occurrences par fréquence décroissante  
+    occurrences_sorted = sorted(occurrences.items(), key=par_frequence, reverse=True)
+    
+    # On multiplie les 3 nombres les plus fréquents pour obtenir la réponse finale
+    top_three_product = 0
+    if len(occurrences_sorted) >= 3:
+        
+        # [0] est le nombre, [1] est la fréquence
+        top_three_product = occurrences_sorted[0][0] * occurrences_sorted[1][0] * occurrences_sorted[2][0]    
+    
+    return top_three_product
+
+
+"""
+    Retourne la fréquence contenue dans une paire (ID, fréquence).
+
+    Cette fonction sert de critère de tri pour sorted() : elle dit
+    à sorted() quelle valeur regarder pour comparer les paires.
+
+    Paramètres :
+        paire (tuple) : Une paire clé-valeur provenant du dictionnaire
+                        des comptes, ex. : (57, 6), où 57 est l'ID
+                        et 6 est son nombre d'apparitions.
+
+    Retour :
+        int : La fréquence, soit le deuxième élément de la paire.
+    """
+def par_frequence(paire):
+    return paire[1]
 
 
 """
@@ -95,7 +148,7 @@ def part1(lines) -> int:
     du travail de part1(), sans le copier-coller au complet.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse(),
+        lines (list[int]) : Les données déjà parsées par parse(),
                             exactement comme pour part1().
 
     Retour :
@@ -105,8 +158,29 @@ def part1(lines) -> int:
         Remplacer le ``return 0`` par le vrai calcul du jour.
 """
 def part2(lines) -> int:
-    # TODO
-    return 0
+    # Création d'un dictionnaire pour compter les occurrences de chaque nombre
+    occurrences = {}
+    
+    for nombre in lines:
+        
+        # On compte combien de fois chaque nombre apparaît dans la liste
+        if nombre in occurrences:
+            occurrences[nombre] += 1
+        else:                        
+            # On ajoute le nombre au dictionnaire avec une occurrence initiale de 1
+            occurrences[nombre] = 1
+            
+    # On trie les occurrences par fréquence croissante  
+    occurrences_sorted = sorted(occurrences.items(), key=par_frequence)
+    
+    # On multiplie les 3 nombres les moins fréquents pour obtenir la réponse finale
+    bottom_three_product = 0
+    if len(occurrences_sorted) >= 3:
+        
+        # [0] est le nombre, [1] est la fréquence
+        bottom_three_product = occurrences_sorted[0][0] * occurrences_sorted[1][0] * occurrences_sorted[2][0]    
+    
+    return bottom_three_product
 
 
 """
@@ -126,19 +200,26 @@ def part2(lines) -> int:
         None : Cette fonction ne retourne rien, elle affiche.
     """
 def main():
-    # --- Étape 1 (active) : l'exemple, partie 1 ---
+    
+    # Étape 0 : Récupération de l'exemple et du vrai input, déjà parsés
     example = parse(read_input("example.txt"))
+    data = parse(read_input("input.txt"))
+    
+    # --- Étape 1 (active) : l'exemple, partie 1 ---
+    print(example)
     print("Example - Part 1:", part1(example))
 
     # --- Étape 2 : le vrai input, partie 1 ---
-    # data = parse(read_input("input.txt"))
-    # print("Part 1:", part1(data))
+    print(data)
+    print("Part 1:", part1(data))
 
     # --- Étape 3 : l'exemple, partie 2 ---
-    # print("Example - Part 2:", part2(example))
+    print(example)
+    print("Example - Part 2:", part2(example))
 
-    # --- Étape 4 : le vrai input, partie 2 ---
-    # print("Part 2:", part2(data))
+    # --- Étape 4 : le vrai input, partie 2 ---    
+    print(data)
+    print("Part 2:", part2(data))
 
 
 # Cette condition signifie : « roule main() seulement si on lance

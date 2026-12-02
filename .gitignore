@@ -1,5 +1,6 @@
 # Advent of Code personal inputs - do not publish
 **/input.txt
+**/enonce*.html
 .env
 .aoc_session
 
