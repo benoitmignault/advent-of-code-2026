@@ -60,7 +60,7 @@ def read_input(filename: str) -> str:
         >>> parse("ligne 1\\nligne 2")
         ['ligne 1', 'ligne 2']
 """
-def parse(data: str):
+def parse(data: str) -> list[str]:
     return data.splitlines()
 
 
