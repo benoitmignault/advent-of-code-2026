@@ -130,21 +130,20 @@ def main():
     # Étape 0 : Récupération de l'exemple et du vrai input, déjà parsés
     example = parse(read_input("example.txt"))
     data = parse(read_input("input.txt"))
+    print("Input : ", len(data), " lignes chargées")
     
     # --- Étape 1 (active) : l'exemple, partie 1 ---
     print(example)
     print("Example - Part 1:", part1(example))
 
     # --- Étape 2 : le vrai input, partie 1 ---
-    print(len(data))
     #print("Part 1:", part1(data))
 
     # --- Étape 3 : l'exemple, partie 2 ---
     #print(example)
     #print("Example - Part 2:", part2(example))
 
-    # --- Étape 4 : le vrai input, partie 2 ---    
-    print(len(data))
+    # --- Étape 4 : le vrai input, partie 2 ---
     #print("Part 2:", part2(data))
 
 
