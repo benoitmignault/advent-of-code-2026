@@ -46,19 +46,19 @@ def read_input(filename: str) -> str:
 """
     Transforme le texte brut en une structure facile à parcourir.
 
-    C'est ICI qu'on adapte le découpage selon le puzzle du jour :
-    par lignes (défaut), par nombres, par blocs séparés par une
-    ligne vide, en grille de caractères, etc.
+    Pour le Jour 1, chaque ligne du texte contient un nombre :
+    on convertit chaque ligne non vide en entier.
 
     Paramètres :
         data (str) : Le texte brut retourné par read_input().
 
     Retour :
-        list[str] : Une liste contenant une entrée par ligne du texte.
+        list[int] : Une liste contenant un entier par ligne non vide
+                    du texte, dans le même ordre que le fichier.
 
     Exemple :
-        >>> parse("ligne 1\\nligne 2")
-        ['ligne 1', 'ligne 2']
+        >>> parse("57\n57\n55")
+        [57, 57, 55]
 """
 def parse(data):
     
