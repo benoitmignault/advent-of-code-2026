@@ -142,8 +142,8 @@ def main():
     
     
     # --- Étape 1 (active) : l'exemple, partie 1 ---
-    #print(example)
-    #print("Example - Part 1:", part1(example))
+    print(example)
+    print("Example - Part 1:", part1(example))
 
     # --- Étape 2 : le vrai input, partie 1 ---
     #print(data)
