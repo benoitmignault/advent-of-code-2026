@@ -135,9 +135,11 @@ def main():
     # charge seulement s'il existe, sinon on continue avec l'exemple.
     if (BASE_DIR / "input.txt").exists():
         data = parse(read_input("input.txt"))
+        has_input = True
         print("Input : ", len(data), " lignes chargées")
     else:
         data = []
+        has_input = False
         print("Input : fichier input.txt absent, étapes 2 et 4 indisponibles")
     
     
@@ -146,16 +148,16 @@ def main():
     print("Example - Part 1:", part1(example))
 
     # --- Étape 2 : le vrai input, partie 1 ---
-    #print(data)
-    #print("Part 1:", part1(data))
+    #if has_input:
+        #print("Part 1:", part1(data))
 
     # --- Étape 3 : l'exemple, partie 2 ---
     #print(example)
     #print("Example - Part 2:", part2(example))
 
     # --- Étape 4 : le vrai input, partie 2 ---    
-    #print(data)
-    #print("Part 2:", part2(data))
+    #if has_input:
+        #print("Part 2:", part2(data))
 
 
 # Cette condition signifie : « roule main() seulement si on lance
