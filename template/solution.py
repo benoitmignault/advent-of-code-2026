@@ -134,7 +134,8 @@ def main():
     # être absent, par exemple sur un clone frais du dépôt. On le
     # charge seulement s'il existe, sinon on continue avec l'exemple.
     has_input = False
-
+    data = []
+    
     # Le vrai input est personnel (il est dans le .gitignore) : il peut
     # être absent, par exemple sur un clone frais du dépôt. On le
     # charge seulement s'il existe, sinon on continue avec l'exemple.
@@ -143,7 +144,6 @@ def main():
         has_input = True
         print("Input : ", len(data), " lignes chargées")
     else:
-        data = []
         has_input = False
         print("Input : fichier input.txt absent, étapes 2 et 4 indisponibles")
     
