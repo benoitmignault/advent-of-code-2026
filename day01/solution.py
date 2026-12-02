@@ -158,8 +158,29 @@ def par_frequence(paire):
         Remplacer le ``return 0`` par le vrai calcul du jour.
 """
 def part2(lines) -> int:
-    # TODO
-    return 0
+    # Création d'un dictionnaire pour compter les occurrences de chaque nombre
+    occurrences = {}
+    
+    for nombre in lines:
+        
+        # On compte combien de fois chaque nombre apparaît dans la liste
+        if nombre in occurrences:
+            occurrences[nombre] += 1
+        else:                        
+            # On ajoute le nombre au dictionnaire avec une occurrence initiale de 1
+            occurrences[nombre] = 1
+            
+    # On trie les occurrences par fréquence croissante  
+    occurrences_sorted = sorted(occurrences.items(), key=par_frequence)
+    
+    # On multiplie les 3 nombres les moins fréquents pour obtenir la réponse finale
+    bottom_three_product = 0
+    if len(occurrences_sorted) >= 3:
+        
+        # [0] est le nombre, [1] est la fréquence
+        bottom_three_product = occurrences_sorted[0][0] * occurrences_sorted[1][0] * occurrences_sorted[2][0]    
+    
+    return bottom_three_product
 
 
 """
