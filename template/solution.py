@@ -146,8 +146,7 @@ def main():
     else:
         has_input = False
         print("Input : fichier input.txt absent, étapes 2 et 4 indisponibles")
-    
-    
+        
     # --- Étape 1 (active) : l'exemple, partie 1 ---
     print(example)
     print("Example - Part 1:", part1(example))
