@@ -88,8 +88,36 @@ def parse(data: str) -> list[str]:
         Remplacer le ``return 0`` par le vrai calcul du jour.
 """
 def part1(lines) -> int:
-    # TODO
-    return 0
+    
+    # Le motif qui sera un chemin en fonction de la lecture du programme
+    PATTERN  = "roygbv"
+    
+    # Le chemin est le motif répété autant de fois que nécessaire pour couvrir toutes les lignes
+    path = PATTERN * (len(lines) + 1)    
+    
+    # On initialise la position et la distance totale à 0
+    position = 0 # le cursor dans le chemin
+    total_distance  = 0
+    
+    # On parcourt chaque lettre du programme
+    for letter in lines:
+        
+        # La distance entre l'ancienne lettre trouvé et la future lettre à trouver est 
+        # le nombre de pas qu'il faut faire pour atteindre la lettre dans le chemin
+        steps = 0
+        
+        while True:
+            # Préparation de la distance totale : on incrémente la position jusqu'à ce que l'on trouve la lettre correspondante dans le chemin
+            steps = steps + 1 
+                       
+            if path[position + steps] == letter:
+                break
+        
+        # On met à jour la position et la distance totale pour le prochain tour de boucle
+        position = position + steps
+        total_distance = total_distance + steps
+
+    return total_distance
 
 
 """
