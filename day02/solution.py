@@ -60,8 +60,14 @@ def read_input(filename: str) -> str:
         >>> parse("ligne 1\\nligne 2")
         ['ligne 1', 'ligne 2']
 """
-def parse(data: str) -> list[str]:
-    return data.splitlines()
+def parse(data: str) -> list[str]:    
+    lettres = []
+    
+    # On parcourt chaque caractère du texte, et on les met dans une liste
+    for caractere in data:
+        lettres.append(caractere)
+        
+    return lettres
 
 
 """
