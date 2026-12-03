@@ -177,8 +177,8 @@ def main():
     print("Example - Part 1:", part1(example))
 
     # --- Étape 2 : le vrai input, partie 1 ---
-    #if has_input:
-        #print("Part 1:", part1(data))
+    if has_input:
+        print("Part 1:", part1(data))
 
     # --- Étape 3 : l'exemple, partie 2 ---
     #print(example)
