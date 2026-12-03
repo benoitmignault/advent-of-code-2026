@@ -44,44 +44,51 @@ def read_input(filename: str) -> str:
 
 
 """
-    Transforme le texte brut en une structure facile à parcourir.
+    Transforme le texte brut en grille de caractères (tableau 2D).
 
-    C'est ICI qu'on adapte le découpage selon le puzzle du jour :
-    par lignes (défaut), par nombres, par blocs séparés par une
-    ligne vide, en grille de caractères, etc.
+    Chaque ligne du texte devient une rangée de la grille, et chaque
+    caractère de la ligne devient une case de cette rangée. On accède
+    ensuite à une case avec grid[row][col] : la rangée d'abord, la
+    colonne ensuite.
 
     Paramètres :
         data (str) : Le texte brut retourné par read_input().
 
     Retour :
-        list[str] : Une liste contenant une entrée par ligne du texte.
+        list[list[str]] : La grille : une liste de rangées, où chaque
+                          rangée est une liste de caractères
+                          ('#' pour un arbre, '.' pour du sol).
 
-    Exemple :
-        >>> parse("ligne 1\\nligne 2")
-        ['ligne 1', 'ligne 2']
-"""
-def parse(data: str) -> list[str]:
-    return data.splitlines()
+    Exemple : parse("#.\n.#") [['#', '.'], ['.', '#']]
+    """
+def parse(data: str) -> list[list[str]]:
+    grid = []
+
+    for line in data.splitlines():
+        row = []
+
+        for char in line:
+            row.append(char)
+
+        grid.append(row)
+
+    return grid
 
 
 """
     Résout la partie 1 du puzzle.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse().
-                            Ce sont soit les lignes de l'exemple,
-                            soit les lignes du vrai input : la
-                            fonction ne fait aucune différence.
+        grid (list[list[str]]) : La grille de caractères déjà parsée par parse(), exactement comme pour part1().
 
     Retour :
         int : La réponse de la partie 1.
               (Changer le type de retour si le puzzle demande
               autre chose, ex. : une chaîne de caractères.)
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
+    À faire : Remplacer le ``return 0`` par le vrai calcul du jour.
 """
-def part1(lines) -> int:
+def part1(grid) -> int:
     # TODO
     return 0
 
