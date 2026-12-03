@@ -76,18 +76,30 @@ def parse(data: str) -> list[list[str]]:
 
 
 """
-    Résout la partie 1 du puzzle.
+    Compte les carrés dont les quatre coins sont des arbres.
+
+    Parcourt chaque case de la grille comme coin haut-gauche
+    potentiel, puis essaie toutes les tailles de carré qui tiennent
+    dans la grille à partir de cette case : un carré est compté
+    quand les trois autres coins sont aussi des arbres.
 
     Paramètres :
-        grid (list[list[str]]) : La grille de caractères déjà parsée par parse(), exactement comme pour part1().
+        grid (list[list[str]]) : La grille parsée par parse() : une
+                                 liste de rangées de caractères
+                                 ('#' pour un arbre, '.' pour du sol).
+                                 C'est soit la grille de l'exemple,
+                                 soit celle du vrai input : la
+                                 fonction ne fait aucune différence.
 
     Retour :
-        int : La réponse de la partie 1.
-              (Changer le type de retour si le puzzle demande
-              autre chose, ex. : une chaîne de caractères.)
+        int : Le nombre de carrés dont les quatre coins sont des arbres.
 
-    À faire : Remplacer le ``return 0`` par le vrai calcul du jour.
-"""
+    Exemple :
+        >>> part1([['#', '.', '#'],
+                   ['.', '.', '.'],
+                   ['#', '.', '#']])
+        1
+    """
 def part1(grid) -> int:
     
     # Nombre de carré arbres rencontrés
