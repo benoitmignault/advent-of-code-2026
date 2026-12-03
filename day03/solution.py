@@ -94,17 +94,13 @@ def part1(lines) -> int:
     ou une question différente : on réutilise donc souvent une partie
     du travail de part1(), sans le copier-coller au complet.
 
-    Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse(),
-                            exactement comme pour part1().
+    Paramètres : grid (list[list[str]]) : La grille de caractères déjà parsée par parse(), exactement comme pour part1().
 
-    Retour :
-        int : La réponse de la partie 2.
+    Retour : int : La réponse de la partie 2.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
+    À faire : Remplacer le ``return 0`` par le vrai calcul du jour.
 """
-def part2(lines) -> int:
+def part2(grid) -> int:
     # TODO
     return 0
 
