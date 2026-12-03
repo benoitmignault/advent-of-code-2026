@@ -140,9 +140,44 @@ def part1(lines) -> int:
     À faire :
         Remplacer le ``return 0`` par le vrai calcul du jour.
 """
-def part2(lines) -> int:
-    # TODO
-    return 0
+def part2(lines) -> int:        
+    rearranged_program = rearrange(lines)
+    
+    return part1(rearranged_program)
+
+
+def rearrange(lines) -> list[str]:
+    # 1. Inventaire : compte chaque lettre (ton dictionnaire du Jour 1)
+    # 2. new_program = []
+    # 3. Pour chaque couleur dans PRIORITY :
+    #      ajoute-la à new_program autant de fois que son compte
+    #    (ton y à 0 dans le vrai input ? La boucle ajoute zéro fois, rien casse.)
+    # 4. Retourne new_program
+        
+    PRIORITY = "rvbgyo" # L'ordre des lettres qu'on doit trouver dans le programme correspond à l'ordre des couleurs dans le motif, mais inversé pour que la couleur la plus éloignée soit prioritaire.
+     
+    # On travaille sur une copie : le programme original reste intact
+    remaining = lines.copy()
+    
+    # On initialise le programme réarrangé à une liste vide
+    rearranged_program = []
+    
+    # On parcourt chaque lettre de l'ordre de priorité  
+    for letter in PRIORITY:
+        
+        position = 0 # le cursor dans le chemin
+        
+        # Essayons d'extraire toutes les occurrences de la lettre dans le programme original, en respectant l'ordre du motif
+        while position < len(remaining):          
+                        
+            if remaining[position] == letter:
+                rearranged_program.append(letter)
+                remaining.pop(position) #  On fait sauter la lettre trouvée du programme original                
+                # On incrémente PAS : la lettre suivante vient de glisser à cette position, il faut la vérifier elle aussi
+            else:
+                position = position + 1
+    
+    return rearranged_program
 
 
 """
