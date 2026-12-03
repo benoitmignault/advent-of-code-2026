@@ -92,6 +92,8 @@ def part1(lines) -> int:
     # Le motif qui sera un chemin en fonction de la lecture du programme
     PATTERN  = "roygbv"
     
+    #roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+    
     # Le chemin est le motif répété autant de fois que nécessaire pour couvrir toutes les lignes
     path = PATTERN * (len(lines) + 1)    
     
