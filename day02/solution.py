@@ -71,25 +71,31 @@ def parse(data: str) -> list[str]:
     return lettres
 
 
-"""
-    Résout la partie 1 du puzzle.
+def part1(lines: list[str]) -> int:
+    """Fait avancer le robot selon le programme et additionne les distances.
+
+    Le chemin est le motif « roygbv » répété assez de fois pour
+    couvrir tout le programme. Pour chaque lettre du programme,
+    le robot avance jusqu'au prochain point de repère de cette
+    couleur (une distance de 1 à 6), et la distance s'ajoute
+    au total.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse().
-                            Ce sont soit les lignes de l'exemple,
-                            soit les lignes du vrai input : la
-                            fonction ne fait aucune différence.
+        lines (list[str]) : Le programme déjà parsé par parse() :
+                            une lettre de couleur par élément
+                            (r, o, y, g, b ou v). C'est soit le
+                            programme de l'exemple, soit celui
+                            du vrai input : la fonction ne fait
+                            aucune différence.
 
     Retour :
-        int : La réponse de la partie 1.
-              (Changer le type de retour si le puzzle demande
-              autre chose, ex. : une chaîne de caractères.)
+        int : La distance totale parcourue par le robot.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
-"""
-def part1(lines) -> int:
-    
+    Exemple :
+        >>> part1(['o', 'b', 'b', 'v', 'b'])
+        16
+    """
+        
     # Le motif qui sera un chemin en fonction de la lecture du programme
     PATTERN  = "roygbv"
     
