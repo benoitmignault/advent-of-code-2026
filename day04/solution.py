@@ -164,23 +164,28 @@ def min_instructions(barcode: str) -> int:
 def part2(lines: list[str]) -> int:
     """Résout la partie 2 du puzzle.
 
-    La partie 2 se débloque seulement après avoir réussi la partie 1
-    sur le site. Elle repart des MÊMES données, mais avec une règle
-    ou une question différente : on réutilise donc souvent une partie
-    du travail de part1(), sans le copier-coller au complet.
+    Le document entier est en fait UN seul code-barres géant :
+    les sauts de ligne sont parasites. On recolle toutes les
+    lignes bout à bout pour reconstituer le code-barres, puis
+    on cherche son nombre minimal d'instructions avec
+    min_instructions() — le même calcul qu'en partie 1, mais
+    appliqué une seule fois, au géant.
 
     Paramètres :
         lines (list[str]) : Les données déjà parsées par parse(),
                             exactement comme pour part1().
 
     Retour :
-        int : La réponse de la partie 2.
+        int : Le nombre minimal d'instructions requis pour
+              réimprimer l'unique code-barres géant.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
+    Exemple :
+        >>> part2(['rro??', '?g', '?g???', '??r?????', '??g?', '??', 'yy?v?o', '???v', 'b?g??', '?y??v?or', '????r?o', '??', '?????', '?r??v?r'])
+        16
     """
-    # TODO
-    return 0
+    giant_barcode = "".join(lines)   # colle les lignes bout à bout, sans séparateur
+
+    return min_instructions(giant_barcode)
 
 
 def main():
