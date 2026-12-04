@@ -224,15 +224,15 @@ def part2(grid) -> int:
     return nb_arbre           
 
 
-"""
-    Point d'entrée du script : lance l'exemple, puis le vrai input.
+def main():    
+    """Point d'entrée du script : lance l'exemple, puis le vrai input.
 
     Étapes :
         1. Lit et parse example.txt, puis affiche le résultat de
-           part1() (et de part2(), une fois décommentée) pour le
-           comparer à la réponse attendue dans l'énoncé.
+        part1() (et de part2(), une fois décommentée) pour le
+        comparer à la réponse attendue dans l'énoncé.
         2. Lit et parse input.txt, puis affiche les vraies réponses
-           à soumettre sur adventofcode.com.
+        à soumettre sur adventofcode.com.
 
     Paramètres :
         Aucun.
@@ -240,8 +240,6 @@ def part2(grid) -> int:
     Retour :
         None : Cette fonction ne retourne rien, elle affiche.
     """
-def main():
-    
     # Étape 0 : Récupération de l'exemple et du vrai input, déjà parsés
     example = parse(read_input("example.txt"))
     
