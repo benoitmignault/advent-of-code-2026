@@ -25,8 +25,9 @@ from pathlib import Path
 # peu importe à partir de quel dossier on lance le script.
 BASE_DIR = Path(__file__).parent
 
-"""
-    Lit un fichier texte situé dans le même dossier que solution.py.
+
+def read_input(filename: str) -> str:    
+    """Lit un fichier texte situé dans le même dossier que solution.py.
 
     Paramètres :
         filename (str) : Nom du fichier à lire, sans chemin.
@@ -38,13 +39,13 @@ BASE_DIR = Path(__file__).parent
 
     Exemple :
         >>> texte = read_input("example.txt")
-"""
-def read_input(filename: str) -> str:
+    """
+    
     return (BASE_DIR / filename).read_text(encoding="utf-8").strip()
 
 
-"""
-    Transforme le texte brut en grille de caractères (tableau 2D).
+def parse(data: str) -> list[list[str]]:    
+    """Transforme le texte brut en grille de caractères (tableau 2D).
 
     Chaque ligne du texte devient une rangée de la grille, et chaque
     caractère de la ligne devient une case de cette rangée. On accède
@@ -56,12 +57,13 @@ def read_input(filename: str) -> str:
 
     Retour :
         list[list[str]] : La grille : une liste de rangées, où chaque
-                          rangée est une liste de caractères
-                          ('#' pour un arbre, '.' pour du sol).
+                        rangée est une liste de caractères
+                        ('#' pour un arbre, '.' pour du sol).
 
-    Exemple : parse("#.\n.#") [['#', '.'], ['.', '#']]
+    Exemple : 
+        >>> parse("#.\n.#") [['#', '.'], ['.', '#']]
     """
-def parse(data: str) -> list[list[str]]:
+        
     grid = []
 
     for line in data.splitlines():
