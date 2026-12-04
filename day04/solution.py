@@ -119,16 +119,16 @@ def is_valid(barcode: str, k: int) -> bool:
     """
     for slot in range(k):
         group_letter = '?'
-        print("  groupe", slot, ":")
+        #print("groupe", slot, ":")
         for i in range(slot, len(barcode), k):
             letter = barcode[i]
 
             if letter != '?':
                 if group_letter == '?':
                     group_letter = letter
-                    print("    groupe", slot, ": lettre retenue =", letter)
+                    #print("  groupe", slot, ": lettre retenue =", letter)
                 elif letter != group_letter:
-                    print("    groupe", slot, ": CONTRADICTION,", letter, "contre", group_letter)
+                    #print("  groupe", slot, ": CONTRADICTION,", letter, "contre", group_letter)
                     return False
 
     return True
@@ -155,7 +155,7 @@ def min_instructions(barcode: str) -> int:
         2
     """
     for k in range(1, len(barcode) + 1):
-        print("Test longueur", k, "pour", barcode)
+        #print("Test longueur", k, "pour", barcode)
         if is_valid(barcode, k):
             return k
         
