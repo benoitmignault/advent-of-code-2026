@@ -1,9 +1,9 @@
-"""Advent of Code 2026 - Jour XX.
+"""Advent of Code 2026 - Jour 04.
 
 Template de départ pour chaque jour.
 
 Utilisation :
-    python dayXX/solution.py
+    python day04/solution.py
 
 Déroulement prévu par ce template :
     1. Lire le petit exemple (example.txt) et tester la solution dessus.
