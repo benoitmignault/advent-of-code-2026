@@ -223,12 +223,12 @@ def main():
 
     # --- Étape 1 (active) : l'exemple, partie 1 ---
     print(example)
+    print("Example - Part 1:", part1(example))
     
     #print(is_valid("rgbrgbrgbr", 3))   # attendu : True
     #print(is_valid("rgbrgbrgbr", 2))   # attendu : False
     #print(is_valid("?rv", 1))          # attendu : False
-    #print(is_valid("?rv", 2))          # attendu : True
-    print("Example - Part 1:", part1(example))
+    #print(is_valid("?rv", 2))          # attendu : True    
     #print(min_instructions("rgbrgbrgbr"))   # 3
     #print(min_instructions("?rv"))          # 2
     #print(min_instructions("o??v???y"))     # 5
