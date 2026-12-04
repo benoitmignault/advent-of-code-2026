@@ -122,6 +122,9 @@ def part1(grid) -> int:
                 for size in range(1, max_size):  # On commence à 1 pour ne pas compter la case courante
                     
                     # On vérifie si les trois autres coins du carré sont des arbres
+                    # En bas à gauche : grid[row + size][col]
+                    # En haut à droite : grid[row][col + size]
+                    # En bas à droite : grid[row + size][col + size]
                     if grid[row + size][col] == '#' and grid[row][col + size] == '#' and grid[row + size][col + size] == '#':
                         nb_arbre += 1            
             
