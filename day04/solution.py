@@ -67,20 +67,20 @@ def parse(data: str) -> list[str]:
 def part1(lines: list[str]) -> int:
     """Calcule le nombre total d'instructions pour tous les codes-barres.
 
-    Pour chaque code-barres de la liste, trouve son nombre
-    minimal d'instructions avec min_instructions(), et
-    additionne le tout.
+    Pour chaque code-barres de la liste, trouve son nombre minimal
+    d'instructions avec min_instructions() — qui essaie les longueurs
+    1, 2, 3, ... et retient la première compatible avec les lettres
+    connues — puis additionne tous les minimums.
 
     Paramètres :
-        lines (list[str]) : Les codes-barres déjà parsés par
-                            parse() : un code-barres par élément.
-                            Ce sont soit ceux de l'exemple, soit
-                            ceux du vrai input : la fonction ne
-                            fait aucune différence.
+        lines (list[str]) : Les codes-barres déjà parsés par parse() :
+                            un code-barres par élément. Ce sont soit
+                            ceux de l'exemple, soit ceux du vrai input :
+                            la fonction ne fait aucune différence.
 
     Retour :
-        int : Le nombre total d'instructions requises pour
-              réimprimer tous les codes-barres.
+        int : Le nombre total d'instructions requises pour réimprimer
+              tous les codes-barres.
 
     Exemple :
         >>> part1(['rgbrgbrgbr', '?rv', 'o??v???y', '??bg?v??', '??b?????', '???'])
