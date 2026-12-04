@@ -57,15 +57,14 @@ def read_input(filename: str) -> str:
         list[str] : Une liste contenant une entrée par ligne du texte.
 
     Exemple :
-        >>> parse("ligne 1\\nligne 2")
+        >>> parse("ligne 1\nligne 2")
         ['ligne 1', 'ligne 2']
-"""
-def parse(data: str) -> list[str]:
+    """
     return data.splitlines()
 
 
-"""
-    Résout la partie 1 du puzzle.
+def part1(lines: list[str]) -> int:
+    """Résout la partie 1 du puzzle.
 
     Paramètres :
         lines (list[str]) : Les données déjà parsées par parse().
@@ -80,14 +79,13 @@ def parse(data: str) -> list[str]:
 
     À faire :
         Remplacer le ``return 0`` par le vrai calcul du jour.
-"""
-def part1(lines) -> int:
+    """
     # TODO
     return 0
 
 
-"""
-    Résout la partie 2 du puzzle.
+def part2(lines: list[str]) -> int:
+    """Résout la partie 2 du puzzle.
 
     La partie 2 se débloque seulement après avoir réussi la partie 1
     sur le site. Elle repart des MÊMES données, mais avec une règle
@@ -103,14 +101,13 @@ def part1(lines) -> int:
 
     À faire :
         Remplacer le ``return 0`` par le vrai calcul du jour.
-"""
-def part2(lines) -> int:
+    """
     # TODO
     return 0
 
 
-"""
-    Point d'entrée du script : lance l'exemple, puis le vrai input.
+def main():
+    """Point d'entrée du script : lance l'exemple, puis le vrai input.
 
     Étapes :
         1. Lit et parse example.txt, puis affiche le résultat de
@@ -125,20 +122,15 @@ def part2(lines) -> int:
     Retour :
         None : Cette fonction ne retourne rien, elle affiche.
     """
-def main():
-    
     # Étape 0 : Récupération de l'exemple et du vrai input, déjà parsés
     example = parse(read_input("example.txt"))
-    
+
     # Le vrai input est personnel (il est dans le .gitignore) : il peut
     # être absent, par exemple sur un clone frais du dépôt. On le
     # charge seulement s'il existe, sinon on continue avec l'exemple.
     has_input = False
     data = []
-    
-    # Le vrai input est personnel (il est dans le .gitignore) : il peut
-    # être absent, par exemple sur un clone frais du dépôt. On le
-    # charge seulement s'il existe, sinon on continue avec l'exemple.
+
     if (BASE_DIR / "input.txt").exists():
         data = parse(read_input("input.txt"))
         has_input = True
@@ -146,22 +138,22 @@ def main():
     else:
         has_input = False
         print("Input : fichier input.txt absent, étapes 2 et 4 indisponibles")
-        
+
     # --- Étape 1 (active) : l'exemple, partie 1 ---
     print(example)
     print("Example - Part 1:", part1(example))
 
     # --- Étape 2 : le vrai input, partie 1 ---
-    #if has_input:
-        #print("Part 1:", part1(data))
+    # if has_input:
+        # print("Part 1:", part1(data))
 
     # --- Étape 3 : l'exemple, partie 2 ---
-    #print(example)
-    #print("Example - Part 2:", part2(example))
+    # print(example)
+    # print("Example - Part 2:", part2(example))
 
-    # --- Étape 4 : le vrai input, partie 2 ---    
-    #if has_input:
-        #print("Part 2:", part2(data))
+    # --- Étape 4 : le vrai input, partie 2 ---
+    # if has_input:
+        # print("Part 2:", part2(data))
 
 
 # Cette condition signifie : « roule main() seulement si on lance
