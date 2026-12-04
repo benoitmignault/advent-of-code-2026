@@ -63,7 +63,7 @@ def parse(data: str) -> list[list[str]]:
     Exemple : 
         >>> parse("#.\n.#") [['#', '.'], ['.', '#']]
     """
-        
+            
     grid = []
 
     for line in data.splitlines():
