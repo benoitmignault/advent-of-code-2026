@@ -75,8 +75,8 @@ def parse(data: str) -> list[list[str]]:
     return grid
 
 
-"""
-    Compte les carrés dont les quatre coins sont des arbres.
+def part1(grid) -> int:    
+    """Compte les carrés dont les quatre coins sont des arbres.
 
     Parcourt chaque case de la grille comme coin haut-gauche
     potentiel, puis essaie toutes les tailles de carré qui tiennent
@@ -85,22 +85,21 @@ def parse(data: str) -> list[list[str]]:
 
     Paramètres :
         grid (list[list[str]]) : La grille parsée par parse() : une
-                                 liste de rangées de caractères
-                                 ('#' pour un arbre, '.' pour du sol).
-                                 C'est soit la grille de l'exemple,
-                                 soit celle du vrai input : la
-                                 fonction ne fait aucune différence.
+                                    liste de rangées de caractères
+                                    ('#' pour un arbre, '.' pour du sol).
+                                    C'est soit la grille de l'exemple,
+                                    soit celle du vrai input : la
+                                    fonction ne fait aucune différence.
 
     Retour :
         int : Le nombre de carrés dont les quatre coins sont des arbres.
 
     Exemple :
         >>> part1([['#', '.', '#'],
-                   ['.', '.', '.'],
-                   ['#', '.', '#']])
+                    ['.', '.', '.'],
+                    ['#', '.', '#']])
         1
     """
-def part1(grid) -> int:
     
     # Nombre de carré arbres rencontrés
     nb_arbre = 0
@@ -131,8 +130,8 @@ def part1(grid) -> int:
     return nb_arbre
 
 
-"""
-    Compte les carrés dont les quatre coins sont des arbres, alignés ou tournés.
+def part2(grid) -> int:    
+    """Compte les carrés dont les quatre coins sont des arbres, alignés ou tournés.
 
     Parcourt chaque arbre comme coin de départ, puis essaie tous les
     déplacements (dr, dc) comme premier côté. Le deuxième côté
@@ -142,26 +141,24 @@ def part1(grid) -> int:
 
     Paramètres :
         grid (list[list[str]]) : La grille parsée par parse() : une
-                                 liste de rangées de caractères
-                                 ('#' pour un arbre, '.' pour du
-                                 sol). C'est soit la grille de
-                                 l'exemple, soit celle du vrai
-                                 input : la fonction ne fait aucune
-                                 différence.
+                                liste de rangées de caractères
+                                ('#' pour un arbre, '.' pour du
+                                sol). C'est soit la grille de
+                                l'exemple, soit celle du vrai
+                                input : la fonction ne fait aucune
+                                différence.
 
     Retour :
         int : Le nombre de carrés, alignés ou tournés, dont les quatre coins sont des arbres.
 
     Exemple :
         >>> part2([['.', '.', '#', '.', '.'],
-                   ['.', '.', '.', '.', '.'],
-                   ['#', '.', '.', '.', '#'],
-                   ['.', '.', '.', '.', '.'],
-                   ['.', '.', '#', '.', '.']])
+                ['.', '.', '.', '.', '.'],
+                ['#', '.', '.', '.', '#'],
+                ['.', '.', '.', '.', '.'],
+                ['.', '.', '#', '.', '.']])
         1
     """
-def part2(grid) -> int:
-    
     # Nombre de carré arbres rencontrés
     nb_arbre = 0
     
