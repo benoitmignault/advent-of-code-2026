@@ -132,19 +132,34 @@ def part1(grid) -> int:
 
 
 """
-    Résout la partie 2 du puzzle.
+    Compte les carrés dont les quatre coins sont des arbres, alignés ou tournés.
 
-    La partie 2 se débloque seulement après avoir réussi la partie 1
-    sur le site. Elle repart des MÊMES données, mais avec une règle
-    ou une question différente : on réutilise donc souvent une partie
-    du travail de part1(), sans le copier-coller au complet.
+    Parcourt chaque arbre comme coin de départ, puis essaie tous les
+    déplacements (dr, dc) comme premier côté. Le deuxième côté
+    s'obtient en tournant le premier de 90 degrés : (dc, -dr).
+    Un carré est compté quand les trois autres coins sont dans
+    la grille et sont des arbres.
 
-    Paramètres : grid (list[list[str]]) : La grille de caractères déjà parsée par parse(), exactement comme pour part1().
+    Paramètres :
+        grid (list[list[str]]) : La grille parsée par parse() : une
+                                 liste de rangées de caractères
+                                 ('#' pour un arbre, '.' pour du
+                                 sol). C'est soit la grille de
+                                 l'exemple, soit celle du vrai
+                                 input : la fonction ne fait aucune
+                                 différence.
 
-    Retour : int : La réponse de la partie 2.
+    Retour :
+        int : Le nombre de carrés, alignés ou tournés, dont les quatre coins sont des arbres.
 
-    À faire : Remplacer le ``return 0`` par le vrai calcul du jour.
-"""
+    Exemple :
+        >>> part2([['.', '.', '#', '.', '.'],
+                   ['.', '.', '.', '.', '.'],
+                   ['#', '.', '.', '.', '#'],
+                   ['.', '.', '.', '.', '.'],
+                   ['.', '.', '#', '.', '.']])
+        1
+    """
 def part2(grid) -> int:
     
     # Nombre de carré arbres rencontrés
