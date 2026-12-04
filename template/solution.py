@@ -18,6 +18,7 @@ Organisation du code :
     - part2()      : résout la partie 2 à partir des mêmes données.
     - main()       : orchestre le tout (exemple d'abord, input ensuite).
 """
+
 from pathlib import Path
 
 # Dossier où se trouve CE fichier solution.py (ex. : day01/).
@@ -25,8 +26,9 @@ from pathlib import Path
 # peu importe à partir de quel dossier on lance le script.
 BASE_DIR = Path(__file__).parent
 
-"""
-    Lit un fichier texte situé dans le même dossier que solution.py.
+
+def read_input(filename: str) -> str:
+    """Lit un fichier texte situé dans le même dossier que solution.py.
 
     Paramètres :
         filename (str) : Nom du fichier à lire, sans chemin.
@@ -38,13 +40,12 @@ BASE_DIR = Path(__file__).parent
 
     Exemple :
         >>> texte = read_input("example.txt")
-"""
-def read_input(filename: str) -> str:
+    """
     return (BASE_DIR / filename).read_text(encoding="utf-8").strip()
 
 
-"""
-    Transforme le texte brut en une structure facile à parcourir.
+def parse(data: str) -> list[str]:
+    """Transforme le texte brut en une structure facile à parcourir.
 
     C'est ICI qu'on adapte le découpage selon le puzzle du jour :
     par lignes (défaut), par nombres, par blocs séparés par une
