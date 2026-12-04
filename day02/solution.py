@@ -181,8 +181,8 @@ def rearrange(lines) -> list[str]:
     return rearranged_program
 
 
-"""
-    Point d'entrée du script : lance l'exemple, puis le vrai input.
+def main():
+    """Point d'entrée du script : lance l'exemple, puis le vrai input.
 
     Étapes :
         1. Lit et parse example.txt, puis affiche le résultat de
@@ -197,7 +197,6 @@ def rearrange(lines) -> list[str]:
     Retour :
         None : Cette fonction ne retourne rien, elle affiche.
     """
-def main():
     
     # Étape 0 : Récupération de l'exemple et du vrai input, déjà parsés
     example = parse(read_input("example.txt"))
