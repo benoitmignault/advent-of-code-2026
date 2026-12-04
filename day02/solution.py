@@ -123,37 +123,59 @@ def part1(lines) -> int:
     return total_distance
 
 
-"""
-    Résout la partie 2 du puzzle.
+def part2(lines: list[str]) -> int:
+    """Réarrange le programme au mieux, puis fait avancer le robot.
 
-    La partie 2 se débloque seulement après avoir réussi la partie 1
-    sur le site. Elle repart des MÊMES données, mais avec une règle
-    ou une question différente : on réutilise donc souvent une partie
-    du travail de part1(), sans le copier-coller au complet.
+    Le programme est d'abord réarrangé par rearrange() pour que
+    le robot prenne toujours, à chaque pas, l'instruction
+    restante qui le fait avancer le plus loin. La distance
+    totale est ensuite calculée par part1(), sur le programme
+    réarrangé.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse(),
+        lines (list[str]) : Le programme déjà parsé par parse() :
+                            une lettre de couleur par élément,
                             exactement comme pour part1().
 
     Retour :
-        int : La réponse de la partie 2.
+        int : La distance totale, après réarrangement du
+              programme.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
-"""
-def part2(lines) -> int:        
+    Exemple :
+        >>> part2(['r', 'y', 'b', 'r', 'y', 'b'])
+        32
+    """
+          
     rearranged_program = rearrange(lines)
     
     return part1(rearranged_program)
 
 
-def rearrange(lines) -> list[str]:
-    # 1. Inventaire : compte chaque lettre (ton dictionnaire du Jour 1)
-    # 2. new_program = []
-    # 3. Pour chaque couleur dans PRIORITY :
-    #      ajoute-la à new_program autant de fois que son compte
-    #    (ton y à 0 dans le vrai input ? La boucle ajoute zéro fois, rien casse.)
-    # 4. Retourne new_program
+def rearrange(lines: list[str]) -> list[str]:
+    """Réarrange le programme en regroupant les lettres par priorité.
+
+    Les lettres sont regroupées dans l'ordre PRIORITY = "rvbgyo",
+    le motif « roygbv » lu à l'envers : de la couleur la plus
+    éloignée à la plus proche. Pour chaque couleur, dans cet
+    ordre, le programme restant est balayé au complet et toutes
+    ses occurrences sont extraites, une à une, vers le nouveau
+    programme.
+
+    Le programme reçu n'est pas modifié : le travail se fait
+    sur une copie (remaining = lines.copy()).
+
+    Paramètres :
+        lines (list[str]) : Le programme à réarranger : une
+                            lettre de couleur par élément.
+
+    Retour :
+        list[str] : Le nouveau programme : les mêmes lettres
+                    que l'original, regroupées par priorité.
+
+    Exemple :
+        >>> rearrange(['r', 'y', 'b', 'r', 'y', 'b'])
+        ['r', 'r', 'b', 'b', 'y', 'y']
+    """
         
     PRIORITY = "rvbgyo" # L'ordre des lettres qu'on doit trouver dans le programme correspond à l'ordre des couleurs dans le motif, mais inversé pour que la couleur la plus éloignée soit prioritaire.
      
