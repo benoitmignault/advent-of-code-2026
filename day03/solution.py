@@ -146,8 +146,34 @@ def part1(grid) -> int:
     À faire : Remplacer le ``return 0`` par le vrai calcul du jour.
 """
 def part2(grid) -> int:
-    # TODO
-    return 0
+    
+    # Nombre de carré arbres rencontrés
+    nb_arbre = 0
+    
+    # Obtenir le nombre de rangées et de colonnes de la grille
+    rows = len(grid)        # nombre de rangées
+    cols = len(grid[0])     # nombre de colonnes
+
+    # Parcourir chaque ligne et chaque colonne de la grille
+    for row in range(rows): # X nombre de lignes, mais ça arrête à X-1
+        for col in range(cols): # Y nombre de colonnes, mais ça arrête à Y-1
+            
+            # ici : grid[row][col], la case courante
+            # Si on a un arbre, on doit aller voir si on a un arbre à droite ou en bas
+            if grid[row][col] == '#':
+                
+                # On calcule la taille maximale du carré que l'on peut former à partir de la case courante
+                max_size = min(rows - row, cols - col)   # tailles possibles : 1 à max_size - 1
+                for size in range(1, max_size):  # On commence à 1 pour ne pas compter la case courante
+                    
+                    # On vérifie si les trois autres coins du carré sont des arbres
+                    # En bas à gauche : grid[row + size][col]
+                    # En haut à droite : grid[row][col + size]
+                    # En bas à droite : grid[row + size][col + size]
+                    if grid[row + size][col] == '#' and grid[row][col + size] == '#' and grid[row + size][col + size] == '#':
+                        nb_arbre += 1 
+                        
+    return nb_arbre           
 
 
 """
