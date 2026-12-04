@@ -170,24 +170,43 @@ def part2(grid) -> int:
     cols = len(grid[0])     # nombre de colonnes
 
     # Parcourir chaque ligne et chaque colonne de la grille
-    for row in range(rows): # X nombre de lignes, mais ça arrête à X-1
-        for col in range(cols): # Y nombre de colonnes, mais ça arrête à Y-1
+    for row in range(rows): # 1re boucle : la rangée du coin de départ
+        for col in range(cols): # 2e boucle : la colonne du coin de départ
             
             # ici : grid[row][col], la case courante
             # Si on a un arbre, on doit aller voir si on a un arbre à droite ou en bas
             if grid[row][col] == '#':
                 
-                # On calcule la taille maximale du carré que l'on peut former à partir de la case courante
-                max_size = min(rows - row, cols - col)   # tailles possibles : 1 à max_size - 1
-                for size in range(1, max_size):  # On commence à 1 pour ne pas compter la case courante
-                    
-                    # On vérifie si les trois autres coins du carré sont des arbres
-                    # En bas à gauche : grid[row + size][col]
-                    # En haut à droite : grid[row][col + size]
-                    # En bas à droite : grid[row + size][col + size]
-                    if grid[row + size][col] == '#' and grid[row][col + size] == '#' and grid[row + size][col + size] == '#':
-                        nb_arbre += 1 
+                for dr in range(rows):                   # 3e boucle : le côté descend de dr
+                    # range(-4, 5)  →  -4, -3, -2, -1, 0, 1, 2, 3, 4
+                    for dc in range(-cols + 1, cols):    # 4e boucle : il avance/recule de dc
                         
+                        # Un carré doit bouger dans les deux directions : dr et dc ne peuvent pas être tous les deux nuls
+                        if dr == 0 and dc == 0:
+                            continue                     # pas de déplacement = pas un côté                    
+                        
+                        # Les trois autres coins, calculés une fois
+                        # On tourne dans le sens des aiguilles d'une montre : 
+                        # coin 1 (P), coin 2 (P + v), coin 3 (P + v + w), coin 4 (P + w)
+                        row2 = row + dr                  # coin 2 : au bout du premier côté (P + v)
+                        col2 = col + dc
+                        row4 = row + dc                  # coin 4 : au bout du côté tourné (P + w)
+                        col4 = col - dr
+                        row3 = row + dr + dc             # coin 3 : le coin du fond (P + v + w)
+                        col3 = col + dc - dr
+                        
+                        # Vérifier que les trois autres coins sont dans la grille
+                        if (0 <= row2 < rows and 0 <= col2 < cols and
+                            0 <= row3 < rows and 0 <= col3 < cols and
+                            0 <= row4 < rows and 0 <= col4 < cols):
+                            
+                            # Vérifier que les trois autres coins sont des arbres
+                            if (grid[row2][col2] == '#' and
+                                grid[row3][col3] == '#' and
+                                grid[row4][col4] == '#'):
+                                
+                                nb_arbre += 1
+                                                
     return nb_arbre           
 
 
