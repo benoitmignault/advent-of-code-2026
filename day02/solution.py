@@ -26,42 +26,43 @@ from pathlib import Path
 # peu importe à partir de quel dossier on lance le script.
 BASE_DIR = Path(__file__).parent
 
-"""
-    Lit un fichier texte situé dans le même dossier que solution.py.
+
+def read_input(filename: str) -> str:    
+    """Lit un fichier texte situé dans le même dossier que solution.py.
 
     Paramètres :
         filename (str) : Nom du fichier à lire, sans chemin.
-                         Ex. : "example.txt" ou "input.txt".
+                        Ex. : "example.txt" ou "input.txt".
 
     Retour :
         str : Le contenu complet du fichier, sans les espaces ni les
-              sauts de ligne au début et à la fin (strip()).
+            sauts de ligne au début et à la fin (strip()).
 
     Exemple :
         >>> texte = read_input("example.txt")
-"""
-def read_input(filename: str) -> str:
+    """
+    
     return (BASE_DIR / filename).read_text(encoding="utf-8").strip()
 
 
-"""
-    Transforme le texte brut en une structure facile à parcourir.
-
-    C'est ICI qu'on adapte le découpage selon le puzzle du jour :
-    par lignes (défaut), par nombres, par blocs séparés par une
-    ligne vide, en grille de caractères, etc.
-
-    Paramètres :
-        data (str) : Le texte brut retourné par read_input().
-
-    Retour :
-        list[str] : Une liste contenant une entrée par ligne du texte.
-
-    Exemple :
-        >>> parse("ligne 1\\nligne 2")
-        ['ligne 1', 'ligne 2']
-"""
 def parse(data: str) -> list[str]:    
+    """Transforme le texte brut en une structure facile à parcourir.
+
+        C'est ICI qu'on adapte le découpage selon le puzzle du jour :
+        par lignes (défaut), par nombres, par blocs séparés par une
+        ligne vide, en grille de caractères, etc.
+
+        Paramètres :
+            data (str) : Le texte brut retourné par read_input().
+
+        Retour :
+            list[str] : Une liste contenant une entrée par ligne du texte.
+
+        Exemple :
+            >>> parse("ligne 1\\nligne 2")
+            ['ligne 1', 'ligne 2']
+    """
+        
     lettres = []
     
     # On parcourt chaque caractère du texte, et on les met dans une liste
