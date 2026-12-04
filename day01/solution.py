@@ -184,7 +184,8 @@ def part2(lines) -> int:
     return bottom_three_product
 
 
-"""
+def main():
+    """
     Point d'entrée du script : lance l'exemple, puis le vrai input.
 
     Étapes :
@@ -200,8 +201,7 @@ def part2(lines) -> int:
     Retour :
         None : Cette fonction ne retourne rien, elle affiche.
     """
-def main():
-    
+        
     # Étape 0 : Récupération de l'exemple et du vrai input, déjà parsés
     example = parse(read_input("example.txt"))
 
