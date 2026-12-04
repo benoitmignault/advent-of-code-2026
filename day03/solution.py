@@ -201,11 +201,25 @@ def part2(grid) -> int:
                             0 <= row4 < rows and 0 <= col4 < cols):
                             
                             # Vérifier que les trois autres coins sont des arbres
-                            if (grid[row2][col2] == '#' and
-                                grid[row3][col3] == '#' and
-                                grid[row4][col4] == '#'):
+                            if (grid[row2][col2] == '#' and grid[row3][col3] == '#' and grid[row4][col4] == '#'):  
                                 
-                                nb_arbre += 1
+                                # Ne compter le carré qu'une fois : seulement si le départ
+                                # est le coin le plus haut, puis le plus à gauche, des quatre
+                                # Départ (0, 1) :
+                                # contre (1, 4) : rangées 0 contre 1 → 0 gagne ✔
+                                # contre (4, 3) : rangées 0 contre 4 → 0 gagne ✔
+                                # contre (3, 0) : rangées 0 contre 3 → 0 gagne ✔
+                                # → 3 victoires : c'est LUI le plus haut → on compte
+                                
+                                # Départ (1, 4) :
+                                # contre (4, 3) : rangées 1 contre 4 → 1 gagne ✔
+                                # contre (0, 1) : rangées 1 contre 0 → 1 PERD ✗
+                                # contre (3, 0) : rangées 1 contre 3 → 1 gagne ✔
+                                # → une seule défaite suffit : on compte pas
+                                if ((row, col) < (row2, col2) and
+                                    (row, col) < (row3, col3) and
+                                    (row, col) < (row4, col4)):
+                                    nb_arbre += 1           
                                                 
     return nb_arbre           
 
