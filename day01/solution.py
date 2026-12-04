@@ -1,9 +1,9 @@
-"""Advent of Code 2026 - Jour XX.
+"""Advent of Code 2026 - Jour 01.
 
 Template de départ pour chaque jour.
 
 Utilisation :
-    python dayXX/solution.py
+    python day01/solution.py
 
 Déroulement prévu par ce template :
     1. Lire le petit exemple (example.txt) et tester la solution dessus.
@@ -15,6 +15,7 @@ Organisation du code :
     - read_input() : lit un fichier texte, rien d'autre.
     - parse()      : transforme le texte brut en données utilisables.
     - part1()      : résout la partie 1 à partir des données parsées.
+    - par_frequence() : fonction de tri pour part1().
     - part2()      : résout la partie 2 à partir des mêmes données.
     - main()       : orchestre le tout (exemple d'abord, input ensuite).
 """
@@ -25,26 +26,27 @@ from pathlib import Path
 # peu importe à partir de quel dossier on lance le script.
 BASE_DIR = Path(__file__).parent
 
-"""
-    Lit un fichier texte situé dans le même dossier que solution.py.
+
+def read_input(filename: str) -> str:    
+    """Lit un fichier texte situé dans le même dossier que solution.py.
 
     Paramètres :
         filename (str) : Nom du fichier à lire, sans chemin.
-                         Ex. : "example.txt" ou "input.txt".
+        Ex. : "example.txt" ou "input.txt".
 
     Retour :
         str : Le contenu complet du fichier, sans les espaces ni les
-              sauts de ligne au début et à la fin (strip()).
+            sauts de ligne au début et à la fin (strip()).
 
     Exemple :
         >>> texte = read_input("example.txt")
-"""
-def read_input(filename: str) -> str:
+    """
+    
     return (BASE_DIR / filename).read_text(encoding="utf-8").strip()
 
 
-"""
-    Transforme le texte brut en une structure facile à parcourir.
+def parse(data):
+    """Transforme le texte brut en une structure facile à parcourir.
 
     Pour le Jour 1, chaque ligne du texte contient un nombre :
     on convertit chaque ligne non vide en entier.
@@ -59,8 +61,7 @@ def read_input(filename: str) -> str:
     Exemple :
         >>> parse("57\n57\n55")
         [57, 57, 55]
-"""
-def parse(data):
+    """
     
     # Pour l'exemple du jour 1, on veut une liste de nombres entiers.
     nombres = []
@@ -77,24 +78,28 @@ def parse(data):
     return nombres
 
 
-"""
-    Résout la partie 1 du puzzle.
+def part1(lines: list[int]) -> int:
+    """Compte les occurrences de chaque ID et multiplie les trois plus fréquents.
+
+    Parcourt la liste des ID, compte combien de fois chacun
+    apparaît, trie les ID par fréquence décroissante et
+    multiplie les trois premiers.
 
     Paramètres :
-        lines (list[int]) : Les données déjà parsées par parse().
-                            Ce sont soit les nombres de l'exemple,
-                            soit les nombres du vrai input : la
-                            fonction ne fait aucune différence.
+        lines (list[int]) : Les données déjà parsées par parse() :
+                            la liste des ID, un par ligne. Ce sont
+                            soit les nombres de l'exemple, soit
+                            ceux du vrai input : la fonction ne
+                            fait aucune différence.
 
     Retour :
-        int : La réponse de la partie 1.
-              (Changer le type de retour si le puzzle demande
-              autre chose, ex. : une chaîne de caractères.)
+        int : Le produit des trois ID les plus fréquents.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
-"""
-def part1(lines) -> int:
+    Exemple :
+        Sur l'exemple de l'énoncé, les trois ID les plus
+        fréquents sont 76, 57 et 43 : la fonction retourne
+        76 × 57 × 43 = 186276.
+    """
     
     # Création d'un dictionnaire pour compter les occurrences de chaque nombre
     occurrences = {}
@@ -121,8 +126,8 @@ def part1(lines) -> int:
     return top_three_product
 
 
-"""
-    Retourne la fréquence contenue dans une paire (ID, fréquence).
+def par_frequence(paire):
+    """Retourne la fréquence contenue dans une paire (ID, fréquence).
 
     Cette fonction sert de critère de tri pour sorted() : elle dit
     à sorted() quelle valeur regarder pour comparer les paires.
@@ -135,29 +140,31 @@ def part1(lines) -> int:
     Retour :
         int : La fréquence, soit le deuxième élément de la paire.
     """
-def par_frequence(paire):
+    
     return paire[1]
 
 
-"""
-    Résout la partie 2 du puzzle.
+def part2(lines: list[int]) -> int:
+    """Compte les occurrences de chaque ID et multiplie les trois moins fréquents.
 
-    La partie 2 se débloque seulement après avoir réussi la partie 1
-    sur le site. Elle repart des MÊMES données, mais avec une règle
-    ou une question différente : on réutilise donc souvent une partie
-    du travail de part1(), sans le copier-coller au complet.
+    Même comptage que part1(), mais le tri se fait par fréquence
+    croissante : on multiplie les trois premiers, c'est-à-dire
+    les trois ID les plus rares de la liste.
 
     Paramètres :
-        lines (list[int]) : Les données déjà parsées par parse(),
+        lines (list[int]) : Les données déjà parsées par parse() :
+                            la liste des ID, un par ligne,
                             exactement comme pour part1().
 
     Retour :
-        int : La réponse de la partie 2.
+        int : Le produit des trois ID les moins fréquents.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
-"""
-def part2(lines) -> int:
+    Exemple :
+        Sur l'exemple de l'énoncé, les trois ID les moins
+        fréquents sont 45, 78 et 55 : la fonction retourne
+        45 × 78 × 55 = 193050.
+    """
+    
     # Création d'un dictionnaire pour compter les occurrences de chaque nombre
     occurrences = {}
     
@@ -183,7 +190,8 @@ def part2(lines) -> int:
     return bottom_three_product
 
 
-"""
+def main():
+    """
     Point d'entrée du script : lance l'exemple, puis le vrai input.
 
     Étapes :
@@ -199,8 +207,7 @@ def part2(lines) -> int:
     Retour :
         None : Cette fonction ne retourne rien, elle affiche.
     """
-def main():
-    
+        
     # Étape 0 : Récupération de l'exemple et du vrai input, déjà parsés
     example = parse(read_input("example.txt"))
 
