@@ -16,6 +16,7 @@ Organisation du code :
     - parse()      : transforme le texte brut en données utilisables.
     - part1()      : résout la partie 1 à partir des données parsées.
     - part2()      : résout la partie 2 à partir des mêmes données.
+    - rearrange()  : réorganise les données pour faciliter le traitement.
     - main()       : orchestre le tout (exemple d'abord, input ensuite).
 """
 from pathlib import Path
