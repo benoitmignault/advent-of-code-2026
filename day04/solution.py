@@ -65,25 +65,101 @@ def parse(data: str) -> list[str]:
 
 
 def part1(lines: list[str]) -> int:
-    """Résout la partie 1 du puzzle.
+    """Calcule le nombre total d'instructions pour tous les codes-barres.
+
+    Pour chaque code-barres de la liste, trouve son nombre
+    minimal d'instructions avec min_instructions(), et
+    additionne le tout.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse().
-                            Ce sont soit les lignes de l'exemple,
-                            soit les lignes du vrai input : la
-                            fonction ne fait aucune différence.
+        lines (list[str]) : Les codes-barres déjà parsés par
+                            parse() : un code-barres par élément.
+                            Ce sont soit ceux de l'exemple, soit
+                            ceux du vrai input : la fonction ne
+                            fait aucune différence.
 
     Retour :
-        int : La réponse de la partie 1.
-              (Changer le type de retour si le puzzle demande
-              autre chose, ex. : une chaîne de caractères.)
+        int : Le nombre total d'instructions requises pour
+              réimprimer tous les codes-barres.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
+    Exemple :
+        >>> part1(['rgbrgbrgbr', '?rv', 'o??v???y', '??bg?v??', '??b?????', '???'])
+        16
     """
-    # TODO
-    return 0
+    total = 0
 
+    for barcode in lines:
+        total = total + min_instructions(barcode)
+
+    return total
+
+
+def is_valid(barcode: str, k: int) -> bool:
+    """Vérifie si une longueur k peut produire le code-barres.
+
+    Les positions se répartissent en k groupes (les positions
+    d'un même groupe sont imprimées par la même instruction).
+    Pour chaque groupe, on retient la première lettre connue
+    rencontrée : toute autre lettre connue du groupe doit
+    être identique, sinon il y a contradiction. Un '?' ne
+    contredit jamais rien et ne remplace pas la lettre retenue.
+
+    Paramètres :
+        barcode (str) : Le code-barres à vérifier.
+        k (int) : La longueur de séquence candidate.
+
+    Retour :
+        bool : True si aucune contradiction, False sinon.
+
+    Exemple :
+        >>> is_valid("rgbrgbrgbr", 3)
+        True
+        >>> is_valid("o??v???y", 1)
+        False
+    """
+    for slot in range(k):
+        group_letter = '?'
+        print("  groupe", slot, ":")
+        for i in range(slot, len(barcode), k):
+            letter = barcode[i]
+
+            if letter != '?':
+                if group_letter == '?':
+                    group_letter = letter
+                    print("    groupe", slot, ": lettre retenue =", letter)
+                elif letter != group_letter:
+                    print("    groupe", slot, ": CONTRADICTION,", letter, "contre", group_letter)
+                    return False
+
+    return True
+
+
+def min_instructions(barcode: str) -> int:
+    """Trouve le plus petit nombre d'instructions pour un code-barres.
+
+    Essaie les longueurs 1, 2, 3, ... dans l'ordre, et retourne
+    la première que is_valid() accepte. La longueur égale au
+    code-barres lui-même marche toujours, donc la recherche
+    se termine toujours.
+
+    Paramètres :
+        barcode (str) : Le code-barres à reproduire.
+
+    Retour :
+        int : Le nombre minimal d'instructions requis.
+
+    Exemple :
+        >>> min_instructions("rgbrgbrgbr")
+        3
+        >>> min_instructions("?rv")
+        2
+    """
+    for k in range(1, len(barcode) + 1):
+        print("Test longueur", k, "pour", barcode)
+        if is_valid(barcode, k):
+            return k
+        
+    return len(barcode)    
 
 def part2(lines: list[str]) -> int:
     """Résout la partie 2 du puzzle.
