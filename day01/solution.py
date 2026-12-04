@@ -78,24 +78,28 @@ def parse(data):
     return nombres
 
 
-"""
-    Résout la partie 1 du puzzle.
+def part1(lines: list[int]) -> int:
+    """Compte les occurrences de chaque ID et multiplie les trois plus fréquents.
+
+    Parcourt la liste des ID, compte combien de fois chacun
+    apparaît, trie les ID par fréquence décroissante et
+    multiplie les trois premiers.
 
     Paramètres :
-        lines (list[int]) : Les données déjà parsées par parse().
-                            Ce sont soit les nombres de l'exemple,
-                            soit les nombres du vrai input : la
-                            fonction ne fait aucune différence.
+        lines (list[int]) : Les données déjà parsées par parse() :
+                            la liste des ID, un par ligne. Ce sont
+                            soit les nombres de l'exemple, soit
+                            ceux du vrai input : la fonction ne
+                            fait aucune différence.
 
     Retour :
-        int : La réponse de la partie 1.
-              (Changer le type de retour si le puzzle demande
-              autre chose, ex. : une chaîne de caractères.)
+        int : Le produit des trois ID les plus fréquents.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
-"""
-def part1(lines) -> int:
+    Exemple :
+        Sur l'exemple de l'énoncé, les trois ID les plus
+        fréquents sont 76, 57 et 43 : la fonction retourne
+        76 × 57 × 43 = 186276.
+    """
     
     # Création d'un dictionnaire pour compter les occurrences de chaque nombre
     occurrences = {}
@@ -122,8 +126,8 @@ def part1(lines) -> int:
     return top_three_product
 
 
-"""
-    Retourne la fréquence contenue dans une paire (ID, fréquence).
+def par_frequence(paire):
+    """Retourne la fréquence contenue dans une paire (ID, fréquence).
 
     Cette fonction sert de critère de tri pour sorted() : elle dit
     à sorted() quelle valeur regarder pour comparer les paires.
@@ -136,29 +140,31 @@ def part1(lines) -> int:
     Retour :
         int : La fréquence, soit le deuxième élément de la paire.
     """
-def par_frequence(paire):
+    
     return paire[1]
 
 
-"""
-    Résout la partie 2 du puzzle.
+def part2(lines: list[int]) -> int:
+    """Compte les occurrences de chaque ID et multiplie les trois moins fréquents.
 
-    La partie 2 se débloque seulement après avoir réussi la partie 1
-    sur le site. Elle repart des MÊMES données, mais avec une règle
-    ou une question différente : on réutilise donc souvent une partie
-    du travail de part1(), sans le copier-coller au complet.
+    Même comptage que part1(), mais le tri se fait par fréquence
+    croissante : on multiplie les trois premiers, c'est-à-dire
+    les trois ID les plus rares de la liste.
 
     Paramètres :
-        lines (list[int]) : Les données déjà parsées par parse(),
+        lines (list[int]) : Les données déjà parsées par parse() :
+                            la liste des ID, un par ligne,
                             exactement comme pour part1().
 
     Retour :
-        int : La réponse de la partie 2.
+        int : Le produit des trois ID les moins fréquents.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
-"""
-def part2(lines) -> int:
+    Exemple :
+        Sur l'exemple de l'énoncé, les trois ID les moins
+        fréquents sont 45, 78 et 55 : la fonction retourne
+        45 × 78 × 55 = 193050.
+    """
+    
     # Création d'un dictionnaire pour compter les occurrences de chaque nombre
     occurrences = {}
     
