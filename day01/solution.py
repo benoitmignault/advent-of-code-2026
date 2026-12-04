@@ -26,26 +26,27 @@ from pathlib import Path
 # peu importe à partir de quel dossier on lance le script.
 BASE_DIR = Path(__file__).parent
 
-"""
-    Lit un fichier texte situé dans le même dossier que solution.py.
+
+def read_input(filename: str) -> str:    
+    """Lit un fichier texte situé dans le même dossier que solution.py.
 
     Paramètres :
         filename (str) : Nom du fichier à lire, sans chemin.
-                         Ex. : "example.txt" ou "input.txt".
+        Ex. : "example.txt" ou "input.txt".
 
     Retour :
         str : Le contenu complet du fichier, sans les espaces ni les
-              sauts de ligne au début et à la fin (strip()).
+            sauts de ligne au début et à la fin (strip()).
 
     Exemple :
         >>> texte = read_input("example.txt")
-"""
-def read_input(filename: str) -> str:
+    """
+    
     return (BASE_DIR / filename).read_text(encoding="utf-8").strip()
 
 
-"""
-    Transforme le texte brut en une structure facile à parcourir.
+def parse(data):
+    """Transforme le texte brut en une structure facile à parcourir.
 
     Pour le Jour 1, chaque ligne du texte contient un nombre :
     on convertit chaque ligne non vide en entier.
@@ -60,8 +61,7 @@ def read_input(filename: str) -> str:
     Exemple :
         >>> parse("57\n57\n55")
         [57, 57, 55]
-"""
-def parse(data):
+    """
     
     # Pour l'exemple du jour 1, on veut une liste de nombres entiers.
     nombres = []
