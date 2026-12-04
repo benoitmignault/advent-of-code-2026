@@ -15,6 +15,7 @@ Organisation du code :
     - read_input() : lit un fichier texte, rien d'autre.
     - parse()      : transforme le texte brut en données utilisables.
     - part1()      : résout la partie 1 à partir des données parsées.
+    - par_frequence() : fonction de tri pour part1().
     - part2()      : résout la partie 2 à partir des mêmes données.
     - main()       : orchestre le tout (exemple d'abord, input ensuite).
 """
