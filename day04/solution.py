@@ -223,8 +223,8 @@ def main():
     #print(is_valid("rgbrgbrgbr", 2))   # attendu : False
     #print(is_valid("?rv", 1))          # attendu : False
     #print(is_valid("?rv", 2))          # attendu : True
-    #print("Example - Part 1:", part1(example))
-    print(min_instructions("rgbrgbrgbr"))   # 3
+    print("Example - Part 1:", part1(example))
+    #print(min_instructions("rgbrgbrgbr"))   # 3
     #print(min_instructions("?rv"))          # 2
     #print(min_instructions("o??v???y"))     # 5
     #print(min_instructions("??bg?v??"))     # 4
@@ -232,8 +232,8 @@ def main():
     #print(min_instructions("???"))          # 1
 
     # --- Étape 2 : le vrai input, partie 1 ---
-    #if has_input:
-        #print("Part 1:", part1(data))
+    if has_input:
+        print("Part 1:", part1(data))
 
     # --- Étape 3 : l'exemple, partie 2 ---
     # print(example)
