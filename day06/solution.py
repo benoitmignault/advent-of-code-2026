@@ -216,7 +216,7 @@ def explore(connections: dict[int, set[int]], start: int) -> dict[int, int]:
     return distances
 
 
-def part2(lines: list[str]) -> int:
+def part2(connections: dict[int, set[int]]) -> str:
     """Résout la partie 2 du puzzle.
 
     La partie 2 se débloque seulement après avoir réussi la partie 1
