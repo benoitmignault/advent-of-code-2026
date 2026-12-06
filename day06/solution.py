@@ -160,7 +160,34 @@ def part1(connections: dict[int, set[int]]) -> int:
         
     return -1  # Ne devrait jamais arriver avec une grille valide
 
-def explore(connections, start):
+def explore(connections: dict[int, set[int]], start: int) -> dict[int, int]:
+    """Explore la grille niveau par niveau depuis une lumière de départ.
+
+    Parcours en largeur : on avance par niveaux successifs (les
+    voisines du niveau courant forment le niveau suivant), en
+    n'inscrivant chaque lumière qu'à sa première visite — ce qui
+    garantit que son niveau de première visite est sa plus courte
+    distance depuis le départ. L'exploration s'arrête quand un
+    niveau ne découvre plus aucune nouvelle lumière.
+
+    Paramètres :
+        connections (dict[int, set[int]]) : Les connexions parsées
+            par parse(). Clé : l'ID d'une lumière ; valeur :
+            l'ensemble des IDs de ses voisines.
+        start (int) : L'ID de la lumière de départ (distance 0).
+
+    Retour :
+        dict[int, int] : Les distances depuis le départ.
+            Clé : l'ID d'une lumière ; valeur : sa distance
+            (en nombre de fils) depuis start.
+
+    Exemple :
+        >>> connections = {7: {8, 5}, 8: {3, 6, 7}, 6: {8, 9, 5, 1},
+        ...                9: {2, 4, 6}, 1: {3, 4, 6}, 4: {1, 9},
+        ...                5: {2, 6, 7}, 2: {9, 5}, 3: {8, 1}}
+        >>> explore(connections, 7)
+        {7: 0, 8: 1, 5: 1, 3: 2, 6: 2, 2: 2, 9: 3, 1: 3, 4: 4}
+    """
     distances = {start: 0} # dictionnaire : il y a un « : » → clé start, valeur 0
     current = {start}      # ensemble : aucun « : » → juste l'élément start
     level = 0
