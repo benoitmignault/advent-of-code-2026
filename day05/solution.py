@@ -180,7 +180,7 @@ def apply_button(value: int, button: str) -> int:
     return value * 10 + int(button)
 
 
-def part2(lines: list[str]) -> int:
+def part2(buttons: list[str]) -> int:
     """Résout la partie 2 du puzzle.
 
     La partie 2 se débloque seulement après avoir réussi la partie 1
@@ -189,8 +189,7 @@ def part2(lines: list[str]) -> int:
     du travail de part1(), sans le copier-coller au complet.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse(),
-                            exactement comme pour part1().
+        buttons (list[str]) : Les boutons disponibles.
 
     Retour :
         int : La réponse de la partie 2.
