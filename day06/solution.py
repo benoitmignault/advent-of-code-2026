@@ -160,6 +160,7 @@ def part1(connections: dict[int, set[int]]) -> int:
         
     return -1  # Ne devrait jamais arriver avec une grille valide
 
+
 def explore(connections: dict[int, set[int]], start: int) -> dict[int, int]:
     """Explore la grille niveau par niveau depuis une lumière de départ.
 
