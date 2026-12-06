@@ -107,7 +107,7 @@ def part1(buttons: list[str]) -> int:
                 # pour chaque bouton, on calcule le nombre atteint en appuyant dessus
                 next_level.append(apply_button(number, button))
         
-        # on met à jour les nombres atteints et le niveau en cours
+        # on met à jour les nombres atteints et le niveau en cours, mais en ne tient pas compte des doublons, ils seront éliminés avec l'update du prochain tour
         reached.update(next_level)
         current = next_level # on passe au niveau suivant, on ne tient pas compte si il y a des doublons, ils seront éliminés avec l'update du prochain tour                      
     
