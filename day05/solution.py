@@ -47,19 +47,19 @@ def read_input(filename: str) -> str:
 def parse(data: str) -> list[str]:
     """Transforme le texte brut en une structure facile à parcourir.
 
-    C'est ICI qu'on adapte le découpage selon le puzzle du jour :
-    par lignes (défaut), par nombres, par blocs séparés par une
-    ligne vide, en grille de caractères, etc.
+    Les boutons sont séparés par des espaces et entourés de crochets ;
+    cette fonction retire les crochets pour retourner leurs libellés.
 
     Paramètres :
-        data (str) : Le texte brut retourné par read_input().
+        data (str) : Le texte brut retourné par read_input(), par exemple
+                     "[9] [*9]".
 
     Retour :
-        list[str] : Une liste contenant une entrée par ligne du texte.
+        list[str] : Les libellés des boutons sans leurs crochets.
 
     Exemple :
-        >>> parse("ligne 1\nligne 2")
-        ['ligne 1', 'ligne 2']
+        >>> parse("[9] [*9]")
+        ['9', '*9']
     """
     
     buttons = []
