@@ -225,17 +225,113 @@ def part2(connections: dict[int, set[int]]) -> str:
     du travail de part1(), sans le copier-coller au complet.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse(),
+        connections (dict[int, set[int]]) : Les données déjà parsées par parse(),
                             exactement comme pour part1().
 
     Retour :
-        int : La réponse de la partie 2.
+        str : La réponse de la partie 2.
 
     À faire :
         Remplacer le ``return 0`` par le vrai calcul du jour.
     """
-    # TODO
-    return 0
+    """
+    1. (r, c)        identité
+    2. (c, n-r)      rotation 90°
+    3. (n-r, n-c)    rotation 180°
+    4. (n-c, r)      rotation 270°
+    5. (r, n-c)      miroir horizontal
+    6. (n-r, c)      miroir vertical
+    7. (c, r)        transposée
+    8. (n-c, n-r)    anti-diagonale
+    """    
+    TARGET_1 = (47, 30)   # place imposée à la lumière 1
+    TARGET_2 = (29, 59)   # place imposée à la lumière 2
+    TARGET_3 = (56, 35)   # place imposée à la lumière 3
+    LIGHT_ID = 2026        # la lumière cherchée
+    
+    size = isqrt(len(connections))
+    size_minus_1 = size - 1  
+    
+    positions = build_positions(connections)
+    print("Lumière 1 :", positions[1])
+    print("Lumière 2 :", positions[2])
+    print("Lumière 3 :", positions[3])
+    
+    # On passe à travers les 8 orientations possibles pour trouver celle qui respecte les positions imposées
+    for sense in range(8):
+        
+        # On récupère les positions de bases des trois lumières de tests
+        r1, c1 = positions[1]
+        r2, c2 = positions[2]
+        r3, c3 = positions[3]
+        
+        p1 = orient(r1, c1, sense, size_minus_1)
+        p2 = orient(r2, c2, sense, size_minus_1)
+        p3 = orient(r3, c3, sense, size_minus_1)
+        
+        # La distance entre la lumière de ma grille et la grille imposée par le système
+        dx = TARGET_1[0] - p1[0]
+        dy = TARGET_1[1] - p1[1]
+               
+        # On vérifie si les trois lumières sont aussi à la bonne position avec le même décalage 
+        if (p1[0] + dx, p1[1] + dy) == TARGET_1 and (p2[0] + dx, p2[1] + dy) == TARGET_2 and (p3[0] + dx, p3[1] + dy) == TARGET_3:
+            r, c = positions[LIGHT_ID]
+            px, py = orient(r, c, sense, size_minus_1)
+            
+            return f"{px + dx},{py + dy}"
+    
+    return "Impossible de trouver une orientation qui respecte les positions imposées"
+
+
+def build_positions(connections: dict[int, set[int]]) -> dict[int, tuple[int, int]]:
+    # 1. side + les coins (même logique que part1)
+    # 2. distances_a = explore(connections, coin_a)
+    #    distances_b = explore(connections, coin_b)
+    # 3. la boucle des formules → positions[node] = (row, col)
+    # 4. return positions
+    side = isqrt(len(connections))          # 3 sur l'exemple
+
+    corners = []                            # les coins : degré 2
+    for node, neighbors in connections.items():
+        if len(neighbors) == 2:
+            corners.append(node)            # → [7, 4, 2, 3]
+
+    corner_a = corners[0]                   # A = 7
+    distances_a = explore(connections, corner_a)   # 1re exploration
+
+    corner_b = -1                           # B : le coin à distance side − 1 de A
+    for corner in corners:
+        if distances_a[corner] == side - 1:
+            corner_b = corner               # → 2
+            break
+
+    distances_b = explore(connections, corner_b)   # 2e exploration
+
+    positions = {}                          # les formules, pour tout le monde
+    for node in connections:
+        col = (distances_a[node] - distances_b[node] + side - 1) // 2
+        row = distances_a[node] - col
+        positions[node] = (row, col)
+
+    return positions
+    
+
+def orient(row, col, sense, n):
+    if sense == 0:
+        return (row, col)
+    if sense == 1:
+        return (col, n - row)
+    if sense == 2:
+        return (n - row, n - col)
+    if sense == 3:
+        return (n - col, row)
+    if sense == 4:
+        return (row, n - col)
+    if sense == 5:
+        return (n - row, col)
+    if sense == 6:
+        return (col, row)
+    return (n - col, n - row)   # sense == 7
 
 
 def main():
