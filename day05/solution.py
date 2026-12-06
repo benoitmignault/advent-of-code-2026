@@ -183,19 +183,28 @@ def apply_button(value: int, button: str) -> int:
 def part2(buttons: list[str]) -> int:
     """Résout la partie 2 du puzzle.
 
-    La partie 2 se débloque seulement après avoir réussi la partie 1
-    sur le site. Elle repart des MÊMES données, mais avec une règle
-    ou une question différente : on réutilise donc souvent une partie
-    du travail de part1(), sans le copier-coller au complet.
+    Même exploration que la partie 1, mais sans limite de
+    pressions : on continue niveau par niveau tant qu'il se
+    découvre des nombres nouveaux. L'écran affiche au plus
+    quatre chiffres : si un bouton ferait dépasser 9999, il
+    ne fait rien (la valeur reste inchangée). Quand un niveau
+    complet ne produit aucun nombre nouveau, tout ce qui est
+    atteignable a été atteint, et la réponse est la somme des
+    nombres distincts ramassés.
 
     Paramètres :
-        buttons (list[str]) : Les boutons disponibles.
+        buttons (list[str]) : Les boutons du micro-ondes, déjà
+                              parsés par parse() (sans crochets),
+                              les mêmes qu'en partie 1.
 
     Retour :
-        int : La réponse de la partie 2.
+        int : La somme de tous les nombres distincts
+              atteignables en un nombre quelconque de
+              pressions de boutons.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
+    Exemple :
+        >>> part2(['9', '*9', '/2', '1->9', 'oct', 'bksp'])
+        35332647
     """
     reached = {0} # tous les nombres atteints, sans doublons (le niveau 0)
     current = [0] # les nombres du niveau en cours itération
