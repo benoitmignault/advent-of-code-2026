@@ -45,23 +45,24 @@ def read_input(filename: str) -> str:
 
 
 def parse(data: str) -> list[str]:
-    """Transforme le texte brut en une structure facile à parcourir.
+    """Découpe le texte brut en liste de boutons, sans les crochets.
 
-    Les boutons sont séparés par des espaces et entourés de crochets ;
-    cette fonction retire les crochets pour retourner leurs libellés.
+    Le texte contient les boutons entre crochets, séparés par
+    des espaces (ex. : "[9] [*9] [/2]"). On sépare d'abord sur
+    les espaces avec split(), puis on enlève les crochets de
+    chaque morceau avec le tranchage [1:-1].
 
     Paramètres :
-        data (str) : Le texte brut retourné par read_input(), par exemple
-                     "[9] [*9]".
+        data (str) : Le texte brut retourné par read_input().
 
     Retour :
-        list[str] : Les libellés des boutons sans leurs crochets.
+        list[str] : Les boutons, un par élément, sans crochets.
+                    Ex. : ['9', '*9', '/2', '1->9', 'oct', 'bksp'].
 
     Exemple :
-        >>> parse("[9] [*9]")
-        ['9', '*9']
-    """
-    
+        >>> parse("[9] [*9] [/2] [1->9] [oct] [bksp]")
+        ['9', '*9', '/2', '1->9', 'oct', 'bksp']
+    """    
     buttons = []
 
     for token in data.split():
