@@ -229,10 +229,19 @@ def part2(connections: dict[int, set[int]], target_1: tuple[int, int] = (47, 30)
     trois ancres est le bon ; on y lit les coordonnées de la
     lumière cherchée (LIGHT_ID), au format "x,y".
 
+    Les ancres et la lumière cherchée sont des paramètres optionnels
+    dont les valeurs par défaut sont celles du vrai puzzle : l'appel
+    part2(data) les utilise telles quelles, et l'étape 3 de main()
+    passe les valeurs de l'exemple pour valider le "12,22" attendu.
+
     Paramètres :
         connections (dict[int, set[int]]) : Les connexions parsées
             par parse(). Clé : l'ID d'une lumière ; valeur :
             l'ensemble des IDs de ses voisines.
+        target_1 (tuple[int, int]) : La place imposée à la lumière 1.
+        target_2 (tuple[int, int]) : La place imposée à la lumière 2.
+        target_3 (tuple[int, int]) : La place imposée à la lumière 3.
+        light_id (int) : L'ID de la lumière cherchée.
 
     Retour :
         str : Les coordonnées de la lumière cherchée, au format
