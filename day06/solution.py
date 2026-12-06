@@ -240,10 +240,10 @@ def part2(connections: dict[int, set[int]]) -> str:
         Sur l'exemple, avec les ancres (11, 20), (10, 22), (12, 20)
         et la lumière 7 cherchée, retourne "12,22".
     """
-    TARGET_1 = (47, 30)   # place imposée à la lumière 1
-    TARGET_2 = (29, 59)   # place imposée à la lumière 2
-    TARGET_3 = (56, 35)   # place imposée à la lumière 3
-    LIGHT_ID = 2026        # la lumière cherchée
+    TARGET_1 = target_1   # place imposée à la lumière 1
+    TARGET_2 = target_2   # place imposée à la lumière 2
+    TARGET_3 = target_3   # place imposée à la lumière 3
+    LIGHT_ID = light_id   # la lumière cherchée
     
     size = isqrt(len(connections))
     size_minus_1 = size - 1  
