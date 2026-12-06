@@ -90,7 +90,7 @@ def parse(data: str) -> dict[int, set[int]]:
                connections[link] = set()
            
            connections[node].add(link)
-           connections[link].add(node)    
+           connections[link].add(node) 
     
     return connections
 
@@ -207,7 +207,7 @@ def explore(connections: dict[int, set[int]], start: int) -> dict[int, int]:
             for neighbor in connections[node]:
                 if neighbor not in distances:
                     # On assigne la distance à un noeud par rapport à un coin 
-                    distances[neighbor] = level
+                    distances[neighbor] = level                    
                     next_level.add(neighbor)
 
         # Les noeuds à vérifier pour le niveau suivant, s'il y a lieu
