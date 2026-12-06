@@ -61,7 +61,13 @@ def parse(data: str) -> list[str]:
         >>> parse("ligne 1\nligne 2")
         ['ligne 1', 'ligne 2']
     """
-    return data.splitlines()
+    
+    buttons = []
+
+    for token in data.split():
+        buttons.append(token[1:-1])
+
+    return buttons
 
 
 def part1(lines: list[str]) -> int:
