@@ -20,6 +20,7 @@ Organisation du code :
 """
 
 from pathlib import Path
+from math import isqrt
 
 # Dossier où se trouve CE fichier solution.py (ex. : day01/).
 # On s'en sert pour ouvrir example.txt / input.txt qui sont à côté,
