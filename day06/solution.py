@@ -45,24 +45,54 @@ def read_input(filename: str) -> str:
     return (BASE_DIR / filename).read_text(encoding="utf-8").strip()
 
 
-def parse(data: str) -> list[str]:
-    """Transforme le texte brut en une structure facile à parcourir.
+def parse(data: str) -> dict[int, set[int]]:
+    """Transforme le manuel d'instructions en dictionnaire de connexions.
 
-    C'est ICI qu'on adapte le découpage selon le puzzle du jour :
-    par lignes (défaut), par nombres, par blocs séparés par une
-    ligne vide, en grille de caractères, etc.
+    Chaque ligne du manuel a la forme « nœud-voisin1,voisin2,... ».
+    Les connexions ne sont pas directionnelles : chaque fil nommé
+    est inscrit des deux côtés (le nœud chez le voisin, et le
+    voisin chez le nœud). Les voisins sont rangés dans un ensemble
+    pour garantir des liens uniques, même si un fil était nommé
+    deux fois dans le manuel.
 
     Paramètres :
         data (str) : Le texte brut retourné par read_input().
 
     Retour :
-        list[str] : Une liste contenant une entrée par ligne du texte.
+        dict[int, set[int]] : Les connexions de la grille.
+            Clé : l'ID d'une lumière.
+            Valeur : l'ensemble des IDs de ses voisines.
 
     Exemple :
-        >>> parse("ligne 1\nligne 2")
-        ['ligne 1', 'ligne 2']
+        >>> parse("5-7,6,2")
+        {5: {2, 6, 7}, 7: {5}, 6: {5}, 2: {5}}
     """
-    return data.splitlines()
+    # Création d'un dictionnaire vide pour stocker les connexions possibles
+    connections = {}
+    
+    # Parcours de chaque ligne pour récupérer les instructions de connexions
+    for line in data.splitlines():        
+        # On récupère les deux parties de la ligne séparées par un tiret
+        parts = line.split("-")
+        node = int(parts[0])
+        
+        # On s'assure que le nœud est bien dans le dictionnaire
+        if node not in connections:
+            # On initialise un ensemble vide pour chaque nœud afin d'éviter les doublons
+            connections[node] = set() # Une simple protection
+        
+        for text in parts[1].split(","):
+           # Un lien potentiel est ajouté à l'ensemble des connexions du nœud
+           # Mais ce lien devient aussi une connexion pour le nœud cible, donc on ajoute les deux côtés
+           link = int(text)
+           
+           if link not in connections:
+               connections[link] = set()
+           
+           connections[node].add(link)
+           connections[link].add(node)    
+    
+    return connections
 
 
 def part1(lines: list[str]) -> int:
