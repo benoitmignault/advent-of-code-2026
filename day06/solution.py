@@ -216,7 +216,9 @@ def explore(connections: dict[int, set[int]], start: int) -> dict[int, int]:
     return distances
 
 
-def part2(connections: dict[int, set[int]]) -> str:
+def part2(connections: dict[int, set[int]], target_1: tuple[int, int] = (47, 30),
+          target_2: tuple[int, int] = (29, 59), target_3: tuple[int, int] = (56, 35),
+          light_id: int = 2026) -> str:
     """Trouve les coordonnées de la lumière cherchée, grille orientée.
 
     On reconstruit d'abord les positions relatives avec
