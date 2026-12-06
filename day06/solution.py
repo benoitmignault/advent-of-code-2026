@@ -280,11 +280,33 @@ def part2(connections: dict[int, set[int]]) -> str:
 
 
 def build_positions(connections: dict[int, set[int]]) -> dict[int, tuple[int, int]]:
-    # 1. side + les coins (même logique que part1)
-    # 2. distances_a = explore(connections, coin_a)
-    #    distances_b = explore(connections, coin_b)
-    # 3. la boucle des formules → positions[node] = (row, col)
-    # 4. return positions
+    """Reconstruit la position relative de chaque lumière dans la grille.
+    
+    On repère les coins (les lumières à exactement 2 voisines), puis
+    on explore la grille niveau par niveau depuis deux coins voisins
+    de bord : chaque exploration donne la distance de chaque lumière
+    depuis ce coin. Les deux distances se combinent pour donner la
+    rangée et la colonne de chaque lumière dans un repère local,
+    dont le sens est arbitraire (il sera fixé par les ancres dans
+    part2).
+
+    Paramètres :
+        connections (dict[int, set[int]]) : Les connexions parsées
+            par parse(). Clé : l'ID d'une lumière ; valeur :
+            l'ensemble des IDs de ses voisines.
+
+    Retour :
+        dict[int, tuple[int, int]] : Les positions relatives.
+            Clé : l'ID d'une lumière ; valeur : (rangée, colonne)
+            dans le repère local.
+
+    Exemple :
+        >>> connections = {7: {8, 5}, 8: {3, 6, 7}, 6: {8, 9, 5, 1},
+        ...                9: {2, 4, 6}, 1: {3, 4, 6}, 4: {1, 9},
+        ...                5: {2, 6, 7}, 2: {9, 5}, 3: {8, 1}}
+        >>> build_positions(connections)
+        {7: (0, 0), 8: (1, 0), 6: (1, 1), 9: (1, 2), 1: (2, 1), 4: (2, 2), 5: (0, 1), 2: (0, 2), 3: (2, 0)}
+    """
     side = isqrt(len(connections))          # 3 sur l'exemple
 
     corners = []                            # les coins : degré 2
