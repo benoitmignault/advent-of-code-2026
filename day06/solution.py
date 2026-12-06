@@ -334,22 +334,59 @@ def build_positions(connections: dict[int, set[int]]) -> dict[int, tuple[int, in
     return positions
     
 
-def orient(row, col, sense, n):
+def orient(row: int, col: int, sense: int, n: int) -> tuple[int, int]:
+    """Applique une des 8 orientations possibles à une position.
+
+    Les 8 sens d'une grille carrée : les 4 rotations (0, 90, 180
+    et 270 degrés), chacune avec ou sans retournement (miroir).
+    Le sens 0 est l'identité. n est le plus grand index valide
+    (side - 1) : le miroir d'un index c est n - c.
+    
+    1. (r, c)        identité
+    2. (c, n-r)      rotation 90°
+    3. (n-r, n-c)    rotation 180°
+    4. (n-c, r)      rotation 270°
+    5. (r, n-c)      miroir horizontal
+    6. (n-r, c)      miroir vertical
+    7. (c, r)        transposée
+    8. (n-c, n-r)    anti-diagonale
+    
+    Paramètres :
+        row (int) : La rangée de la position à orienter.
+        col (int) : La colonne de la position à orienter.
+        sense (int) : Le numéro du sens, de 0 à 7.
+        n (int) : Le plus grand index valide (side - 1).
+
+    Retour :
+        tuple[int, int] : La position transformée (rangée, colonne).
+
+    Exemple :
+        >>> orient(2, 1, 0, 2)
+        (2, 1)
+        >>> orient(2, 1, 7, 2)
+        (1, 0)
+    """
     if sense == 0:
         return (row, col)
+    
     if sense == 1:
         return (col, n - row)
+    
     if sense == 2:
         return (n - row, n - col)
+    
     if sense == 3:
         return (n - col, row)
     if sense == 4:
         return (row, n - col)
+    
     if sense == 5:
         return (n - row, col)
+    
     if sense == 6:
         return (col, row)
-    return (n - col, n - row)   # sense == 7
+    
+    return (n - col, n - row) 
 
 
 def main():
