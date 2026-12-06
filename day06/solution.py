@@ -94,26 +94,72 @@ def parse(data: str) -> dict[int, set[int]]:
     
     return connections
 
+def part1(connections: dict[int, set[int]]) -> int:
+    """Trouve l'ID de la lumière exactement au milieu de la grille.
 
-def part1(lines: list[str]) -> int:
-    """Résout la partie 1 du puzzle.
+    Le côté de la grille est la racine carrée du nombre de lumières.
+    On repère d'abord les coins (les lumières à exactement 2
+    voisines), puis on explore la grille niveau par niveau depuis
+    deux coins voisins de bord : chaque exploration donne, dans un
+    dictionnaire, la distance de chaque lumière depuis ce coin. La
+    lumière du centre est la seule dont les deux distances valent
+    côté − 1, soit (côté // 2) + (côté // 2) : la moitié du trajet
+    dans chaque dimension.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse().
-                            Ce sont soit les lignes de l'exemple,
-                            soit les lignes du vrai input : la
-                            fonction ne fait aucune différence.
+        connections (dict[int, set[int]]) : Les connexions parsées
+            par parse(). Clé : l'ID d'une lumière ; valeur :
+            l'ensemble des IDs de ses voisines.
 
     Retour :
-        int : La réponse de la partie 1.
-              (Changer le type de retour si le puzzle demande
-              autre chose, ex. : une chaîne de caractères.)
+        int : L'ID de la lumière au centre de la grille.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
+    Exemple :
+        >>> connections = {7: {8, 5}, 8: {3, 6, 7}, 6: {8, 9, 5, 1},
+        ...                9: {2, 4, 6}, 1: {3, 4, 6}, 4: {1, 9},
+        ...                5: {2, 6, 7}, 2: {9, 5}, 3: {8, 1}}
+        >>> part1(connections)
+        6
     """
-    # TODO
-    return 0
+    # On commence par récupérer la taille de la grille, qui est un carré parfait. 
+    # On peut donc en déduire la racine carrée pour connaître le côté du carré.
+    side = isqrt(len(connections))   # len() d'un dictionnaire = son nombre de clés
+    
+    # Trouvons le milieu de la grille (X, Y), qui est le nœud central. Pour un carré de côté impair, c'est le nœud au centre.
+    center = side // 2  # Le milieu de la grille est à l'index (side // 2, side // 2) si on numérote les nœuds de 0 à side-1 dans chaque dimension.
+    
+    # Pour calculer la distance d'un coin au centre, on doit faire l'addition des deux distances de X et Y, que nous avons avec center
+    distance_corner_to_center = center + center
+        
+    # On récupère les connexions du nœud central 
+    corners = []
+    for node, neighbors in connections.items():
+        if len(neighbors) == 2:     
+            corners.append(node)
+     
+    # On choisit le premier coin au hasard pour commencer l'exploration
+    corner_a = corners[0]    
+    distances_a = explore(connections, corner_a)
+    
+    # Mais le 2e coin doit être égal de distance au centre, donc on choisit le coin qui est voisin du premier coin       
+    corner_b = -1
+    # On comparer chacun des coins avec sa distance par rapport au premier coin pour trouver le coin qui est à la distance du centre
+    for corner in corners:
+        if distances_a[corner] == side - 1:
+            corner_b = corner
+            break
+ 
+    distances_b = explore(connections, corner_b)
+    
+    # Trouver le noeud commun des deux distionnaires de distances qui est à la distance du centre
+    for node, dist_a in distances_a.items():        
+        # Si la distance du noeud du coin A est égale à la distance du centre et que 
+        # la distance du noeud du coin B est aussi égale à la distance du centre, alors c'est le nœud central
+        if dist_a == distance_corner_to_center and distances_b[node] == distance_corner_to_center:
+            return node
+        
+    return -1  # Ne devrait jamais arriver avec une grille valide
+
 
 
 def part2(lines: list[str]) -> int:
