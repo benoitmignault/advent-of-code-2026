@@ -160,6 +160,31 @@ def part1(connections: dict[int, set[int]]) -> int:
         
     return -1  # Ne devrait jamais arriver avec une grille valide
 
+def explore(connections, start):
+    distances = {start: 0} # dictionnaire : il y a un « : » → clé start, valeur 0
+    current = {start}      # ensemble : aucun « : » → juste l'élément start
+    level = 0
+
+    while current:
+        # On commence par le niveau 1 car le niveau 0 est le départ en dehord du while loop
+        level += 1
+        # On prépare un ensemble pour les nœuds du niveau suivant sans doublons
+        next_level = set()
+
+        # Chaque noeud, on doit vérifier ses voisins et les ajouter à l'ensemble du niveau suivant 
+        # si on ne les a pas encore visités
+        for node in current:
+            # On chercher les voisins du nœud actuel dans le dictionnaire des connexions
+            for neighbor in connections[node]:
+                if neighbor not in distances:
+                    # On assigne la distance à un noeud par rapport à un coin 
+                    distances[neighbor] = level
+                    next_level.add(neighbor)
+
+        # Les noeuds à vérifier pour le niveau suivant, s'il y a lieu
+        current = next_level
+
+    return distances
 
 
 def part2(lines: list[str]) -> int:
