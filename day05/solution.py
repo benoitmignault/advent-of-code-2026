@@ -70,25 +70,114 @@ def parse(data: str) -> list[str]:
     return buttons
 
 
-def part1(lines: list[str]) -> int:
+def part1(buttons: list[str]) -> int:
     """Résout la partie 1 du puzzle.
 
+    Explore tous les nombres atteignables en au plus trois
+    pressions de boutons, en partant de 0 : à chaque niveau,
+    chaque bouton est appliqué à chaque nombre du niveau
+    précédent avec apply_button(). Tous les nombres atteints
+    sont ramassés dans un ensemble (donc sans doublons), et
+    la réponse est leur somme.
+
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse().
-                            Ce sont soit les lignes de l'exemple,
-                            soit les lignes du vrai input : la
-                            fonction ne fait aucune différence.
+        buttons (list[str]) : Les boutons du micro-ondes, déjà
+                              parsés par parse() (sans crochets).
+                              Ce sont soit ceux de l'exemple, soit
+                              ceux du vrai input : la fonction ne
+                              fait aucune différence.
 
     Retour :
-        int : La réponse de la partie 1.
-              (Changer le type de retour si le puzzle demande
-              autre chose, ex. : une chaîne de caractères.)
+        int : La somme de tous les nombres distincts
+              atteignables en au plus trois pressions.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
-    """
-    # TODO
-    return 0
+    Exemple :
+        >>> part1(['9', '*9', '/2', '1->9', 'oct', 'bksp'])
+        4268
+    """    
+    reached = {0} # tous les nombres atteints, sans doublons (le niveau 0)
+    current = [0] # les nombres du niveau en cours itération
+    
+    # Utilisation du _ pour rendre la variable anonyme et inutile, on ne s'en sert pas dans la boucle
+    for _ in range(3): # les 3 niveaux de pressions        
+        next_level = [] # les nombres du niveau suivant
+        
+        for number in current:
+            for button in buttons:                
+                # pour chaque bouton, on calcule le nombre atteint en appuyant dessus
+                next_level.append(apply_button(number, button))
+        
+        # on met à jour les nombres atteints et le niveau en cours
+        reached.update(next_level)
+        current = next_level # on passe au niveau suivant, on ne tient pas compte si il y a des doublons, ils seront éliminés avec l'update du prochain tour                      
+    
+    return sum(reached)
+
+
+def apply_button(value: int, button: str) -> int:
+    """Applique un bouton du micro-ondes de luxe sur le nombre affiché.
+
+    Le bouton arrive sans ses crochets (le parse les a enlevés).
+    Six formes possibles :
+        - un nombre (ex. : "3") : il vient se coller à droite du
+          nombre actuel (5 devient 53, soit value * 10 + 3) ;
+        - "*A" : multiplie le nombre actuel par A ;
+        - "/A" : divise le nombre actuel par A, arrondi vers le bas ;
+        - "A->B" : remplace tous les chiffres A du nombre par B ;
+        - "oct" : remplace le nombre par les chiffres de son
+          écriture en octal, relus en décimal (123 devient 173) ;
+        - "bksp" : enlève le dernier chiffre (un nombre à un seul
+          chiffre devient 0).
+
+    Paramètres :
+        value (int) : Le nombre actuellement affiché.
+        button (str) : Le bouton à appliquer, sans crochets.
+                       Ex. : "9", "*9", "/2", "1->9", "oct", "bksp".
+
+    Retour :
+        int : Le nouveau nombre affiché après la pression du bouton.
+
+    Exemple :
+        >>> apply_button(5, "3")
+        53
+        >>> apply_button(123, "oct")
+        173
+        >>> apply_button(101, "1->9")
+        909
+        >>> apply_button(118, "/7")
+        16
+    """        
+    # Nous avons 6 choix de boutons :
+    # - Un nombre unique vient se coller sur le nombre actuel (ex. : 5 + 3 = 53) -> 5 x 10 + 3 = 53
+    # - Une multiplication avec le symbole * en index 0 et le nombre en index de 1 jusqu'à la fin sans la fin (ex. : 5 * 3 = 15)
+    # - Une division entière avec le symbole / en index 0 et le nombre en index de 1 jusqu'à la fin sans la fin (ex. : 5 / 2 = 2)
+    # - Une permutation de nombre avec le symbole '->' en index du milieu avec le premier nombre devant et le second derrière, donc on change chacun des chiffres.
+    # - Un chagement du nombre en octal avec le symbole 'oct'
+    # - Le retrait du dernière chiffre avec le symbole 'bksp', si le nombre est à un chiffre, on retourne 0    
+    
+    if button == "oct":
+        # oct() donne '0o173' ; [2:] enlève le préfixe, int() relit les chiffres en décimal
+        return int(oct(value)[2:])
+       
+    if button == "bksp":
+        # la division entière jette le dernier chiffre ; 5 // 10 = 0, ton cas spécial est gratuit
+        return value // 10  
+    
+    # Est-ce que '->' existe dans le string du bouton ? Si oui, on fait une permutation de chiffres
+    if "->" in button:
+        # '1->9' → ['1', '9']
+        parts = button.split("->")        
+        return int(str(value).replace(parts[0], parts[1]))
+    
+    if button[0] == "*":
+        return value * int(button[1:])
+    
+    if button[0] == "/":
+        # // = division arrondie vers le bas, comme l'énoncé
+        return value // int(button[1:])   
+    
+    # sinon, c'est le bouton-chiffre : isdigit() l'aurait confirmé
+    return value * 10 + int(button)
 
 
 def part2(lines: list[str]) -> int:
