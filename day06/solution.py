@@ -94,6 +94,7 @@ def parse(data: str) -> dict[int, set[int]]:
     
     return connections
 
+
 def part1(connections: dict[int, set[int]]) -> int:
     """Trouve l'ID de la lumière exactement au milieu de la grille.
 
