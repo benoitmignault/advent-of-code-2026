@@ -259,7 +259,7 @@ def main():
     # être absent, par exemple sur un clone frais du dépôt. On le
     # charge seulement s'il existe, sinon on continue avec l'exemple.
     has_input = False
-    data = []
+    data = {}        # dictionnaire vide, le même type que parse() retourne
 
     if (BASE_DIR / "input.txt").exists():
         data = parse(read_input("input.txt"))
