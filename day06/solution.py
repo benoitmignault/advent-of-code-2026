@@ -217,33 +217,29 @@ def explore(connections: dict[int, set[int]], start: int) -> dict[int, int]:
 
 
 def part2(connections: dict[int, set[int]]) -> str:
-    """Résout la partie 2 du puzzle.
+    """Trouve les coordonnées de la lumière cherchée, grille orientée.
 
-    La partie 2 se débloque seulement après avoir réussi la partie 1
-    sur le site. Elle repart des MÊMES données, mais avec une règle
-    ou une question différente : on réutilise donc souvent une partie
-    du travail de part1(), sans le copier-coller au complet.
+    On reconstruit d'abord les positions relatives avec
+    build_positions, puis on essaie les 8 sens possibles de la
+    grille : pour chaque sens, on aligne la lumière 1 sur sa cible
+    (TARGET_1) et on vérifie que les lumières 2 et 3 tombent sur
+    leurs cibles (TARGET_2 et TARGET_3). Le seul sens qui passe les
+    trois ancres est le bon ; on y lit les coordonnées de la
+    lumière cherchée (LIGHT_ID), au format "x,y".
 
     Paramètres :
-        connections (dict[int, set[int]]) : Les données déjà parsées par parse(),
-                            exactement comme pour part1().
+        connections (dict[int, set[int]]) : Les connexions parsées
+            par parse(). Clé : l'ID d'une lumière ; valeur :
+            l'ensemble des IDs de ses voisines.
 
     Retour :
-        str : La réponse de la partie 2.
+        str : Les coordonnées de la lumière cherchée, au format
+            "x,y", prêtes à soumettre.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
+    Exemple :
+        Sur l'exemple, avec les ancres (11, 20), (10, 22), (12, 20)
+        et la lumière 7 cherchée, retourne "12,22".
     """
-    """
-    1. (r, c)        identité
-    2. (c, n-r)      rotation 90°
-    3. (n-r, n-c)    rotation 180°
-    4. (n-c, r)      rotation 270°
-    5. (r, n-c)      miroir horizontal
-    6. (n-r, c)      miroir vertical
-    7. (c, r)        transposée
-    8. (n-c, n-r)    anti-diagonale
-    """    
     TARGET_1 = (47, 30)   # place imposée à la lumière 1
     TARGET_2 = (29, 59)   # place imposée à la lumière 2
     TARGET_3 = (56, 35)   # place imposée à la lumière 3
