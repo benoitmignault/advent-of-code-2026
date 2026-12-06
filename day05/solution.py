@@ -212,7 +212,7 @@ def part2(buttons: list[str]) -> int:
     while current: # tant qu'il y a des nombres à traiter
         
         # les nombres du niveau suivant
-        next_level = [] 
+        next_level = set()
         
         for number in current:
             for button in buttons:   
@@ -225,7 +225,7 @@ def part2(buttons: list[str]) -> int:
                     candidate = number
                     
                 if candidate not in reached:   # on garde seulement le nouveau
-                    next_level.append(candidate)
+                    next_level.add(candidate)
         
         
         reached.update(next_level)
