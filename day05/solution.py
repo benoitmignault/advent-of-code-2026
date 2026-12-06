@@ -198,8 +198,32 @@ def part2(lines: list[str]) -> int:
     À faire :
         Remplacer le ``return 0`` par le vrai calcul du jour.
     """
-    # TODO
-    return 0
+    reached = {0} # tous les nombres atteints, sans doublons (le niveau 0)
+    current = [0] # les nombres du niveau en cours itération
+    
+    while current: # tant qu'il y a des nombres à traiter
+        
+        # les nombres du niveau suivant
+        next_level = [] 
+        
+        for number in current:
+            for button in buttons:   
+                
+                # On répupère le nombre atteint en appuyant sur le bouton
+                candidate  = apply_button(number, button)
+                
+                # On vérifie si le nombre dépasse 9999, si oui, on retourne l'ancien nombre  
+                if candidate > 9999:        # l'écran a 4 chiffres : le bouton ne fait rien
+                    candidate = number
+                    
+                if candidate not in reached:   # on garde seulement le nouveau
+                    next_level.append(candidate)
+        
+        
+        reached.update(next_level)
+        current = next_level # Pour le prochain tour de boucle
+    
+    return sum(reached)
 
 
 def main():
