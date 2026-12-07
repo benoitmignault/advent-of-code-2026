@@ -44,34 +44,71 @@ def read_input(filename: str) -> str:
     return (BASE_DIR / filename).read_text(encoding="utf-8").strip()
 
 
-def parse(data: str) -> list[str]:
-    """Transforme le texte brut en une structure facile à parcourir.
+def parse(data: str) -> tuple[dict[str, tuple[int, int]], dict[str, tuple]]:
+    """Découpe les instructions de localisation en deux dictionnaires.
 
-    C'est ICI qu'on adapte le découpage selon le puzzle du jour :
-    par lignes (défaut), par nombres, par blocs séparés par une
-    ligne vide, en grille de caractères, etc.
+    Chaque ligne du texte décrit un lieu sous une de trois formes :
+    une coordonnée directe ("X is at 123,456"), un décalage depuis
+    un autre lieu ("Y is -2,+8 from X") ou le point milieu entre
+    deux lieux ("Z is between X and Y"). Les coordonnées directes
+    sont connues immédiatement ; les deux autres formes sont mises
+    en attente, car elles dépendent de lieux peut-être pas encore
+    connus.
 
     Paramètres :
         data (str) : Le texte brut retourné par read_input().
 
     Retour :
-        list[str] : Une liste contenant une entrée par ligne du texte.
+        tuple[dict[str, tuple[int, int]], dict[str, tuple]] : Un
+            tuple de deux dictionnaires :
+            - positions : les lieux connus, nom -> (x, y).
+            - pending : les lieux en attente, nom -> un tuple dont
+              le premier élément est le genre : ("from", référence,
+              dx, dy) ou ("between", lieu1, lieu2).
 
     Exemple :
-        >>> parse("ligne 1\nligne 2")
-        ['ligne 1', 'ligne 2']
+        >>> positions, pending = parse("A is at 10,20\nB is +1,-2 from A\nD is between A and B")
+        >>> positions
+        {'A': (10, 20)}
+        >>> pending
+        {'B': ('from', 'A', 1, -2), 'D': ('between', 'A', 'B')}
     """
-    return data.splitlines()
+    # Création d'un dictionnaire vide pour stocker les positions des caractères déjà connues
+    positions = {}
+    
+    # Création d'un dictionnaire vide pour stocker les positions des caractères pa sencore connus mais avec des indications
+    pending = {}
+    
+    for line in data.splitlines():
+        # Scénario 1 où la coordonnée est donnée directement
+        if " is at " in line:
+            parts = line.split(" is at ")       # ["A", "10606,13707"]
+            name = parts[0]
+            coords = parts[1].split(",")        # ["10606", "13707"]
+            positions[name] = (int(coords[0]), int(coords[1]))
+
+        elif " is between " in line:
+            parts = line.split(" is between ")  # ["D", "E and B"]
+            name = parts[0]
+            rest = parts[1].split(" and ")      # ["E", "B"]
+            pending[name] = ("between", rest[0], rest[1])
+
+        elif " is " in line:
+            parts = line.split(" is ")          # ["B", "+17,-161 from A"]
+            name = parts[0]
+            rest = parts[1].split(" from ")     # ["+17,-161", "A"]
+            offset = rest[0].split(",")         # ["+17", "-161"]
+            pending[name] = ("from", rest[1], int(offset[0]), int(offset[1]))
+
+    return positions, pending
 
 
-def part1(lines: list[str]) -> int:
+def part1(positions: dict[str, tuple[int, int]], pending: dict[str, tuple[int, int]]) -> int:
     """Résout la partie 1 du puzzle.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse().
-                            Ce sont soit les lignes de l'exemple,
-                            soit les lignes du vrai input : la
-                            fonction ne fait aucune différence.
+        positions (dict[str, tuple[int, int]]) : Un dictionnaire contenant les positions des caractères déjà connus.
+        pending (dict[str, tuple[int, int]]) : Un dictionnaire contenant les positions des caractères pas encore connus mais avec des indications.
 
     Retour :
         int : La réponse de la partie 1.
