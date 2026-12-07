@@ -91,14 +91,14 @@ def parse(data: str) -> tuple[dict[str, tuple[int, int]], dict[str, tuple]]:
             parts = line.split(" is between ")  # ["D", "E and B"]
             name = parts[0]
             rest = parts[1].split(" and ")      # ["E", "B"]
-            pending[name] = ("between", rest[0], rest[1])
+            pending[name] = ("between", rest[0], rest[1]) # Un tuple de plusieurs types
 
         elif " is " in line:
             parts = line.split(" is ")          # ["B", "+17,-161 from A"]
             name = parts[0]
             rest = parts[1].split(" from ")     # ["+17,-161", "A"]
             offset = rest[0].split(",")         # ["+17", "-161"]
-            pending[name] = ("from", rest[1], int(offset[0]), int(offset[1]))
+            pending[name] = ("from", rest[1], int(offset[0]), int(offset[1])) # Un tuple de plusieurs types
 
     return positions, pending
 
