@@ -166,7 +166,11 @@ def resolve(positions: dict[str, tuple[int, int]], pending: dict[str, tuple], ta
     '10185,13797'
     """
     # On continue à résoudre les instructions tant que la position de "target" n'est pas connue
-    while target not in positions:        
+    previous_pending_count = None
+    while target not in positions:
+        if len(pending) == previous_pending_count:
+            raise ValueError(f"Cannot resolve target {target!r}: no progress")
+        previous_pending_count = len(pending)
         # On prend une liste des noms des instructions en attente pour éviter de modifier le dictionnaire pendant l'itération
         for name in list(pending):
             instruction = pending[name]
