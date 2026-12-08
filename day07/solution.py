@@ -242,12 +242,16 @@ def main():
         print("Part 1:", part1(position_data, pending_data))
 
     # --- Étape 3 : l'exemple, partie 2 ---
-    # print(example)
-    # print("Example - Part 2:", part2(example))
+    # Il n'y a pas de partie 2 dans cet exemple, mais si c'était le cas, on la testerait ici :
+    # Parce que la position X n'existe pas dans l'exemple, on ne peut pas la résoudre. 
+    # On pourrait commenter la ligne suivante pour éviter l'erreur.
+    # print("Example - Part 2:", part2(positions_ex, pending_ex))
 
     # --- Étape 4 : le vrai input, partie 2 ---
-    # if has_input:
-        # print("Part 2:", part2(data))
+    # Impossible pour moi de rouler la partie 2 sur le vrai input, car elle dépend de lieux (Q, PB) qui ne sont jamais déterminés individuellement.
+    # La résolution dépasse de trèsssssssss loin mes compétenses et même avec les explications de Muse IA, je doute y arriver.
+    #if has_input:
+        #print("Part 2:", part2(position_data, pending_data))
 
 
 # Cette condition signifie : « roule main() seulement si on lance
