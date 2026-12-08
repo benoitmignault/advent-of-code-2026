@@ -202,29 +202,29 @@ def main():
         None : Cette fonction ne retourne rien, elle affiche.
     """
     # Étape 0 : Récupération de l'exemple et du vrai input, déjà parsés
-    positions, pending = parse(read_input("example.txt"))
+    positions_ex, pending_ex = parse(read_input("example.txt"))
 
     # Le vrai input est personnel (il est dans le .gitignore) : il peut
     # être absent, par exemple sur un clone frais du dépôt. On le
     # charge seulement s'il existe, sinon on continue avec l'exemple.
     has_input = False
-    data = []
+    position_data = {}
+    pending_data = {}
 
     if (BASE_DIR / "input.txt").exists():
-        #data = parse(read_input("input.txt"))
+        position_data, pending_data = parse(read_input("input.txt"))
         has_input = True
-        print("Input : ", len(data), " lignes chargées")
     else:
         has_input = False
         print("Input : fichier input.txt absent, étapes 2 et 4 indisponibles")
 
     # --- Étape 1 (active) : l'exemple, partie 1 ---
-    print(positions, pending)
-    #print("Example - Part 1:", part1(positions, pending))
+    print(positions_ex, pending_ex)
+    print("Example - Part 1:", part1(positions_ex, pending_ex))
 
     # --- Étape 2 : le vrai input, partie 1 ---
-    # if has_input:
-        # print("Part 1:", part1(data))
+    if has_input:
+        print("Part 1:", part1(position_data, pending_data))
 
     # --- Étape 3 : l'exemple, partie 2 ---
     # print(example)
