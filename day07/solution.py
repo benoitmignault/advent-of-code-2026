@@ -103,23 +103,64 @@ def parse(data: str) -> tuple[dict[str, tuple[int, int]], dict[str, tuple]]:
     return positions, pending
 
 
-def part1(positions: dict[str, tuple[int, int]], pending: dict[str, tuple[int, int]]) -> int:
-    """Résout la partie 1 du puzzle.
+def part1(positions: dict[str, tuple[int, int]], pending: dict[str, tuple]) -> str:
+    """Résout les instructions en attente jusqu'à trouver SHOVEL.
+
+    On repasse sur les instructions en attente (pending) tant que la
+    position de "SHOVEL" est inconnue : à chaque passe, toute
+    instruction dont les lieux de référence sont connus est calculée
+    et déplacée dans positions — décalage (dx, dy) ajouté pour
+    "from", point milieu pour "between". Les instructions dont les
+    références restent inconnues (y compris celles qui dépendent
+    d'un lieu jamais défini) sont simplement sautées.
 
     Paramètres :
-        positions (dict[str, tuple[int, int]]) : Un dictionnaire contenant les positions des caractères déjà connus.
-        pending (dict[str, tuple[int, int]]) : Un dictionnaire contenant les positions des caractères pas encore connus mais avec des indications.
+        positions (dict[str, tuple[int, int]]) : Les lieux déjà
+            connus, nom -> (x, y). Ce dictionnaire GROSSIT pendant
+            la résolution.
+        pending (dict[str, tuple]) : Les lieux en attente, nom ->
+            ("from", référence, dx, dy) ou ("between", lieu1,
+            lieu2). Ce dictionnaire RÉTRÉCIT pendant la résolution.
 
     Retour :
-        int : La réponse de la partie 1.
-              (Changer le type de retour si le puzzle demande
-              autre chose, ex. : une chaîne de caractères.)
+        str : Les coordonnées de "SHOVEL", au format "x,y".
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
+    Exemple :
+        Sur l'exemple, retourne "10185,13797".
     """
-    # TODO
-    return 0
+    # On doit continuer à traiter les instructions en attente jusqu'à ce que la position de "SHOVEL" soit connue
+    while "SHOVEL" not in positions:        
+        # On prend une liste des noms des instructions en attente pour éviter de modifier le dictionnaire pendant l'itération
+        for name in list(pending):
+            instruction = pending[name]
+            # On vérifie le type d'instruction et on calcule la position si possible
+            # Soit on a une instruction de type "from" (décalage depuis un autre lieu)
+            if instruction[0] == "from":
+                # On vérifie si le lieu de référence est déjà connu
+                if instruction[1] in positions:
+                    # On récupère les coordonnées du lieu de référence
+                    ref_x = positions[instruction[1]][0]
+                    ref_y = positions[instruction[1]][1]
+                    # On récupère les décalages dx et dy
+                    dx, dy = instruction[2], instruction[3]
+                    # On calcule la position du lieu en attente et on l'ajoute aux positions connues
+                    positions[name] = (ref_x + dx, ref_y + dy)
+                    del pending[name]
+                
+            # Ou bien on a une instruction de type "between" (point milieu entre deux lieux)
+            elif instruction[0] == "between":                 
+                # On vérifie si les deux lieux de référence sont déjà connus
+                if instruction[1] in positions and instruction[2] in positions:                    
+                    # On récupère les coordonnées des deux lieux de référence
+                    x1, y1 = positions[instruction[1]]
+                    x2, y2 = positions[instruction[2]]
+                    # On calcule la position du lieu en attente comme le point milieu entre les deux lieux de référence
+                    positions[name] = ((x1 + x2) // 2, (y1 + y2) // 2)
+                    del pending[name]
+                    
+    # On retourne la position de "SHOVEL" une fois qu'elle est connue 
+    x, y = positions["SHOVEL"]        
+    return f"{x},{y}"
 
 
 def part2(lines: list[str]) -> int:
