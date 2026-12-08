@@ -104,32 +104,69 @@ def parse(data: str) -> tuple[dict[str, tuple[int, int]], dict[str, tuple]]:
 
 
 def part1(positions: dict[str, tuple[int, int]], pending: dict[str, tuple]) -> str:
-    """Résout les instructions en attente jusqu'à trouver SHOVEL.
+    """Résout la partie 1 : trouve les coordonnées de SHOVEL en déléguant à resolve() avec la cible "SHOVEL".
 
-    On repasse sur les instructions en attente (pending) tant que la
-    position de "SHOVEL" est inconnue : à chaque passe, toute
-    instruction dont les lieux de référence sont connus est calculée
-    et déplacée dans positions — décalage (dx, dy) ajouté pour
-    "from", point milieu pour "between". Les instructions dont les
-    références restent inconnues (y compris celles qui dépendent
-    d'un lieu jamais défini) sont simplement sautées.
+    **Paramètres**
+    positions (dict[str, tuple[int, int]]): Les lieux déjà connus, nom → coordonnées (x, y).
+    pending (dict[str, tuple]): Les instructions en attente, nom → tuple d'instruction ("from", ...) ou ("between", ...).
 
-    Paramètres :
-        positions (dict[str, tuple[int, int]]) : Les lieux déjà
-            connus, nom -> (x, y). Ce dictionnaire GROSSIT pendant
-            la résolution.
-        pending (dict[str, tuple]) : Les lieux en attente, nom ->
-            ("from", référence, dx, dy) ou ("between", lieu1,
-            lieu2). Ce dictionnaire RÉTRÉCIT pendant la résolution.
+    **Retour**
+    str: Les coordonnées de SHOVEL au format "x,y".
 
-    Retour :
-        str : Les coordonnées de "SHOVEL", au format "x,y".
-
-    Exemple :
-        Sur l'exemple, retourne "10185,13797".
+    **Exemple**
+    >>> positions = {'A': (10606, 13707), 'E': (10379, 13888), 'F': (9960, 13817)}
+    >>> pending = {'B': ('from', 'A', 17, -161), 'C': ('from', 'D', -91, 60), 'G': ('from', 'H', 0, 0),
+    ... 'SHOVEL': ('between', 'F', 'C'), 'D': ('between', 'E', 'B')}
+    >>> part1(positions, pending)
+    '10185,13797'
     """
-    # On doit continuer à traiter les instructions en attente jusqu'à ce que la position de "SHOVEL" soit connue
-    while "SHOVEL" not in positions:        
+    return resolve(positions, pending, "SHOVEL")  
+
+
+def part2(positions: dict[str, tuple[int, int]], pending: dict[str, tuple]) -> str:
+    """Résout la partie 2 : trouve les coordonnées de X en déléguant à resolve() avec la cible "X".
+
+    Note : dans l'input réel, X dépend de lieux (Q, PB) qui ne sont jamais déterminés individuellement ;
+    les atteindre demanderait de résoudre toutes les instructions comme un système d'équations.
+    La résolution simple de resolve() ne suffit donc pas ici — partie mise de côté (voir notes.md).
+
+    **Paramètres**
+    positions (dict[str, tuple[int, int]]): Les lieux déjà connus, nom → coordonnées (x, y).
+    pending (dict[str, tuple]): Les instructions en attente, nom → tuple d'instruction ("from", ...) ou ("between", ...).
+
+    **Retour**
+    str: Les coordonnées de X au format "x,y", si la résolution l'atteint.
+    """
+    return resolve(positions, pending, "X")
+
+
+def resolve(positions: dict[str, tuple[int, int]], pending: dict[str, tuple], target: str) -> str:
+    """Résout les instructions en attente, passe par passe, jusqu'à ce que la position du lieu cible soit connue.
+
+    À chaque passe, chaque instruction dont les lieux de référence sont déjà connus est calculée :
+    "from" ajoute le décalage (dx, dy) aux coordonnées du lieu de référence, "between" calcule le
+    point milieu entre les deux lieux de référence. Le lieu résolu passe de pending à positions.
+    Les instructions dont les références sont inconnues (ou ne le seront jamais, comme celles qui
+    dépendent de H) sont simplement sautées ; la boucle s'arrête dès que la cible est connue.
+
+    **Paramètres**
+    positions (dict[str, tuple[int, int]]): Les lieux déjà connus, nom → (x, y) ; grossit pendant la résolution.
+    pending (dict[str, tuple]): Les instructions en attente, nom → tuple ("from", ...) ou ("between", ...) ;
+    rapetisse pendant la résolution.
+    target (str): Le nom du lieu cherché, par exemple "SHOVEL" (partie 1) ou "X" (partie 2).
+
+    **Retour**
+    str: Les coordonnées du lieu cible au format "x,y".
+
+    **Exemple**
+    >>> positions = {'A': (10606, 13707), 'E': (10379, 13888), 'F': (9960, 13817)}
+    >>> pending = {'B': ('from', 'A', 17, -161), 'C': ('from', 'D', -91, 60), 'G': ('from', 'H', 0, 0),
+    ... 'SHOVEL': ('between', 'F', 'C'), 'D': ('between', 'E', 'B')}
+    >>> resolve(positions, pending, "SHOVEL")
+    '10185,13797'
+    """
+    # On continue à résoudre les instructions tant que la position de "target" n'est pas connue
+    while target not in positions:        
         # On prend une liste des noms des instructions en attente pour éviter de modifier le dictionnaire pendant l'itération
         for name in list(pending):
             instruction = pending[name]
