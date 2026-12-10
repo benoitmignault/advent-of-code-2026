@@ -45,21 +45,23 @@ def read_input(filename: str) -> str:
 
 
 def parse(data: str) -> dict:
-    """Transforme le texte brut en une structure facile à parcourir.
+    """Découpe le texte brut en un dictionnaire des trois informations du mot de passe.
 
-    C'est ICI qu'on adapte le découpage selon le puzzle du jour :
-    par lignes (défaut), par nombres, par blocs séparés par une
-    ligne vide, en grille de caractères, etc.
+    Chaque ligne a la forme « Clé : valeur » ; elle est coupée au premier « : » seulement,
+    puis la clé et la valeur sont nettoyées avec strip(). Les trois clés attendues sont
+    "Seed" (la graine, gardée en texte), "Password start" et "Password length" (converties
+    en entiers). Une ligne mal formée ou une clé inconnue lève ValueError : le fichier
+    doit échouer vite plutôt que de produire un dictionnaire faux.
 
-    Paramètres :
-        data (str) : Le texte brut retourné par read_input().
+    **Paramètres**
+    data (str): Le texte brut retourné par read_input(), trois lignes « Clé : valeur ».
 
-    Retour :
-        list[str] : Une liste contenant une entrée par ligne du texte.
+    **Retour**
+    dict: Les informations sous les clés "seed" (str), "pass_start" (int) et "pass_length" (int).
 
-    Exemple :
-        >>> parse("ligne 1\nligne 2")
-        ['ligne 1', 'ligne 2']
+    **Exemple**
+    >>> parse("Seed: abcde\nPassword start: 60\nPassword length: 8")
+    {'seed': 'abcde', 'pass_start': 60, 'pass_length': 8}
     """
     # Les informations pour récupérer le password spécial sont stockées dans un dictionnaire global
     informations = {}
