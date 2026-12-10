@@ -92,24 +92,32 @@ def parse(data: str) -> dict:
     return informations
 
 
+def part1(informations: dict) -> str:
+    """Résout la partie 1 : fait grandir la graine selon l'algorithme, puis en extrait le mot de passe.
 
-def part1(lines: dict) -> str:
-    """Résout la partie 1 du puzzle.
+    À l'étape n, on prend les n lettres qui commencent à la position n de la chaîne,
+    on les renverse et on les colle à la fin. On répète jusqu'à ce que la chaîne soit
+    assez longue pour contenir le mot de passe au complet (début + longueur), puis on
+    découpe le mot de passe : il commence à l'index pass_start - 1 (les positions de
+    l'énoncé comptent à partir de 1, les index Python à partir de 0) et il a
+    pass_length lettres.
 
-    Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse().
-                            Ce sont soit les lignes de l'exemple,
-                            soit les lignes du vrai input : la
-                            fonction ne fait aucune différence.
+    Attention : la fonction modifie le dictionnaire reçu — sa "seed" grossit en place.
+    Il faut donc repartir d'un parse() frais pour chaque appel.
 
-    Retour :
-        int : La réponse de la partie 1.
-              (Changer le type de retour si le puzzle demande
-              autre chose, ex. : une chaîne de caractères.)
+    **Paramètres**
+    informations (dict): Les informations parsées par parse() : "seed" (str),
+    "pass_start" (int) et "pass_length" (int).
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
+    **Retour**
+    str: Le mot de passe extrait de la chaîne étendue.
+
+    **Exemple**
+    >>> part1({"seed": "abcde", "pass_start": 60, "pass_length": 8})
+    'dceacbed'
     """
+    # Le compteur d'étapes : à l'étape n, on prend n lettres à partir de la position n
+    niveau = 0
     # On a besoin d'un compteur pour incrémenter le nombre de char calculé à partir de la seed 
     # pour inverser ces derniers pour les coller à la fin d ela seed qui va grossir 
     # jusqu'à atteindre le nombre de char voulu
@@ -125,6 +133,19 @@ def part1(lines: dict) -> str:
         
     password = informations["seed"][informations["pass_start"]-1:informations["pass_start"] -1 + informations["pass_length"]]
     
+    return password
+
+    # On fait grandir la chaîne jusqu'à ce qu'elle contienne le mot de passe au complet
+    while len(informations["seed"]) < informations["pass_start"] + informations["pass_length"]:
+        niveau += 1
+        # On récupère le bloc de n lettres qui commence à la position n (index n - 1)
+        bloc = informations["seed"][niveau - 1:niveau - 1 + niveau]
+        renverse_bloc = bloc[::-1]  # On renverse le bloc
+        informations["seed"] += renverse_bloc  # On colle le bloc renversé à la fin
+
+    # On découpe le mot de passe : début converti en index (- 1), longueur inchangée
+    password = informations["seed"][informations["pass_start"] - 1:informations["pass_start"] - 1 + informations["pass_length"]]
+
     return password
 
 
@@ -173,7 +194,7 @@ def main():
     # être absent, par exemple sur un clone frais du dépôt. On le
     # charge seulement s'il existe, sinon on continue avec l'exemple.
     has_input = False
-    data = []
+    data = {}
 
     if (BASE_DIR / "input.txt").exists():
         data = parse(read_input("input.txt"))
@@ -188,8 +209,8 @@ def main():
     print("Example - Part 1:", part1(example))
 
     # --- Étape 2 : le vrai input, partie 1 ---
-    # if has_input:
-        # print("Part 1:", part1(data))
+    if has_input:
+        print("Part 1:", part1(data))
 
     # --- Étape 3 : l'exemple, partie 2 ---
     # print(example)
