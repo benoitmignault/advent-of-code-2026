@@ -186,21 +186,23 @@ def letter_at(seed: str, position: int) -> str:
     'd'
     >>> letter_at("abcde", 14)
     'e'
-    """    
+    """
     # On remonte de copie en copie jusqu'à tomber dans la graine
     while position > len(seed):
-        # On trouve l'étape n où cette position a été collée :
-        # on additionne 1, 2, 3, ... jusqu'à dépasser la position
-        n = 0
-        longueur = len(seed)
+        # On saute directement à l'étape n avec isqrt, au lieu de compter une par une
+        n = isqrt(2 * (position - len(seed)))
+        longueur = len(seed) + n * (n + 1) // 2
+        # isqrt arrondit vers le bas : on ajuste d'un cran ou deux pour tomber juste
         while longueur < position:
             n += 1
-            longueur += n
-        
+            longueur = len(seed) + n * (n + 1) // 2
+        while n > 0 and len(seed) + (n - 1) * n // 2 >= position:
+            n -= 1
+            longueur = len(seed) + n * (n + 1) // 2
+
         # Le bloc de l'étape n commence juste après la longueur d'avant
         longueur_avant = longueur - n
         j = position - longueur_avant  # Rang de la lettre dans le bloc (1 à n)
-        
         # image (source, positions 4 à 7) :  d e a c
         # miroir (bloc collé, pos. 12 à 15) : c a e d
         position = 2 * n - j  # Position source, dans le miroir
