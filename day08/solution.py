@@ -117,18 +117,22 @@ def part1(informations: dict) -> str:
     'dceacbed'
     """
     # Le compteur d'étapes : à l'étape n, on prend n lettres à partir de la position n
-    niveau = 0     
+    niveau = 0 
+    
+    # Poour les besoins d'un futur peut-être pas si lointain, on va travailler sur une copie de la graine, 
+    # pour ne pas modifier le dictionnaire original seed.
+    chaine = informations["seed"]  # On fait une copie de la graine.
     
     # On fait grandir la chaîne jusqu'à ce qu'elle contienne le mot de passe au complet
-    while len(informations["seed"]) < informations["pass_start"] + informations["pass_length"]:
+    while len(chaine) < informations["pass_start"] + informations["pass_length"]:
         niveau += 1
         # On récupère le bloc de n lettres qui commence à la position n (index n - 1)
-        bloc = informations["seed"][niveau - 1:niveau - 1 + niveau]
+        bloc = chaine[niveau - 1:niveau - 1 + niveau]
         renverse_bloc = bloc[::-1]  # On renverse le bloc
-        informations["seed"] += renverse_bloc  # On colle le bloc renversé à la fin
+        chaine += renverse_bloc  # On colle le bloc renversé à la fin
 
     # On découpe le mot de passe : début converti en index (- 1), longueur inchangée
-    password = informations["seed"][informations["pass_start"] - 1:informations["pass_start"] - 1 + informations["pass_length"]]
+    password = chaine[informations["pass_start"] - 1:informations["pass_start"] - 1 + informations["pass_length"]]
 
     return password
 
