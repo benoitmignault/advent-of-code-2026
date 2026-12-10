@@ -112,6 +112,31 @@ def part1(grid: list[list[str]]) -> int:
     return 0
 
 
+# Donction pour calculer le cout d'une grille donnée, 
+# en fonction des types de cases et de leurs coûts d'impression.
+def calcul_temps_execution(grid: list[list[str]]) -> int:
+    """Calcule le temps d'impression total pour une grille donnée.
+
+    Paramètres :
+        grid (list[list[str]]) : La grille de données déjà parsée par parse().
+
+    Retour :
+        int : Le temps d'impression total pour la grille.
+    """
+    total_cost = 0
+    # On parcours chaque cellule de la grille et on ajoute le coût d'impression
+    # enumerate() fournit à la fois l'indice de la ligne et son contenu
+    for row_index, row in enumerate(grid):
+        # Même chose pour obtenir l'indice de chaque colonne
+        for col_index, cell in enumerate(row):
+            # Les "#" et les "." non résolus sont ignorés automatiquement
+            if cell in PRINTING_COSTS:                
+                position_factor = 1 + row_index + 1000 * col_index
+                total_cost += PRINTING_COSTS[cell] * position_factor
+
+    return total_cost
+
+
 def part2(lines: list[str]) -> int:
     """Résout la partie 2 du puzzle.
 
