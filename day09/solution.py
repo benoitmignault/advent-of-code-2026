@@ -84,15 +84,21 @@ CONNECTIONS = {
     "J": {"N", "W"},
 }
 
+PRINTING_COSTS = {
+    "|": 2,
+    "-": 3,
+    "F": 5,
+    "7": 7,
+    "L": 11,
+    "J": 13,
+}
 
-def part1(lines: list[str]) -> int:
+
+def part1(grid: list[list[str]]) -> int:
     """Résout la partie 1 du puzzle.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse().
-                            Ce sont soit les lignes de l'exemple,
-                            soit les lignes du vrai input : la
-                            fonction ne fait aucune différence.
+        grid (list[list[str]]) : La grille de données déjà parsée par parse().
 
     Retour :
         int : La réponse de la partie 1.
