@@ -61,7 +61,17 @@ def parse(data: str) -> list[str]:
         >>> parse("ligne 1\nligne 2")
         ['ligne 1', 'ligne 2']
     """
-    return data.splitlines()
+    # Une grille à 2D row/col peut être construite ainsi :
+    grid = []
+    
+    for line in data.splitlines():
+        row = []
+        for char in line:
+                    row.append(char)
+
+        grid.append(row)
+
+    return grid
 
 
 def part1(lines: list[str]) -> int:
