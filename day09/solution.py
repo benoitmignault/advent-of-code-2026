@@ -73,16 +73,6 @@ def parse(data: str) -> list[str]:
 
     return grid
 
-# Dictionnaire des connexions possibles pour chaque type de case.
-CONNECTIONS = {
-    "|": {"N", "S"},
-    "-": {"W", "E"},
-    "F": {"S", "E"},
-    "7": {"S", "W"},
-    "L": {"N", "E"},
-    "J": {"N", "W"},
-}
-
 
 # Dictionnaire des connexions possibles pour chaque type de case.
 CONNECTIONS = {
