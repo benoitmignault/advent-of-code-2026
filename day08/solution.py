@@ -200,6 +200,9 @@ def letter_at(seed: str, position: int) -> str:
         # Le bloc de l'étape n commence juste après la longueur d'avant
         longueur_avant = longueur - n
         j = position - longueur_avant  # Rang de la lettre dans le bloc (1 à n)
+        
+        # image (source, positions 4 à 7) :  d e a c
+        # miroir (bloc collé, pos. 12 à 15) : c a e d
         position = 2 * n - j  # Position source, dans le miroir
 
     return seed[position - 1]
