@@ -138,23 +138,24 @@ def part1(informations: dict) -> str:
 
 
 def part2(informations: dict) -> str:
-    """Résout la partie 2 du puzzle.
+    """Résout la partie 2 : extrait le mot de passe à partir du début décalé de 100 000 000 000 000.
 
-    La partie 2 se débloque seulement après avoir réussi la partie 1
-    sur le site. Elle repart des MÊMES données, mais avec une règle
-    ou une question différente : on réutilise donc souvent une partie
-    du travail de part1(), sans le copier-coller au complet.
+    Construire la chaîne jusqu'à cette position est impossible (elle dépasserait les
+    100 000 milliards de lettres) ; chaque lettre du mot de passe est donc retrouvée
+    individuellement avec letter_at(), qui remonte de copie en copie jusqu'à la graine,
+    du début décalé jusqu'à la longueur demandée.
 
-    Paramètres :
-        informations (dict) : Les informations déjà parsées par parse(),
-                            exactement comme pour part1().
+    **Paramètres**
+    informations (dict): Les informations parsées par parse() : "seed" (str),
+    "pass_start" (int) et "pass_length" (int).
 
-    Retour :
-        str : La réponse de la partie 2.
+    **Retour**
+    str: Le mot de passe de la partie 2.
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
-    """    
+    **Exemple**
+    >>> part2({"seed": "abcde", "pass_start": 60, "pass_length": 8})
+    'edebcaac'
+    """ 
     seed = informations["seed"]
     debut = informations["pass_start"] + 100000000000000
     password = ""
