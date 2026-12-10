@@ -146,17 +146,63 @@ def part2(lines: list[str]) -> int:
     du travail de part1(), sans le copier-coller au complet.
 
     Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse(),
+        informations (dict) : Les informations déjà parsées par parse(),
                             exactement comme pour part1().
 
     Retour :
-        int : La réponse de la partie 2.
+        str : La réponse de la partie 2.
 
     À faire :
         Remplacer le ``return 0`` par le vrai calcul du jour.
-    """
-    # TODO
-    return 0
+    """    
+    seed = informations["seed"]
+    debut = informations["pass_start"] + 100000000000000
+    password = ""
+    # Pour cahcune des lettres du mot de passe, on appelle letter_at() pour la récupérer
+    for i in range(informations["pass_length"]):
+        password += letter_at(seed, debut + i)
+    return password
+
+
+def letter_at(seed: str, position: int) -> str:
+    """Retrouve la lettre à une position de la chaîne étendue, sans jamais construire la chaîne.
+
+    Chaque lettre au-delà de la graine a été copiée, à une étape précise, depuis une
+    position plus ancienne : la fonction remonte de copie en copie jusqu'à tomber dans
+    la graine. Pour une position donnée, on trouve l'étape n où elle a été collée en
+    additionnant 1, 2, 3, ... jusqu'à dépasser la position ; le rang j de la lettre
+    dans le bloc de l'étape n donne alors sa position source dans le miroir : 2 * n - j.
+    On recommence avec cette nouvelle position, toujours plus petite, jusqu'à la graine.
+
+    **Paramètres**
+    seed (str): La graine de départ, par exemple "abcde".
+    position (int): La position cherchée, comptée à partir de 1 comme dans l'énoncé.
+
+    **Retour**
+    str: La lettre à cette position, un seul caractère.
+
+    **Exemple**
+    >>> letter_at("abcde", 10)
+    'd'
+    >>> letter_at("abcde", 14)
+    'e'
+    """    
+    # On remonte de copie en copie jusqu'à tomber dans la graine
+    while position > len(seed):
+        # On trouve l'étape n où cette position a été collée :
+        # on additionne 1, 2, 3, ... jusqu'à dépasser la position
+        n = 0
+        longueur = len(seed)
+        while longueur < position:
+            n += 1
+            longueur += n
+        
+        # Le bloc de l'étape n commence juste après la longueur d'avant
+        longueur_avant = longueur - n
+        j = position - longueur_avant  # Rang de la lettre dans le bloc (1 à n)
+        position = 2 * n - j  # Position source, dans le miroir
+
+    return seed[position - 1]
 
 
 def main():
