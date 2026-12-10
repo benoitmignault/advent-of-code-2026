@@ -110,8 +110,22 @@ def part1(lines: dict) -> str:
     À faire :
         Remplacer le ``return 0`` par le vrai calcul du jour.
     """
-    # TODO
-    return "TODO"
+    # On a besoin d'un compteur pour incrémenter le nombre de char calculé à partir de la seed 
+    # pour inverser ces derniers pour les coller à la fin d ela seed qui va grossir 
+    # jusqu'à atteindre le nombre de char voulu
+    niveau = 0 # On commence au niveau 0, c'est à dire qu'on n'a pas encore inversé de char calculé à partir de la seed
+    
+    
+    while len(informations["seed"]) < informations["pass_start"] + informations["pass_length"]:
+        niveau += 1
+        # On récupère le bloc de char calculé à partir de la seed
+        bloc = informations["seed"][niveau-1:niveau-1+niveau] # Debut: nombre de char récupérés = niveau
+        renverse_bloc = bloc[::-1] # On inverse le bloc
+        informations["seed"] += renverse_bloc # On colle le bloc inversé à la fin
+        
+    password = informations["seed"][informations["pass_start"]-1:informations["pass_start"] -1 + informations["pass_length"]]
+    
+    return password
 
 
 def part2(lines: list[str]) -> int:
