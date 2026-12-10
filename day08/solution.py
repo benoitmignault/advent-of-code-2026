@@ -109,7 +109,7 @@ def part1(lines: dict) -> str:
         Remplacer le ``return 0`` par le vrai calcul du jour.
     """
     # TODO
-    return 0
+    return "TODO"
 
 
 def part2(lines: list[str]) -> int:
