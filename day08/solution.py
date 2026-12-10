@@ -61,10 +61,37 @@ def parse(data: str) -> list[str]:
         >>> parse("ligne 1\nligne 2")
         ['ligne 1', 'ligne 2']
     """
-    return data.splitlines()
+    # Les informations pour récupérer le password spécial sont stockées dans un dictionnaire global
+    informations = {}
+    
+    for line in data.splitlines():
+        
+        parts = line.split(":", 1) # Coupe au premier ":" pour séparer la clé et la valeur        
+        # On vérifie que la ligne est bien formée avec exactement un ":" pour séparer la clé et la valeur
+        if len(parts) != 2:
+            raise ValueError(f"Ligne mal formée : {line}")
+        
+        key = parts[0].strip()
+        value = parts[1].strip()
+
+        # On vérifier que la clé est bien l'une des trois attendues
+        if key == "Seed":
+            seed = value
+            informations["seed"] = seed
+        elif key == "Password start":
+            start = int(value)
+            informations["pass_start"] = start
+        elif key == "Password length":
+            length = int(value)
+            informations["pass_length"] = length
+        else:
+            raise ValueError(f"Clé inconnue : {key}")
+    
+    return informations
 
 
-def part1(lines: list[str]) -> int:
+
+def part1(lines: dict) -> str:
     """Résout la partie 1 du puzzle.
 
     Paramètres :
