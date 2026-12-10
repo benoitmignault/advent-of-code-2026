@@ -137,7 +137,7 @@ def part1(informations: dict) -> str:
     return password
 
 
-def part2(lines: list[str]) -> int:
+def part2(informations: dict) -> str:
     """Résout la partie 2 du puzzle.
 
     La partie 2 se débloque seulement après avoir réussi la partie 1
