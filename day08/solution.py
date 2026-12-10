@@ -117,24 +117,8 @@ def part1(informations: dict) -> str:
     'dceacbed'
     """
     # Le compteur d'étapes : à l'étape n, on prend n lettres à partir de la position n
-    niveau = 0
-    # On a besoin d'un compteur pour incrémenter le nombre de char calculé à partir de la seed 
-    # pour inverser ces derniers pour les coller à la fin d ela seed qui va grossir 
-    # jusqu'à atteindre le nombre de char voulu
-    niveau = 0 # On commence au niveau 0, c'est à dire qu'on n'a pas encore inversé de char calculé à partir de la seed
+    niveau = 0     
     
-    
-    while len(informations["seed"]) < informations["pass_start"] + informations["pass_length"]:
-        niveau += 1
-        # On récupère le bloc de char calculé à partir de la seed
-        bloc = informations["seed"][niveau-1:niveau-1+niveau] # Debut: nombre de char récupérés = niveau
-        renverse_bloc = bloc[::-1] # On inverse le bloc
-        informations["seed"] += renverse_bloc # On colle le bloc inversé à la fin
-        
-    password = informations["seed"][informations["pass_start"]-1:informations["pass_start"] -1 + informations["pass_length"]]
-    
-    return password
-
     # On fait grandir la chaîne jusqu'à ce qu'elle contienne le mot de passe au complet
     while len(informations["seed"]) < informations["pass_start"] + informations["pass_length"]:
         niveau += 1
