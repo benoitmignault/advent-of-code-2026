@@ -44,7 +44,7 @@ def read_input(filename: str) -> str:
     return (BASE_DIR / filename).read_text(encoding="utf-8").strip()
 
 
-def parse(data: str) -> list[str]:
+def parse(data: str) -> dict:
     """Transforme le texte brut en une structure facile à parcourir.
 
     C'est ICI qu'on adapte le découpage selon le puzzle du jour :
