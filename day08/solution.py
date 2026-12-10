@@ -169,9 +169,10 @@ def letter_at(seed: str, position: int) -> str:
 
     Chaque lettre au-delà de la graine a été copiée, à une étape précise, depuis une
     position plus ancienne : la fonction remonte de copie en copie jusqu'à tomber dans
-    la graine. Pour une position donnée, on trouve l'étape n où elle a été collée en
-    additionnant 1, 2, 3, ... jusqu'à dépasser la position ; le rang j de la lettre
-    dans le bloc de l'étape n donne alors sa position source dans le miroir : 2 * n - j.
+    la graine. Pour une position donnée, l'étape n où elle a été collée se calcule
+    directement avec isqrt (la longueur après l'étape n vaut len(seed) + n(n + 1) / 2),
+    puis on ajuste n d'un cran ou deux pour tomber juste. Le rang j de la lettre dans
+    le bloc de l'étape n donne alors sa position source dans le miroir : 2 * n - j.
     On recommence avec cette nouvelle position, toujours plus petite, jusqu'à la graine.
 
     **Paramètres**
