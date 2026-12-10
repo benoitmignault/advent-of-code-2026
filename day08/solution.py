@@ -18,7 +18,7 @@ Organisation du code :
     - part2()      : résout la partie 2 à partir des mêmes données.
     - main()       : orchestre le tout (exemple d'abord, input ensuite).
 """
-
+from math import isqrt
 from pathlib import Path
 
 # Dossier où se trouve CE fichier solution.py (ex. : day01/).
