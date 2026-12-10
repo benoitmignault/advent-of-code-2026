@@ -102,8 +102,8 @@ def part1(informations: dict) -> str:
     l'énoncé comptent à partir de 1, les index Python à partir de 0) et il a
     pass_length lettres.
 
-    Attention : la fonction modifie le dictionnaire reçu — sa "seed" grossit en place.
-    Il faut donc repartir d'un parse() frais pour chaque appel.
+    La fonction ne modifie pas le dictionnaire reçu. Elle construit la
+    chaîne étendue localement à partir de sa graine.
 
     **Paramètres**
     informations (dict): Les informations parsées par parse() : "seed" (str),
