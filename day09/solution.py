@@ -143,6 +143,7 @@ def part1(grid: list[list[str]]) -> int:
                                 
                 if cell == ".":
                     # On va regarder les voisins pour déterminer les formes possibles
+                    # Étape 1 : récupérer les voisins, en utilisant get_cell() pour gérer les bords
                     voisins = {
                         "N": get_cell(working_grid, row_index - 1, col_index),
                         "S": get_cell(working_grid, row_index + 1, col_index),
@@ -153,6 +154,7 @@ def part1(grid: list[list[str]]) -> int:
                     forced = set()
                     forbidden = set()
 
+                    # Étape 2 : analyser les voisins pour déterminer les directions forcées et interdites
                     for direction, voisin in voisins.items():
                         if voisin == "#":
                             # Un mur : aucune connexion possible dans cette direction
@@ -167,6 +169,7 @@ def part1(grid: list[list[str]]) -> int:
                             # Sinon, voisin == "." : on ne sait pas encore, on ne touche à rien
                             pass
                         
+                    # Étape 3 : filtrer les formes candidates
                     candidates = []
                     for shape, directions in CONNECTIONS.items():
                         # On garde la forme candidate si elle contient toutes les directions forcées
