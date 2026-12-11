@@ -86,6 +86,9 @@ CONNECTIONS = {
     "J": {"N", "W"},
 }
 
+# Temps d'impression de base de chaque forme, en microsecondes (énoncé).
+# Utilisé seulement au moment du calcul du total, multiplié par le facteur
+# de position de la tuile.
 PRINTING_COSTS = {
     "|": 2,
     "-": 3,
