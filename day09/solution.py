@@ -108,8 +108,58 @@ def part1(grid: list[list[str]]) -> int:
     À faire :
         Remplacer le ``return 0`` par le vrai calcul du jour.
     """
-    # TODO
-    return 0
+    # On initialise une variable pour suivre si des changements ont été faits
+    changed = True
+    working_grid = [row.copy() for row in grid]
+    
+    while changed:
+        # Le but est aller remettre à True si on a une modification dans la grille
+        changed = False
+        
+        for row_index, row in enumerate(working_grid):
+            for col_index, cell in enumerate(row):
+                                
+                if cell == ".":
+                    # On va regarder les voisins pour déterminer les formes possibles
+                    voisins = {
+                        "N": get_cell(working_grid, row_index - 1, col_index),
+                        "S": get_cell(working_grid, row_index + 1, col_index),
+                        "W": get_cell(working_grid, row_index, col_index - 1),
+                        "E": get_cell(working_grid, row_index, col_index + 1)
+                    }
+                    
+                    forced = set()
+                    forbidden = set()
+
+                    for direction, voisin in voisins.items():
+                        if voisin == "#":
+                            # Un mur : aucune connexion possible dans cette direction
+                            forbidden.add(direction)
+                        elif voisin in CONNECTIONS:
+                            # Une forme connue : est-ce qu'elle se connecte vers nous ?
+                            if RECIPROCAL[direction] in CONNECTIONS[voisin]:
+                                forced.add(direction)
+                            else:
+                                forbidden.add(direction)
+                    
+                    # Sinon, voisin == "." : on ne sait pas encore, on ne touche à rien
+                    candidates = []
+                    for shape, directions in CONNECTIONS.items():
+                        if forced.issubset(directions) and directions.isdisjoint(forbidden):
+                            candidates.append(shape)
+
+                    if len(candidates) == 1:
+                        working_grid[row_index][col_index] = candidates[0]
+                        changed = True
+    
+    return calcul_temps_execution(working_grid)
+
+
+def get_cell(grid: list[list[str]], row: int, col: int) -> str:
+    """Retourne la cellule à (row, col), ou "#" si elle est hors de la grille."""
+    if row < 0 or row >= len(grid) or col < 0 or col >= len(grid[0]):
+        return "#"
+    return grid[row][col]
 
 
 # Donction pour calculer le cout d'une grille donnée, 
