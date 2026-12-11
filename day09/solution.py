@@ -161,8 +161,12 @@ def deduire(grid: list[list[str]]) -> list[list[str]]:
                     if len(candidates) == 1:
                         working_grid[row_index][col_index] = candidates[0]
                         changed = True
-    
-    return calcul_temps_execution(working_grid)
+                            
+    return working_grid
+
+
+def part1(grid: list[list[str]]) -> int:
+    return calcul_temps_execution(deduire(grid))
 
 
 def get_cell(grid: list[list[str]], row: int, col: int) -> str:
