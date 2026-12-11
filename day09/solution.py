@@ -73,7 +73,10 @@ def parse(data: str) -> list[list[str]]:
     return grid
 
 
-# Dictionnaire des connexions possibles pour chaque type de case.
+# Les deux directions de connexion de chaque forme de piste connue.
+# Sert à vérifier la réciprocité avec les voisins et à filtrer les formes
+# candidates. "." (inconnu) et "#" (obstruction) sont absents volontairement :
+# ce ne sont pas des formes.
 CONNECTIONS = {
     "|": {"N", "S"},
     "-": {"W", "E"},
