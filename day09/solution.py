@@ -44,30 +44,29 @@ def read_input(filename: str) -> str:
     return (BASE_DIR / filename).read_text(encoding="utf-8").strip()
 
 
-def parse(data: str) -> list[str]:
-    """Transforme le texte brut en une structure facile à parcourir.
+def parse(data: str) -> list[list[str]]:
+    """Transforme le texte brut en grille de caractères, ligne par ligne.
 
-    C'est ICI qu'on adapte le découpage selon le puzzle du jour :
-    par lignes (défaut), par nombres, par blocs séparés par une
-    ligne vide, en grille de caractères, etc.
+    Chaque ligne du texte devient une rangée de la grille, et chaque
+    caractère de la ligne devient une cellule : grid[row][col] donne le
+    caractère à la rangée row et à la colonne col, indices à partir de 0.
 
-    Paramètres :
-        data (str) : Le texte brut retourné par read_input().
+    **Paramètres**
+    data (str): Le texte brut retourné par read_input().
 
-    Retour :
-        list[str] : Une liste contenant une entrée par ligne du texte.
+    **Retour**
+    list[list[str]]: La grille, une liste de rangées de caractères.
 
-    Exemple :
-        >>> parse("ligne 1\nligne 2")
-        ['ligne 1', 'ligne 2']
+    **Exemple**
+    >>> parse("F-7\n|#|")
+    [['F', '-', '7'], ['|', '#', '|']]
     """
-    # Une grille à 2D row/col peut être construite ainsi :
     grid = []
-    
+
     for line in data.splitlines():
         row = []
         for char in line:
-                    row.append(char)
+            row.append(char)
 
         grid.append(row)
 
