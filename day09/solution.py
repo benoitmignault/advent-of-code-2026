@@ -103,34 +103,16 @@ PRINTING_COSTS = {
 RECIPROCAL = {"N": "S", "S": "N", "W": "E", "E": "W"}
 
 
-def part1(grid: list[list[str]]) -> int:
-    """Résout la partie 1 : déduit les pistes endommagées, puis calcule le temps d'impression.
-
-    La déduction se fait par passes répétées sur une copie de travail de la
-    grille (l'originale n'est pas modifiée). À chaque passe, chaque cellule "."
-    est examinée : ses quatre voisins classent chaque direction comme forcée
-    (un voisin connu se connecte vers elle, la réciprocité oblige) ou interdite
-    (un mur, ou un voisin connu qui ne se connecte pas vers elle). Une forme
-    candidate survit si elle contient toutes les directions forcées et aucune
-    des interdites ; s'il n'en survit qu'une, elle est écrite dans la grille.
-    Les passes se répètent tant qu'au moins une forme a été déduite, car une
-    nouvelle forme peut débloquer ses voisins. Les "." restants à la fin sont
-    ceux qu'on ne peut pas déduire. Le total est ensuite calculé par
-    calcul_temps_execution() sur la grille complétée.
+def deduire(grid: list[list[str]]) -> list[list[str]]:
+    """
+    Déduit les formes manquantes dans la grille en utilisant les règles de connexion.
 
     **Paramètres**
-    grid (list[list[str]]): La grille de départ, parsée par parse().
+    grid (list[list[str]]): La grille de caractères à traiter.
 
     **Retour**
-    int: Le temps d'impression total des pistes connues et déduites,
-    en microsecondes.
-
-    **Exemple**
-    >>> part1([list("...#.."), list("......"), list("F...F."),
-    ...        list("L..7.."), list("......"), list("...#..")])
-    290521
+    list[list[str]]: La grille avec les formes déduites.
     """
-    # On initialise une variable pour suivre si des changements ont été faits
     changed = True
     working_grid = [row.copy() for row in grid]
     
