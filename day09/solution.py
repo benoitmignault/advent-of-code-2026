@@ -162,11 +162,14 @@ def part1(grid: list[list[str]]) -> int:
                             if RECIPROCAL[direction] in CONNECTIONS[voisin]:
                                 forced.add(direction)
                             else:
-                                forbidden.add(direction)
-                    
-                    # Sinon, voisin == "." : on ne sait pas encore, on ne touche à rien
+                                forbidden.add(direction)                                
+                        else:
+                            # Sinon, voisin == "." : on ne sait pas encore, on ne touche à rien
+                            pass
+                        
                     candidates = []
                     for shape, directions in CONNECTIONS.items():
+                        # On garde la forme candidate si elle contient toutes les directions forcées
                         if forced.issubset(directions) and directions.isdisjoint(forbidden):
                             candidates.append(shape)
 
