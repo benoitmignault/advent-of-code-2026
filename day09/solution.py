@@ -249,26 +249,10 @@ def calcul_temps_execution(grid: list[list[str]]) -> int:
     return total_cost
 
 
-def part2(lines: list[str]) -> int:
-    """Résout la partie 2 du puzzle.
-
-    La partie 2 se débloque seulement après avoir réussi la partie 1
-    sur le site. Elle repart des MÊMES données, mais avec une règle
-    ou une question différente : on réutilise donc souvent une partie
-    du travail de part1(), sans le copier-coller au complet.
-
-    Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse(),
-                            exactement comme pour part1().
-
-    Retour :
-        int : La réponse de la partie 2.
-
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
-    """
-    # TODO
-    return 0
+def part2(grid: list[list[str]]) -> int:
+    working_grid = deduire(grid)   # même point de départ que la Partie 1
+    # ... nouvelle mécanique sur les "." restants ...
+    return calcul_temps_execution(working_grid)
 
 
 def main():
