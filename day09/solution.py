@@ -158,7 +158,29 @@ def part1(grid: list[list[str]]) -> int:
 
 
 def get_cell(grid: list[list[str]], row: int, col: int) -> str:
-    """Retourne la cellule à (row, col), ou "#" si elle est hors de la grille."""
+    """Retourne la cellule à (row, col), ou "#" si elle est hors de la grille.
+
+    Le dehors de la grille se comporte exactement comme une obstruction :
+    aucune piste ne peut s'y connecter. En retournant "#" pour les positions
+    hors limites, cette fonction permet au code de déduction de demander les
+    voisins d'une cellule sans vérifier les bornes à chaque fois — un seul
+    endroit s'en occupe, ici.
+
+    **Paramètres**
+    grid (list[list[str]]): La grille dans laquelle chercher.
+    row (int): L'indice de la rangée, à partir de 0 ; peut être hors limites.
+    col (int): L'indice de la colonne, à partir de 0 ; peut être hors limites.
+
+    **Retour**
+    str: Le caractère à cette position, ou "#" si la position est dehors.
+
+    **Exemple**
+    >>> grid = [["F", "-", "7"], ["|", "#", "|"], ["L", "-", "J"]]
+    >>> get_cell(grid, 0, 0)
+    'F'
+    >>> get_cell(grid, -1, 0)
+    '#'
+    """
     if row < 0 or row >= len(grid) or col < 0 or col >= len(grid[0]):
         return "#"
     return grid[row][col]
