@@ -93,6 +93,8 @@ PRINTING_COSTS = {
     "J": 13,
 }
 
+RECIPROCAL = {"N": "S", "S": "N", "W": "E", "E": "W"}
+
 
 def part1(grid: list[list[str]]) -> int:
     """Résout la partie 1 du puzzle.
