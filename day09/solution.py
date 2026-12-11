@@ -98,6 +98,8 @@ PRINTING_COSTS = {
     "J": 13,
 }
 
+# La direction opposée de chaque direction. Quand on regarde un voisin dans
+# la direction D, il doit posséder RECIPROCAL[D] pour se connecter vers nous.
 RECIPROCAL = {"N": "S", "S": "N", "W": "E", "E": "W"}
 
 
