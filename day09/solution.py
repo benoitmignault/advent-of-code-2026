@@ -229,7 +229,12 @@ def main():
     """
     # Étape 0 : Récupération de l'exemple et du vrai input, déjà parsés
     example = parse(read_input("example.txt"))
-
+    test_grid = [
+        ["F", "-", "7"], 
+        ["|", "#", "|"], 
+        ["L", "-", "J"],]
+    
+    print("Temps d'impression pour la grille de test :", calcul_temps_execution(test_grid))
     # Le vrai input est personnel (il est dans le .gitignore) : il peut
     # être absent, par exemple sur un clone frais du dépôt. On le
     # charge seulement s'il existe, sinon on continue avec l'exemple.
