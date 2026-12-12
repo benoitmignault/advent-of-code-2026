@@ -253,6 +253,36 @@ def deduire(grid: list[list[str]]) -> list[list[str]]:
     return working_grid
 
 
+def resoudre(grid: list[list[str]]) -> list[list[str]] | None:
+    grid = deduire(grid)
+
+    # Étape 1 : trouver la première cellule encore bloquée
+    cible = None
+    for row_index, row in enumerate(grid):
+        for col_index, cell in enumerate(row):
+            if cell == ".":
+                cible = (row_index, col_index)
+                break
+        if cible is not None:
+            break
+
+    # Plus aucun "." : la grille est complète
+    if cible is None:
+        return grid
+
+    # Étape 2 : essayer chaque candidate, sur une copie, et propager
+    row_index, col_index = cible
+    for shape in candidats(grid, row_index, col_index):
+        copie = [row.copy() for row in grid]
+        copie[row_index][col_index] = shape
+        resultat = resoudre(copie)
+        if resultat is not None:
+            return resultat
+
+    # Aucune candidate n'a mené à une solution : cette hypothèse est morte
+    return None
+
+
 def main():
     """Point d'entrée du script : lance l'exemple, puis le vrai input.
 
