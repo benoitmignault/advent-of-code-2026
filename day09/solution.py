@@ -163,7 +163,7 @@ def calcul_temps_execution(grid: list[list[str]]) -> int:
     50104
     """
     total_cost = 0
-    # On parcours chaque cellule de la grille et on ajoute le coût d'impression
+    # On parcourt chaque cellule de la grille et on ajoute le coût d'impression
     # enumerate() fournit à la fois l'indice de la ligne et son contenu
     for row_index, row in enumerate(grid):
         # Même chose pour obtenir l'indice de chaque colonne
