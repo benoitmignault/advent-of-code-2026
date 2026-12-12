@@ -1,4 +1,4 @@
-"""Advent of Code 2026 - Jour XX.
+"""Advent of Code 2026 - Jour 09.
 
 Template de départ pour chaque jour.
 
