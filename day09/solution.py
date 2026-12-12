@@ -183,6 +183,28 @@ def part2(grid: list[list[str]]) -> int:
 
 
 def candidats(grid: list[list[str]], row: int, col: int) -> list[str]:
+    """Liste les formes possibles pour une cellule, selon ses quatre voisins.
+
+    Chaque voisin donne un verdict sur sa direction : un "#" ou une forme connue qui
+    ne pointe pas vers nous interdit la direction, une forme connue qui pointe vers
+    nous la force, et un "." ne dit rien. Une forme est candidate si elle contient
+    toutes les directions forcées (forced.issubset) et aucune direction interdite
+    (directions.isdisjoint(forbidden)).
+
+    **Paramètres**
+    grid (list[list[str]]): La grille de caractères à consulter.
+    row (int): L'indice de ligne de la cellule, 0 pour la première ligne.
+    col (int): L'indice de colonne de la cellule, 0 pour la première colonne.
+
+    **Retour**
+    list[str]: Les formes compatibles avec les voisins, dans l'ordre de CONNECTIONS.
+    Une seule forme signifie qu'elle est forcée, zéro signifie une contradiction,
+    et deux ou plus signifie qu'il faudra essayer une hypothèse pour trancher.
+
+    **Exemple**
+    Dans l'exemple après deduire(), la cellule (1, 1) a forced = {"W"} et
+    forbidden = {"N"} : candidats() retourne ["-", "7"].
+    """
     # Étape 1 : récupérer les voisins, en utilisant get_cell() pour gérer les bords
     voisins = {
         "N": get_cell(grid, row - 1, col),
