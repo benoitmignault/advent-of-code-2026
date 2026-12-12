@@ -288,7 +288,7 @@ def deduire(grid: list[list[str]]) -> list[list[str]]:
     working_grid = [row.copy() for row in grid]
     
     while changed:
-        # Le but est aller remettre à True si on a une modification dans la grille
+        # Le but est d'aller remettre à True si on a une modification dans la grille
         changed = False
         
         for row_index, row in enumerate(working_grid):
