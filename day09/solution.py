@@ -495,6 +495,10 @@ def main():
     """
     # Étape 0 : Récupération de l'exemple et du vrai input, déjà parsés
     example = parse(read_input("example.txt"))
+    
+    # Étape 0 part2 : Récupération de l'exemple de la partie 2, déjà parsé
+    example_part2 = parse(read_input("example-part2.txt"))
+    
     test_grid = [
         ["F", "-", "7"], 
         ["|", "#", "|"], 
@@ -524,8 +528,8 @@ def main():
         print("Part 1:", part1(data))
 
     # --- Étape 3 : l'exemple, partie 2 ---
-    print(example)
-print("Example - Part 2:", part2(parse(read_input("example-part2.txt"))))
+    print(example_part2)
+    print("Example - Part 2:", part2(example_part2))
 
     # --- Étape 4 : le vrai input, partie 2 ---
     if has_input:
