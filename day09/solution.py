@@ -73,6 +73,18 @@ def parse(data: str) -> list[list[str]]:
     return grid
 
 
+# Temps d'impression de base de chaque forme, en microsecondes (énoncé).
+# Utilisé seulement au moment du calcul du total, multiplié par le facteur
+# de position de la tuile.
+PRINTING_COSTS = {
+    "|": 2,
+    "-": 3,
+    "F": 5,
+    "7": 7,
+    "L": 11,
+    "J": 13,
+}
+
 # Les deux directions de connexion de chaque forme de piste connue.
 # Sert à vérifier la réciprocité avec les voisins et à filtrer les formes
 # candidates. "." (inconnu) et "#" (obstruction) sont absents volontairement :
@@ -84,18 +96,6 @@ CONNECTIONS = {
     "7": {"S", "W"},
     "L": {"N", "E"},
     "J": {"N", "W"},
-}
-
-# Temps d'impression de base de chaque forme, en microsecondes (énoncé).
-# Utilisé seulement au moment du calcul du total, multiplié par le facteur
-# de position de la tuile.
-PRINTING_COSTS = {
-    "|": 2,
-    "-": 3,
-    "F": 5,
-    "7": 7,
-    "L": 11,
-    "J": 13,
 }
 
 # La direction opposée de chaque direction. Quand on regarde un voisin dans
