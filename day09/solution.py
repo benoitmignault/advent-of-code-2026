@@ -255,6 +255,27 @@ def deduire(grid: list[list[str]]) -> list[list[str]]:
 
 
 def boucle_unique(grid: list[list[str]]) -> bool:
+    """Vérifie qu'une grille complète forme une seule boucle fermée géante.
+
+    On marche le circuit depuis la première case non-"#" : chaque forme a exactement
+    deux bras, on entre par l'un et on ressort par l'autre, jusqu'à revenir au départ.
+    Si le nombre de cases visitées égale le nombre total de cases non-"#", toutes les
+    pistes appartiennent au même circuit. Sinon, il existe au moins une boucle séparée,
+    même si chaque case est connectée à exactement deux voisines.
+
+    **Paramètres**
+    grid (list[list[str]]): La grille complète à vérifier, sans aucun "." restant.
+
+    **Retour**
+    bool: True si la marche depuis le départ visite toutes les cases non-"#" avant de
+    revenir au point de départ. False s'il y a plusieurs boucles, ou aucune case
+    non-"#" dans la grille.
+
+    **Exemple**
+    Sur la grille réparée de l'exemple, la marche visite les 34 cases non-"#" avant de
+    revenir au départ : retourne True. Sur la fausse solution à trois boucles
+    (6 + 22 + 6 cases), la marche revient au départ après 6 cases : retourne False.
+    """
     total = 0
     depart = None
     for row_index, row in enumerate(grid):
