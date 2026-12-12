@@ -202,37 +202,10 @@ def deduire(grid: list[list[str]]) -> list[list[str]]:
                 if cell == ".":
                     # On va regarder les voisins pour déterminer les formes possibles
                     # Étape 1 : récupérer les voisins, en utilisant get_cell() pour gérer les bords
-                    voisins = {
-                        "N": get_cell(working_grid, row_index - 1, col_index),
-                        "S": get_cell(working_grid, row_index + 1, col_index),
-                        "W": get_cell(working_grid, row_index, col_index - 1),
-                        "E": get_cell(working_grid, row_index, col_index + 1)
-                    }
                     
-                    forced = set()
-                    forbidden = set()
 
-                    # Étape 2 : analyser les voisins pour déterminer les directions forcées et interdites
-                    for direction, voisin in voisins.items():
-                        if voisin == "#":
-                            # Un mur : aucune connexion possible dans cette direction
-                            forbidden.add(direction)
-                        elif voisin in CONNECTIONS:
-                            # Une forme connue : est-ce qu'elle se connecte vers nous ?
-                            if RECIPROCAL[direction] in CONNECTIONS[voisin]:
-                                forced.add(direction)
-                            else:
-                                forbidden.add(direction)                                
-                        else:
-                            # Sinon, voisin == "." : on ne sait pas encore, on ne touche à rien
-                            pass
-                        
-                    # Étape 3 : filtrer les formes candidates
-                    candidates = []
-                    for shape, directions in CONNECTIONS.items():
-                        # On garde la forme candidate si elle contient toutes les directions forcées
-                        if forced.issubset(directions) and directions.isdisjoint(forbidden):
-                            candidates.append(shape)
+                    # On va regarder les voisins pour déterminer les formes possibles
+                    candidates = candidats(working_grid, row_index, col_index)
 
                     if len(candidates) == 1:
                         working_grid[row_index][col_index] = candidates[0]
