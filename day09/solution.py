@@ -288,6 +288,26 @@ def boucle_unique(grid: list[list[str]]) -> bool:
 
 
 def boucle_prematuree(grid: list[list[str]]) -> bool:
+    """Détecte si une boucle fermée trop petite existe déjà dans la grille partielle.
+
+    On marche chaque chemin de cases connues en suivant les bras des formes : on entre
+    par un bras, on ressort par l'autre. Si la marche revient à son point de départ
+    sans rencontrer de ".", c'est une boucle fermée. Si elle ne couvre pas toutes les
+    cases non-"#", elle est prématurée : la condition d'une seule boucle géante est
+    déjà violée, peu importe comment les "." restants seront remplis.
+
+    **Paramètres**
+    grid (list[list[str]]): La grille partielle à vérifier, pouvant contenir des ".".
+
+    **Retour**
+    bool: True si une boucle fermée ne couvrant pas toutes les cases non-"#" existe,
+    ce qui rend la grille impossible à compléter validement. False sinon.
+
+    **Exemple**
+    Sur la grille après avoir supposé "-" en (1, 1) dans l'exemple, la marche depuis
+    le F en (0, 0) revient au départ après 6 cases, alors que la grille compte 33
+    cases non-"#" : retourne True.
+    """
     total = 0
     for row in grid:
         for cell in row:
@@ -302,6 +322,7 @@ def boucle_prematuree(grid: list[list[str]]) -> bool:
                 precedent = None
                 courant = depart
                 compte = 0
+                
                 while True:
                     visitees.add(courant)
                     compte += 1
