@@ -525,7 +525,7 @@ def main():
 
     # --- Étape 3 : l'exemple, partie 2 ---
     print(example)
-    print("Example - Part 2:", part2(example))
+print("Example - Part 2:", part2(parse(read_input("example-part2.txt"))))
 
     # --- Étape 4 : le vrai input, partie 2 ---
     if has_input:
