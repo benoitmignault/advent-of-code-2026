@@ -174,8 +174,26 @@ def calcul_temps_execution(grid: list[list[str]]) -> int:
     return total_cost
 
 
-def part2(grid: list[list[str]]) -> int:    
+def part2(grid: list[list[str]]) -> int:
+    """Répare toutes les pistes endommagées et retourne le temps d'impression total.
+
+    Contrairement à la Partie 1, chaque "." doit recevoir une forme, et toutes les
+    pistes doivent former une seule boucle fermée géante. La réparation elle-même est
+    faite par resoudre(), qui essaie les candidates des cellules bloquées et recule
+    quand une hypothèse casse. Il ne reste ici qu'à scorer la grille réparée.
+
+    **Paramètres**
+    grid (list[list[str]]): La grille de caractères à réparer, avec des "." à déduire.
+
+    **Retour**
+    int: Le temps d'impression total de la grille réparée, en microsecondes, calculé
+    par calcul_temps_execution().
+
+    **Exemple**
+    Sur l'exemple de la Partie 2, part2() retourne 662985.
+    """
     solution = resoudre(grid)
+    
     if solution is None:
         raise ValueError("Aucune solution trouvée pour la Partie 2")
     
