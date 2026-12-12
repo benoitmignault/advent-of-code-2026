@@ -412,8 +412,8 @@ def main():
     print("Example - Part 2:", part2(example))
 
     # --- Étape 4 : le vrai input, partie 2 ---
-    # if has_input:
-        # print("Part 2:", part2(data))
+    if has_input:
+        print("Part 2:", part2(data))
 
 
 # Cette condition signifie : « roule main() seulement si on lance
