@@ -254,26 +254,103 @@ def deduire(grid: list[list[str]]) -> list[list[str]]:
     return working_grid
 
 
+def boucle_unique(grid: list[list[str]]) -> bool:
+    total = 0
+    depart = None
+    for row_index, row in enumerate(grid):
+        for col_index, cell in enumerate(row):
+            if cell != "#":
+                total += 1
+                if depart is None:
+                    depart = (row_index, col_index)
+
+    if depart is None:
+        return False
+
+    precedent = None
+    courant = depart
+    visites = 0
+    while True:
+        visites += 1
+        row_index, col_index = courant
+        voisins = []
+        for direction in CONNECTIONS[grid[row_index][col_index]]:
+            dr, dc = DELTAS[direction]
+            voisins.append((row_index + dr, col_index + dc))
+
+        suivant = voisins[0] if voisins[1] == precedent else voisins[1]
+        if suivant == depart:
+            break
+        precedent = courant
+        courant = suivant
+
+    return visites == total
+
+
+def boucle_prematuree(grid: list[list[str]]) -> bool:
+    total = 0
+    for row in grid:
+        for cell in row:
+            if cell != "#":
+                total += 1
+
+    visitees = set()
+    for row_index, row in enumerate(grid):
+        for col_index, cell in enumerate(row):
+            if cell in CONNECTIONS and (row_index, col_index) not in visitees:
+                depart = (row_index, col_index)
+                precedent = None
+                courant = depart
+                compte = 0
+                while True:
+                    visitees.add(courant)
+                    compte += 1
+                    r, c = courant
+                    voisins = []
+                    for direction in CONNECTIONS[grid[r][c]]:
+                        dr, dc = DELTAS[direction]
+                        voisins.append((r + dr, c + dc))
+
+                    suivant = voisins[0] if voisins[1] == precedent else voisins[1]
+                    if get_cell(grid, suivant[0], suivant[1]) not in CONNECTIONS:
+                        break
+                    if suivant == depart:
+                        if compte < total:
+                            return True
+                        break
+                    if suivant in visitees:
+                        break
+                    precedent = courant
+                    courant = suivant
+
+    return False
+
+
 def resoudre(grid: list[list[str]]) -> list[list[str]] | None:
     grid = deduire(grid)
+    
+    if boucle_prematuree(grid):
+        return None
 
-    # Étape 1 : trouver la première cellule encore bloquée
+    # Étape 1 : choisir la cellule bloquée avec le moins de candidates
     cible = None
+    candidats_cible = None
     for row_index, row in enumerate(grid):
         for col_index, cell in enumerate(row):
             if cell == ".":
-                cible = (row_index, col_index)
-                break
-        if cible is not None:
-            break
+                candidates = candidats(grid, row_index, col_index)
+                if len(candidates) == 0:
+                    return None
+                if candidats_cible is None or len(candidates) < len(candidats_cible):
+                    cible = (row_index, col_index)
+                    candidats_cible = candidates
 
-    # Plus aucun "." : la grille est complète
-    if cible is None:
-        return grid
+    if cible is None or candidats_cible is None:
+        return grid if boucle_unique(grid) else None
 
     # Étape 2 : essayer chaque candidate, sur une copie, et propager
     row_index, col_index = cible
-    for shape in candidats(grid, row_index, col_index):
+    for shape in candidats_cible:
         copie = [row.copy() for row in grid]
         copie[row_index][col_index] = shape
         resultat = resoudre(copie)
