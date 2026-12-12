@@ -254,8 +254,7 @@ def deduire(grid: list[list[str]]) -> list[list[str]]:
                                 
                 if cell == ".":
                     # On va regarder les voisins pour déterminer les formes possibles
-                    # Étape 1 : récupérer les voisins, en utilisant get_cell() pour gérer les bords
-                    
+                    # Étape 1 : récupérer les voisins, en utilisant get_cell() pour gérer les bords                    
 
                     # On va regarder les voisins pour déterminer les formes possibles
                     candidates = candidats(working_grid, row_index, col_index)
