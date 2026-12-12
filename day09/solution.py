@@ -327,6 +327,26 @@ def boucle_prematuree(grid: list[list[str]]) -> bool:
 
 
 def resoudre(grid: list[list[str]]) -> list[list[str]] | None:
+    """Complète la grille pour que toutes les pistes forment une seule boucle fermée géante.
+
+    Principe : déduire tout ce qui est forcé avec deduire(), puis choisir la cellule
+    bloquée avec le moins de candidates et essayer chacune sur une copie de la grille,
+    en recommençant récursivement. Une hypothèse est abandonnée dès qu'une boucle se
+    referme trop tôt (boucle_prematuree) ou qu'une cellule tombe à zéro candidate.
+    La grille reçue n'est jamais modifiée.
+
+    **Paramètres**
+    grid (list[list[str]]): La grille de caractères à compléter, avec des "." à déduire.
+
+    **Retour**
+    list[list[str]] | None: La grille complétée, sans aucun ".", formant une seule
+    boucle qui visite toutes les cases non-"#". None si aucune candidate ne mène à
+    une solution valide, ce qui signale à l'appelant que son hypothèse est morte.
+
+    **Exemple**
+    resoudre(parse("...#..\\n......\\nF...F.\\nL..7..\\n......\\n...#..")) retourne la
+    grille réparée F-7#F7 / L7|FJ| / FJLJFJ / L7F7L7 / FJ|L7| / L-J#LJ.
+    """
     grid = deduire(grid)
     
     if boucle_prematuree(grid):
