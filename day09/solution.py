@@ -173,12 +173,12 @@ def calcul_temps_execution(grid: list[list[str]]) -> int:
     return total_cost
 
 
-def part2(grid: list[list[str]]) -> int:
-    working_grid = deduire(grid)   # même point de départ que la Partie 1
-    # ... nouvelle mécanique sur les "." restants ...
+def part2(grid: list[list[str]]) -> int:    
+    solution = resoudre(grid)
+    if solution is None:
+        raise ValueError("Aucune solution trouvée pour la Partie 2")
     
-    
-    return calcul_temps_execution(working_grid)
+    return calcul_temps_execution(solution)
 
 
 def candidats(grid: list[list[str]], row: int, col: int) -> list[str]:
