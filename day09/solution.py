@@ -102,6 +102,7 @@ CONNECTIONS = {
 # la direction D, il doit posséder RECIPROCAL[D] pour se connecter vers nous.
 RECIPROCAL = {"N": "S", "S": "N", "W": "E", "E": "W"}
 
+DELTAS = {"N": (-1, 0), "S": (1, 0), "W": (0, -1), "E": (0, 1)}
 
 def part1(grid: list[list[str]]) -> int:
     return calcul_temps_execution(deduire(grid))
