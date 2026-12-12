@@ -139,7 +139,7 @@ def get_cell(grid: list[list[str]], row: int, col: int) -> str:
     return grid[row][col]
 
 
-# Donction pour calculer le cout d'une grille donnée, 
+# Fonction pour calculer le coût d'une grille donnée,
 # en fonction des types de cases et de leurs coûts d'impression.
 def calcul_temps_execution(grid: list[list[str]]) -> int:
     """Calcule le temps d'impression total des pistes connues d'une grille.
