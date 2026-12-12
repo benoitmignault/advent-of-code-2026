@@ -220,14 +220,27 @@ def candidats(grid: list[list[str]], row: int, col: int) -> list[str]:
 
 
 def deduire(grid: list[list[str]]) -> list[list[str]]:
-    """
-    Déduit les formes manquantes dans la grille en utilisant les règles de connexion.
+    """Déduit toutes les formes forcées par les voisins, passe après passe.
+
+    Pour chaque ".", on calcule ses candidates avec candidats() : si une seule forme
+    survit au filtrage, elle est placée immédiatement et devient un voisin connu pour
+    les cellules suivantes. On répète les passes tant qu'au moins une forme a été
+    placée, parce qu'une déduction peut en forcer d'autres. Les cellules à deux
+    candidates ou plus restent des "." : les trancher demande une hypothèse, ce qui
+    est le travail de resoudre(), pas de cette fonction. La grille reçue n'est jamais
+    modifiée, on travaille sur une copie.
 
     **Paramètres**
-    grid (list[list[str]]): La grille de caractères à traiter.
+    grid (list[list[str]]): La grille de caractères à traiter, avec des "." à déduire.
 
     **Retour**
-    list[list[str]]: La grille avec les formes déduites.
+    list[list[str]]: Une copie de la grille où toutes les formes forcées ont été
+    placées. Peut encore contenir des "." si les règles locales ne suffisent pas.
+
+    **Exemple**
+    Sur l'exemple de la Partie 1, deduire() transforme la grille brute en
+    F-7#F7 / L..... / F..JF. / L..7.. / F..... / L-J#LJ, avec des "." restants
+    que seule la Partie 2 peut trancher.
     """
     changed = True
     working_grid = [row.copy() for row in grid]
