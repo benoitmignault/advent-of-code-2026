@@ -176,7 +176,46 @@ def calcul_temps_execution(grid: list[list[str]]) -> int:
 def part2(grid: list[list[str]]) -> int:
     working_grid = deduire(grid)   # même point de départ que la Partie 1
     # ... nouvelle mécanique sur les "." restants ...
+    
+    
     return calcul_temps_execution(working_grid)
+
+
+def candidats(grid: list[list[str]], row: int, col: int) -> list[str]:
+    # Étape 1 : récupérer les voisins, en utilisant get_cell() pour gérer les bords
+    voisins = {
+        "N": get_cell(grid, row - 1, col),
+        "S": get_cell(grid, row + 1, col),
+        "W": get_cell(grid, row, col - 1),
+        "E": get_cell(grid, row, col + 1)
+    }
+
+    forced = set()
+    forbidden = set()
+
+    # Étape 2 : analyser les voisins pour déterminer les directions forcées et interdites
+    for direction, voisin in voisins.items():
+        if voisin == "#":
+            # Un mur : aucune connexion possible dans cette direction
+            forbidden.add(direction)
+        elif voisin in CONNECTIONS:
+            # Une forme connue : est-ce qu'elle se connecte vers nous ?
+            if RECIPROCAL[direction] in CONNECTIONS[voisin]:
+                forced.add(direction)
+            else:
+                forbidden.add(direction)
+        else:
+            # Sinon, voisin == "." : on ne sait pas encore, on ne touche à rien
+            pass
+
+    # Étape 3 : filtrer les formes candidates
+    candidates = []
+    for shape, directions in CONNECTIONS.items():
+        # On garde la forme candidate si elle contient toutes les directions forcées
+        if forced.issubset(directions) and directions.isdisjoint(forbidden):
+            candidates.append(shape)
+
+    return candidates
 
 
 def deduire(grid: list[list[str]]) -> list[list[str]]:
