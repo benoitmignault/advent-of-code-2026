@@ -145,25 +145,29 @@ def distance_minimale(region: list[str],
     
     
 
-def part1(lines: list[str]) -> int:
-    """Résout la partie 1 du puzzle.
+def part1(regions: list[list[str]]) -> int:
+    
+    # On récupère les coordonnées des robots pour chaque région.
+    robot_coordinates = get_robot_coordinates(regions)
 
-    Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse().
-                            Ce sont soit les lignes de l'exemple,
-                            soit les lignes du vrai input : la
-                            fonction ne fait aucune différence.
+    produit = 1
+    # Récupère la région X qui vont avec la liste des robots de la région X.
+    for region, robots in zip(regions, robot_coordinates):
+        
+        # On initialise la somme des distances pour la région actuelle.
+        total_region = 0
+        for position in robots:
+            distance = distance_minimale(region, position, set())
+            if distance is None:
+                raise ValueError(f"Aucun abri atteignable depuis {position}")
+            robots[position] = distance
+            
+            total_region += distance
+          
+        # On multiplie le total de la région au produit global.  
+        produit *= total_region
 
-    Retour :
-        int : La réponse de la partie 1.
-              (Changer le type de retour si le puzzle demande
-              autre chose, ex. : une chaîne de caractères.)
-
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
-    """
-    # TODO
-    return 0
+    return produit
 
 
 def part2(lines: list[str]) -> int:
