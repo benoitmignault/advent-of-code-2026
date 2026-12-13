@@ -45,21 +45,22 @@ def read_input(filename: str) -> str:
 
 
 def parse(data: str) -> list[list[str]]:
-    """Transforme le texte brut en une structure facile à parcourir.
+    """Découpe le texte brut en régions séparées par des lignes vides.
 
-    C'est ICI qu'on adapte le découpage selon le puzzle du jour :
-    par lignes (défaut), par nombres, par blocs séparés par une
-    ligne vide, en grille de caractères, etc.
+    Chaque région est une liste de lignes, chaque ligne une chaîne de caractères
+    représentant une rangée de la grille. Les lignes vides du texte servent de
+    séparateurs et ne sont pas conservées. La dernière région est ajoutée même si
+    le fichier ne se termine pas par une ligne vide.
 
-    Paramètres :
-        data (str) : Le texte brut retourné par read_input().
+    **Paramètres**
+    data (str): Le texte brut retourné par read_input().
 
-    Retour :
-        list[list[str]] : Une liste de listes, chaque sous-liste représentant une région.
+    **Retour**
+    list[list[str]]: Une liste de régions, chaque région étant une liste de lignes.
 
-    Exemple :
-        >>> parse("ligne 1\nligne 2")
-        ['ligne 1', 'ligne 2']
+    **Exemple**
+    parse("#@.#\\n#..S#\\n\\n#@S#") retourne [["#@.#", "#..S#"], ["#@S#"]], soit
+    deux régions : la première de deux lignes, la deuxième d'une seule.
     """
     # Nous avons des grilles représentant des régions séparé par des lignes vides. 
     # On va créer une liste de doubles listes, chaque double liste représentant une région.
