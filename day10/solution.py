@@ -44,7 +44,7 @@ def read_input(filename: str) -> str:
     return (BASE_DIR / filename).read_text(encoding="utf-8").strip()
 
 
-def parse(data: str) -> list[str]:
+def parse(data: str) -> list[list[str]]:
     """Transforme le texte brut en une structure facile à parcourir.
 
     C'est ICI qu'on adapte le découpage selon le puzzle du jour :
@@ -55,7 +55,7 @@ def parse(data: str) -> list[str]:
         data (str) : Le texte brut retourné par read_input().
 
     Retour :
-        list[str] : Une liste contenant une entrée par ligne du texte.
+        list[list[str]] : Une liste de listes, chaque sous-liste représentant une région.
 
     Exemple :
         >>> parse("ligne 1\nligne 2")
