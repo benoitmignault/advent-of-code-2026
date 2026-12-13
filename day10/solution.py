@@ -90,10 +90,9 @@ def get_robot_coordinates(regions: list[list[str]]) -> list[dict[tuple[int, int]
     for region in regions: 
         # Création d'un dictionnaire vide en vue de trouver les coordonnées des robots dans la région.
         region_robot_coordinates = {}
-        print(f"Region: {region}")
         for row_index, row in enumerate(region):
             for col_index, position in enumerate(row):
-                if "@" in position:
+                if position == "@":
                     # On ajoute les coordonnées du robot dans le dictionnaire avec la valeur 0.
                     # La valeur 0 correspond à la distance initiale du robot par rapport à l'abri.
                     region_robot_coordinates[(row_index, col_index)] = 0
