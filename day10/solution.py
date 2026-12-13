@@ -82,6 +82,30 @@ def parse(data: str) -> list[list[str]]:
     return regions
 
 
+# Fonction pour récupérer les coordonnées des robots pour chacune des régions.
+def get_robot_coordinates(regions: list[list[str]]) -> list[dict[tuple[int, int],int]]:    
+    # Une liste des regions pour acceuillir chaque dictionnaire de coordonnées des robots.
+    robot_coordinates = []
+    
+    for region in regions: 
+        # Création d'un dictionnaire vide en vue de trouver les coordonnées des robots dans la région.
+        region_robot_coordinates = {}
+        print(f"Region: {region}")
+        for row_index, row in enumerate(region):
+            for col_index, position in enumerate(row):
+                if "@" in position:
+                    # On ajoute les coordonnées du robot dans le dictionnaire avec la valeur 0.
+                    # La valeur 0 correspond à la distance initiale du robot par rapport à l'abri.
+                    region_robot_coordinates[(row_index, col_index)] = 0
+        
+        # Une fois les coordonnées des robots de la région trouvées, on ajoute le dictionnaire de la region dans la liste des régions.
+        robot_coordinates.append(region_robot_coordinates)
+        
+    return robot_coordinates
+
+
+
+
 def part1(lines: list[str]) -> int:
     """Résout la partie 1 du puzzle.
 
