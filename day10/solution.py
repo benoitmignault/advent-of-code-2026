@@ -103,7 +103,47 @@ def get_robot_coordinates(regions: list[list[str]]) -> list[dict[tuple[int, int]
     return robot_coordinates
 
 
+# Les positions relatives pour se déplacer dans les quatre directions (haut, bas, gauche, droite).
+DELTAS = [(-1, 0), (1, 0), (0, -1), (0, 1)]
 
+
+def distance_minimale(region: list[str], 
+                      position: tuple[int, int], 
+                      visitees: set[tuple[int, int]]) -> int | None:
+    
+    row, col = position
+
+    # Cas de base : on est sur un abri, distance restante = 0
+    if region[row][col] == "S":
+        return 0
+
+    visitees.add(position)
+    meilleur = None
+
+    for dr, dc in DELTAS:
+        voisin = (row + dr, col + dc)
+        
+        # On est déjà passer par cette position, on ne peut pas repasser.
+        if voisin in visitees:
+            continue
+        
+        # On retrouve un mur, on ne peut pas passer par là.
+        if region[voisin[0]][voisin[1]] == "#":
+            continue
+
+        resultat = distance_minimale(region, voisin, visitees)
+        if resultat is not None:
+            candidat = resultat + 1
+            if meilleur is None or candidat < meilleur:
+                meilleur = candidat
+                
+    # On dépille la position actuelle pour permettre d'autres chemins.
+    visitees.remove(position)
+    
+    return meilleur   
+    
+    
+    
 
 def part1(lines: list[str]) -> int:
     """Résout la partie 1 du puzzle.
