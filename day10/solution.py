@@ -163,7 +163,9 @@ def distance_minimale(region: list[str],
     visitees.add(position)
     meilleur = None
 
+    # On boucle sur les 4 voisins (haut, bas, gauche, droite) pour explorer les chemins possibles.
     for dr, dc in DELTAS:
+        # On récupère les coordonnées du voisin dans la direction actuelle.
         voisin = (row + dr, col + dc)
         
         # On est déjà passer par cette position, on ne peut pas repasser.
