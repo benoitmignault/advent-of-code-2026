@@ -128,9 +128,32 @@ DELTAS = [(-1, 0), (1, 0), (0, -1), (0, 1)]
 
 
 def distance_minimale(region: list[str], 
-                      position: tuple[int, int], 
+                      position: tuple[int, int],
                       visitees: set[tuple[int, int]]) -> int | None:
-    
+    """Calcule la plus courte distance d'une position jusqu'à un abri.
+
+    Exploration en profondeur (DFS) : on essaie un voisin à la fois, on ferme le
+    sentier derrière soi en marquant les cases visitées pour ne jamais tourner en
+    rond, et on rouvre chaque case en reculant pour laisser les autres candidats
+    passer. La distance se reconstruit en remontant : l'abri retourne 0, chaque
+    niveau ajoute son pas. Un cul-de-sac retourne None, que l'appelant ignore en
+    passant au candidat suivant. On fait confiance à la bordure de "#" pour ne
+    jamais sortir de la grille.
+
+    **Paramètres**
+    region (list[str]): La région à explorer, une liste de lignes de caractères.
+    position (tuple[int, int]): La case courante, en (row, col).
+    visitees (set[tuple[int, int]]): Les cases du chemin courant, fermées pendant
+    l'exploration. Ensemble vide au premier appel.
+
+    **Retour**
+    int | None: Le nombre minimal d'instructions pour atteindre un abri depuis
+    position, ou None si aucun abri n'est atteignable par ce chemin.
+
+    **Exemple**
+    distance_minimale(première_région, (1, 1), set()) retourne 8, la distance du
+    premier robot de l'exemple jusqu'à son abri.
+    """
     row, col = position
 
     # Cas de base : on est sur un abri, distance restante = 0
