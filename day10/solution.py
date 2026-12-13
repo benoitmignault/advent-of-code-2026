@@ -185,13 +185,30 @@ def distance_minimale(region: list[str],
     # On dépille la position actuelle pour permettre d'autres chemins.
     visitees.remove(position)
     
-    return meilleur   
-    
-    
-    
+    return meilleur
+
 
 def part1(regions: list[list[str]]) -> int:
-    
+    """Calcule le produit des distances minimales totales de chaque région.
+
+    Pour chaque région, on repère les robots, on calcule la plus courte distance
+    de chacun vers un abri avec distance_minimale(), et on additionne ces distances
+    pour obtenir le total de la région. La réponse est le produit des totaux de
+    toutes les régions. Un robot qui ne peut atteindre aucun abri fait échouer le
+    calcul avec une ValueError plutôt que de fausser la somme en silence.
+
+    **Paramètres**
+    regions (list[list[str]]): Les régions à traiter, chacune étant une liste de
+    lignes de caractères.
+
+    **Retour**
+    int: Le produit, entre les régions, de la somme des distances minimales des
+    robots de chaque région.
+
+    **Exemple**
+    Sur l'exemple de l'énoncé, les totaux des trois régions sont 28, 36 et 48,
+    et part1 retourne 28 * 36 * 48 = 48384.
+    """
     # On récupère les coordonnées des robots pour chaque région.
     robot_coordinates = get_robot_coordinates(regions)
 
