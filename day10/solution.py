@@ -269,7 +269,7 @@ def main():
 
     Retour :
         None : Cette fonction ne retourne rien, elle affiche.
-    """
+    """    
     # Étape 0 : Récupération de l'exemple et du vrai input, déjà parsés
     example = parse(read_input("example.txt"))
 
