@@ -83,8 +83,27 @@ def parse(data: str) -> list[list[str]]:
     return regions
 
 
-# Fonction pour récupérer les coordonnées des robots pour chacune des régions.
-def get_robot_coordinates(regions: list[list[str]]) -> list[dict[tuple[int, int],int]]:    
+def get_robot_coordinates(regions: list[list[str]]) -> list[dict[tuple[int, int], int]]:
+    """Repère les positions de départ des robots dans chaque région.
+
+    On parcourt chaque région case par case et on note la position (row, col) de
+    chaque "@" dans un dictionnaire propre à la région. La valeur associée démarre
+    à 0 : c'est un placeholder que part1 remplacera par la plus courte distance du
+    robot vers un abri, calculée par distance_minimale().
+
+    **Paramètres**
+    regions (list[list[str]]): Les régions à parcourir, chacune étant une liste de
+    lignes de caractères.
+
+    **Retour**
+    list[dict[tuple[int, int], int]]: Un dictionnaire par région, dans le même ordre
+    que regions, associant la position de départ de chaque robot à 0 en attendant
+    le calcul de sa distance.
+
+    **Exemple**
+    Sur la première région de l'exemple, le dictionnaire retourné est
+    {(1, 1): 0, (1, 7): 0, (1, 13): 0}, pour les trois robots de la région.
+    """  
     # Une liste des regions pour acceuillir chaque dictionnaire de coordonnées des robots.
     robot_coordinates = []
     
