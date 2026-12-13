@@ -61,7 +61,25 @@ def parse(data: str) -> list[str]:
         >>> parse("ligne 1\nligne 2")
         ['ligne 1', 'ligne 2']
     """
-    return data.splitlines()
+    # Nous avons des grilles représentant des régions séparé par des lignes vides. 
+    # On va créer une liste de doubles listes, chaque double liste représentant une région.
+    regions = []
+    current_region = []
+    for line in data.splitlines():
+        # Si on arrive sur une ligne vide, on ajoute la région actuelle à la liste des régions 
+        # et on réinitialise la région actuelle.
+        if line.strip() == "":
+            if current_region:
+                regions.append(current_region)
+                current_region = []
+        else:
+            current_region.append(line)
+    
+    # Il est important d'ajouter la dernière région si le fichier ne se termine pas par une ligne vide.
+    if current_region:
+        regions.append(current_region)
+        
+    return regions
 
 
 def part1(lines: list[str]) -> int:
