@@ -1,23 +1,15 @@
-"""Advent of Code 2026 - Jour 01.
+"""Advent of Code 2026 - Jour 1 : Remise poussiéreuse.
 
-Template de départ pour chaque jour.
+L'entrée est une liste d'identifiants numériques. On compte la fréquence de
+chaque identifiant, puis on multiplie trois d'entre eux.
+
+Partie 1 : multiplier les trois identifiants les plus fréquents.
+
+Partie 2 : multiplier les trois identifiants les moins fréquents, avec le
+même tri par fréquence en ordre croissant.
 
 Utilisation :
     python day01/solution.py
-
-Déroulement prévu par ce template :
-    1. Lire le petit exemple (example.txt) et tester la solution dessus.
-       La bonne réponse de l'exemple est connue : elle est dans l'énoncé.
-    2. Seulement si l'exemple passe, lire le vrai input (input.txt).
-       Sa réponse est inconnue : c'est elle qu'on soumet sur le site.
-
-Organisation du code :
-    - read_input() : lit un fichier texte, rien d'autre.
-    - parse()      : transforme le texte brut en données utilisables.
-    - part1()      : résout la partie 1 à partir des données parsées.
-    - par_frequence() : fonction de tri pour part1().
-    - part2()      : résout la partie 2 à partir des mêmes données.
-    - main()       : orchestre le tout (exemple d'abord, input ensuite).
 """
 from pathlib import Path
 
