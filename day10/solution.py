@@ -314,8 +314,33 @@ def estimation(etat, distances):
 
 def appliquer_instruction(region: list[str], etat: tuple[tuple[int, int], ...],
                           dr: int, dc: int) -> tuple[tuple[int, int], ...]:
+    """Applique une instruction en mode diffusion à tout le groupe de robots.
+
+    Chaque robot essaie de se déplacer dans la direction (dr, dc) : il avance si
+    la case visée n'est pas un cristal "#", sinon il reste sur place. Le nouvel
+    état est trié pour que le même groupe de positions donne toujours le même
+    état, peu importe l'ordre des robots.
+
+    **Paramètres**
+    region (list[str]): La région, une liste de lignes de caractères.
+    etat (tuple[tuple[int, int], ...]): Les positions actuelles des robots, en
+    (row, col).
+    dr (int): Le déplacement vertical de l'instruction (-1, 0 ou 1).
+    dc (int): Le déplacement horizontal de l'instruction (-1, 0 ou 1).
+
+    **Retour**
+    tuple[tuple[int, int], ...]: Le nouvel état du groupe après l'instruction,
+    positions triées.
+
+    **Exemple**
+    Sur la première région de l'exemple, appliquer "droite" (0, 1) à l'état
+    initial ((1, 1), (1, 7), (1, 13)) retourne ((1, 1), (1, 8), (1, 14)) : le
+    premier robot est bloqué par un cristal et reste sur place, les deux autres
+    avancent.
+    """
     nouvelles_positions = []
     for row, col in etat:
+        # La position visée par le robot après l'instruction.
         voisin = (row + dr, col + dc)
         if region[voisin[0]][voisin[1]] != "#":
             nouvelles_positions.append(voisin)
