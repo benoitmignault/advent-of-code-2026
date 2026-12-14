@@ -241,6 +241,25 @@ def part2(regions: list[list[str]]) -> int:
 
 
 def minimum_broadcast(region: list[str]) -> int:
+    """Calcule le nombre minimal d'instructions en mode diffusion pour une région.
+
+    Recherche A* sur les états du groupe : un état est l'ensemble des positions
+    des robots à un instant donné, et une instruction transforme un état en un
+    nouvel état. Chaque état est exploré dans l'ordre de son score estimé,
+    instructions déjà faites plus estimation du restant, l'estimation étant la
+    plus grande distance d'un robot à son abri. Comme l'estimation ne surestime
+    jamais, le premier état gagnant trouvé donne le minimum garanti.
+
+    **Paramètres**
+    region (list[str]): La région, une liste de lignes de caractères.
+
+    **Retour**
+    int: Le nombre minimal d'instructions pour que tous les robots soient dans
+    un abri en même temps.
+
+    **Exemple**
+    Sur les trois régions de l'exemple, retourne 21, 16 et 34.
+    """
     depart = tuple(sorted((row_index, col_index)
         for row_index, row in enumerate(region)
         for col_index, position in enumerate(row)
