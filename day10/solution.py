@@ -283,6 +283,25 @@ def minimum_broadcast(region: list[str]) -> int:
 
 
 def distances_abri(region: list[str]) -> dict[tuple[int, int], int]:
+    """Calcule la distance de chaque case à l'abri le plus proche.
+
+    Parcours en largeur (BFS) qui part de tous les abris en même temps : les
+    abris sont à distance 0, leurs voisins libres à distance 1, et ainsi de
+    suite, niveau par niveau. La première fois qu'on atteint une case, c'est
+    par le chemin le plus court. Cette carte sert à l'estimation de l'A* dans
+    minimum_broadcast().
+
+    **Paramètres**
+    region (list[str]): La région, une liste de lignes de caractères.
+
+    **Retour**
+    dict[tuple[int, int], int]: La distance minimale de chaque case libre à
+    l'abri le plus proche. Les cristaux "#" ne sont pas dans le dictionnaire.
+
+    **Exemple**
+    Sur la première région de l'exemple, l'abri en (5, 5) est à distance 0 et
+    le premier robot, en (1, 1), est à distance 8 de son abri.
+    """
     # BFS depuis les abris : distance de chaque case à l'abri le plus proche
     distances = {}
     niveau = []
