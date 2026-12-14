@@ -325,48 +325,6 @@ def appliquer_instruction(region: list[str], etat: tuple[tuple[int, int], ...],
     return tuple(sorted(nouvelles_positions))
 
 
-def signature_compartiment(region: list[str], depart: tuple[int, int]) -> tuple:
-    # Inondation : toutes les cases atteignables depuis le robot sans traverser un #
-    cases = {depart}
-    pile = [depart]
-    while pile:
-        row, col = pile.pop()
-        for dr, dc in DELTAS:
-            voisin = (row + dr, col + dc)
-            if voisin not in cases and region[voisin[0]][voisin[1]] != "#":
-                cases.add(voisin)
-                pile.append(voisin)
-
-    # Normalisation : on ramène le compartiment à l'origine (0, 0)
-    min_row = min(row for row, col in cases)
-    min_col = min(col for row, col in cases)
-    forme = tuple(sorted((row - min_row, col - min_col) for row, col in cases))
-    depart_relatif = (depart[0] - min_row, depart[1] - min_col)
-    abris_relatifs = tuple(sorted((row - min_row, col - min_col)
-        for row, col in cases
-        if region[row][col] == "S"
-    ))
-    
-    return (forme, depart_relatif, abris_relatifs)
-
-
-def representants(region: list[str]) -> list[tuple[int, int]]:
-    robots = [
-        (row_index, col_index)
-        for row_index, row in enumerate(region)
-        for col_index, position in enumerate(row)
-        if position == "@"
-    ]
-    signatures_vues = set()
-    gardes = []
-    for robot in robots:
-        signature = signature_compartiment(region, robot)
-        if signature not in signatures_vues:
-            signatures_vues.add(signature)
-            gardes.append(robot)
-    return gardes
-
-
 def main():
     """Point d'entrée du script : lance l'exemple, puis le vrai input.
 
