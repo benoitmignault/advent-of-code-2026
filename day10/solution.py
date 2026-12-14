@@ -307,7 +307,6 @@ def distances_abri(region: list[str]) -> dict[tuple[int, int], int]:
     return distances
 
 
-
 def estimation(etat: tuple[tuple[int, int], ...],
                distances: dict[tuple[int, int], int]) -> int:
     """Estime le nombre minimal d'instructions restantes pour un état.
