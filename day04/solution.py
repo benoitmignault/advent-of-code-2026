@@ -1,24 +1,19 @@
-"""Advent of Code 2026 - Jour 04.
+"""Advent of Code 2026 - Jour 4 : Quai périlleux.
 
-Template de départ pour chaque jour.
+Chaque code-barres est une suite de couleurs (r, o, y, g, b, v) produite par
+une courte instruction qui se répète. Les "?" sont illisibles et n'imposent
+aucune contrainte.
+
+Partie 1 : pour chaque code-barres, trouver la plus petite longueur
+d'instruction qui peut l'avoir produit, en regroupant les positions par
+reste modulo k, puis additionner ces minima.
+
+Partie 2 : le document entier est en fait un seul code-barres géant ; même
+recherche du plus petit k sur l'ensemble des lignes concaténées.
 
 Utilisation :
     python day04/solution.py
-
-Déroulement prévu par ce template :
-    1. Lire le petit exemple (example.txt) et tester la solution dessus.
-       La bonne réponse de l'exemple est connue : elle est dans l'énoncé.
-    2. Seulement si l'exemple passe, lire le vrai input (input.txt).
-       Sa réponse est inconnue : c'est elle qu'on soumet sur le site.
-
-Organisation du code :
-    - read_input() : lit un fichier texte, rien d'autre.
-    - parse()      : transforme le texte brut en données utilisables.
-    - part1()      : résout la partie 1 à partir des données parsées.
-    - part2()      : résout la partie 2 à partir des mêmes données.
-    - main()       : orchestre le tout (exemple d'abord, input ensuite).
 """
-
 from pathlib import Path
 
 # Dossier où se trouve CE fichier solution.py (ex. : day01/).
