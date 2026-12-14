@@ -291,7 +291,9 @@ def minimum_broadcast(region: list[str]) -> int:
         if position == "S"
     }
     
-    distances = distances_abri(region)    
+    distances = distances_abri(region)
+    if any(position not in distances for position in depart):
+        raise ValueError("Aucun abri atteignable depuis un robot")
 
     # Tas de priorité : (score total estimé, instructions faites, état)
     tas = [(estimation(depart, distances), 0, depart)]
