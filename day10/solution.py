@@ -261,7 +261,8 @@ def minimum_broadcast(region: list[str]) -> int:
     meilleur_g = {depart: 0}
 
     while tas:
-        score, instructions, etat = heapq.heappop(tas)
+        # score n'est pas utilisé, mais il est nécessaire pour que le tas fonctionne correctement.
+        _score, instructions, etat = heapq.heappop(tas)
         if instructions > meilleur_g.get(etat, float("inf")):
             continue
         if set(etat).issubset(abris):
