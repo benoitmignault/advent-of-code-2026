@@ -233,26 +233,137 @@ def part1(regions: list[list[str]]) -> int:
     return produit
 
 
-def part2(lines: list[str]) -> int:
-    """Résout la partie 2 du puzzle.
+def part2(regions: list[list[str]]) -> int:    
+    produit = 1
+    for region in regions:
+        produit *= minimum_broadcast(region)
+    return produit
 
-    La partie 2 se débloque seulement après avoir réussi la partie 1
-    sur le site. Elle repart des MÊMES données, mais avec une règle
-    ou une question différente : on réutilise donc souvent une partie
-    du travail de part1(), sans le copier-coller au complet.
 
-    Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse(),
-                            exactement comme pour part1().
+def minimum_broadcast(region: list[str]) -> int:
+    depart = tuple(sorted((row_index, col_index)
+        for row_index, row in enumerate(region)
+        for col_index, position in enumerate(row)
+        if position == "@"
+    ))
+    
+    abris = {
+        (row_index, col_index)
+        for row_index, row in enumerate(region)
+        for col_index, position in enumerate(row)
+        if position == "S"
+    }
+    
+    distances = distances_abri(region)    
 
-    Retour :
-        int : La réponse de la partie 2.
+    # Tas de priorité : (score total estimé, instructions faites, état)
+    tas = [(estimation(depart, distances), 0, depart)]
+    meilleur_g = {depart: 0}
 
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
-    """
-    # TODO
-    return 0
+    while tas:
+        score, instructions, etat = heapq.heappop(tas)
+        if instructions > meilleur_g.get(etat, float("inf")):
+            continue
+        if set(etat).issubset(abris):
+            return instructions
+
+        for dr, dc in DELTAS:
+            nouvel_etat = appliquer_instruction(region, etat, dr, dc)
+            nouvelles_instructions = instructions + 1
+            if nouvelles_instructions < meilleur_g.get(nouvel_etat, float("inf")):
+                meilleur_g[nouvel_etat] = nouvelles_instructions
+                heapq.heappush(
+                    tas,
+                    (nouvelles_instructions + estimation(nouvel_etat, distances),
+                     nouvelles_instructions, nouvel_etat),
+                )
+
+    raise ValueError("Aucune séquence ne place tous les robots dans des abris")
+
+
+def distances_abri(region: list[str]) -> dict[tuple[int, int], int]:
+    # BFS depuis les abris : distance de chaque case à l'abri le plus proche
+    distances = {}
+    niveau = []
+    for row_index, row in enumerate(region):
+        for col_index, position in enumerate(row):
+            if position == "S":
+                distances[(row_index, col_index)] = 0
+                niveau.append((row_index, col_index))
+
+    distance = 0
+    while niveau:
+        niveau_suivant = []
+        for row, col in niveau:
+            for dr, dc in DELTAS:
+                voisin = (row + dr, col + dc)
+                if voisin not in distances and region[voisin[0]][voisin[1]] != "#":
+                    distances[voisin] = distance + 1
+                    niveau_suivant.append(voisin)
+        niveau = niveau_suivant
+        distance += 1
+
+    return distances
+
+
+
+def estimation(etat, distances):
+    return max(distances[position] for position in etat)
+
+
+def appliquer_instruction(region: list[str], etat: tuple[tuple[int, int], ...],
+                          dr: int, dc: int) -> tuple[tuple[int, int], ...]:
+    nouvelles_positions = []
+    for row, col in etat:
+        voisin = (row + dr, col + dc)
+        if region[voisin[0]][voisin[1]] != "#":
+            nouvelles_positions.append(voisin)
+        else:
+            nouvelles_positions.append((row, col))
+            
+    return tuple(sorted(nouvelles_positions))
+
+
+def signature_compartiment(region: list[str], depart: tuple[int, int]) -> tuple:
+    # Inondation : toutes les cases atteignables depuis le robot sans traverser un #
+    cases = {depart}
+    pile = [depart]
+    while pile:
+        row, col = pile.pop()
+        for dr, dc in DELTAS:
+            voisin = (row + dr, col + dc)
+            if voisin not in cases and region[voisin[0]][voisin[1]] != "#":
+                cases.add(voisin)
+                pile.append(voisin)
+
+    # Normalisation : on ramène le compartiment à l'origine (0, 0)
+    min_row = min(row for row, col in cases)
+    min_col = min(col for row, col in cases)
+    forme = tuple(sorted((row - min_row, col - min_col) for row, col in cases))
+    depart_relatif = (depart[0] - min_row, depart[1] - min_col)
+    abris_relatifs = tuple(sorted((row - min_row, col - min_col)
+        for row, col in cases
+        if region[row][col] == "S"
+    ))
+    
+    return (forme, depart_relatif, abris_relatifs)
+
+
+def representants(region: list[str]) -> list[tuple[int, int]]:
+    robots = [
+        (row_index, col_index)
+        for row_index, row in enumerate(region)
+        for col_index, position in enumerate(row)
+        if position == "@"
+    ]
+    signatures_vues = set()
+    gardes = []
+    for robot in robots:
+        signature = signature_compartiment(region, robot)
+        if signature not in signatures_vues:
+            signatures_vues.add(signature)
+            gardes.append(robot)
+    return gardes
 
 
 def main():
