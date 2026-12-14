@@ -1,24 +1,18 @@
-"""Advent of Code 2026 - Jour XX.
+"""Advent of Code 2026 - Jour 5 : Usine rythmée.
 
-Template de départ pour chaque jour.
+Un four à micro-ondes possède six boutons qui transforment la valeur
+affichée : ajouter un chiffre, multiplier, diviser, remplacer un chiffre,
+passer en octal lu comme du décimal, ou effacer le dernier chiffre.
+
+Partie 1 : additionner les valeurs distinctes atteignables en au plus trois
+pressions, par exploration par niveaux avec un ensemble de valeurs vues.
+
+Partie 2 : pressions illimitées, affichage plafonné à quatre chiffres. Même
+exploration par niveaux, jusqu'à épuisement des nouvelles valeurs.
 
 Utilisation :
-    python dayXX/solution.py
-
-Déroulement prévu par ce template :
-    1. Lire le petit exemple (example.txt) et tester la solution dessus.
-       La bonne réponse de l'exemple est connue : elle est dans l'énoncé.
-    2. Seulement si l'exemple passe, lire le vrai input (input.txt).
-       Sa réponse est inconnue : c'est elle qu'on soumet sur le site.
-
-Organisation du code :
-    - read_input() : lit un fichier texte, rien d'autre.
-    - parse()      : transforme le texte brut en données utilisables.
-    - part1()      : résout la partie 1 à partir des données parsées.
-    - part2()      : résout la partie 2 à partir des mêmes données.
-    - main()       : orchestre le tout (exemple d'abord, input ensuite).
+    python day05/solution.py
 """
-
 from pathlib import Path
 
 # Dossier où se trouve CE fichier solution.py (ex. : day01/).

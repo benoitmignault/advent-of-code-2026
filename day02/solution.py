@@ -1,23 +1,18 @@
-"""Advent of Code 2026 - Jour 02.
+"""Advent of Code 2026 - Jour 2 : Terres agricoles fulminantes.
 
-Template de départ pour chaque jour.
+Un robot suit un chemin infini de points de passage dont les couleurs se
+répètent dans l'ordre roygbv. Chaque lettre de l'entrée déplace le robot
+jusqu'au prochain point de passage de cette couleur, à une distance de 1 à 6.
+
+Partie 1 : additionner les distances parcourues pour la séquence donnée, en
+gardant séparées la position absolue du robot et les pas de chaque lettre.
+
+Partie 2 : réorganiser les lettres pour minimiser la distance totale. Le
+tri par priorité rvbgyo regroupe les couleurs dans l'ordre qui coûte le
+moins cher, puis on rejoue la Partie 1 sur la séquence réorganisée.
 
 Utilisation :
     python day02/solution.py
-
-Déroulement prévu par ce template :
-    1. Lire le petit exemple (example.txt) et tester la solution dessus.
-       La bonne réponse de l'exemple est connue : elle est dans l'énoncé.
-    2. Seulement si l'exemple passe, lire le vrai input (input.txt).
-       Sa réponse est inconnue : c'est elle qu'on soumet sur le site.
-
-Organisation du code :
-    - read_input() : lit un fichier texte, rien d'autre.
-    - parse()      : transforme le texte brut en données utilisables.
-    - part1()      : résout la partie 1 à partir des données parsées.
-    - part2()      : résout la partie 2 à partir des mêmes données.
-    - rearrange()  : réorganise les données pour faciliter le traitement.
-    - main()       : orchestre le tout (exemple d'abord, input ensuite).
 """
 from pathlib import Path
 

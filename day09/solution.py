@@ -1,22 +1,19 @@
-"""Advent of Code 2026 - Jour 09.
+"""Advent of Code 2026 - Jour 9 : Salon paisible.
 
-Template de départ pour chaque jour.
+La grille contient des obstructions (#), des pistes connues (|, -, F, 7, L, J)
+et des traces endommagées (.) dont il faut déduire la forme. Chaque piste
+connecte exactement deux directions.
+
+Partie 1 : déduire toutes les formes forcées par les voisins (directions
+obligatoires et interdites), puis additionner le coût d'impression des pistes
+connues et déduites, pondéré par leur position.
+
+Partie 2 : toutes les traces doivent être déduites et former une seule boucle
+fermée géante. Résolution par essayer/propager/reculer : supposer une forme,
+propager les déductions, élaguer dès qu'une petite boucle se referme.
 
 Utilisation :
-    python dayXX/solution.py
-
-Déroulement prévu par ce template :
-    1. Lire le petit exemple (example.txt) et tester la solution dessus.
-       La bonne réponse de l'exemple est connue : elle est dans l'énoncé.
-    2. Seulement si l'exemple passe, lire le vrai input (input.txt).
-       Sa réponse est inconnue : c'est elle qu'on soumet sur le site.
-
-Organisation du code :
-    - read_input() : lit un fichier texte, rien d'autre.
-    - parse()      : transforme le texte brut en données utilisables.
-    - part1()      : résout la partie 1 à partir des données parsées.
-    - part2()      : résout la partie 2 à partir des mêmes données.
-    - main()       : orchestre le tout (exemple d'abord, input ensuite).
+    python day09/solution.py
 """
 
 from pathlib import Path

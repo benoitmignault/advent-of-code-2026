@@ -1,22 +1,17 @@
-"""Advent of Code 2026 - Jour 3.
+"""Advent of Code 2026 - Jour 3 : Forêt brumeuse.
 
-Solution for Day 3.
+La grille contient des arbres. On cherche les carrés dont les quatre coins
+tombent exactement sur des arbres.
+
+Partie 1 : compter les carrés alignés sur la grille, côtés horizontaux et
+verticaux.
+
+Partie 2 : les carrés tournés comptent aussi. Le côté (dr, dc) tourné de
+90 degrés devient (dc, -dr) ; chaque carré n'est compté qu'une fois, quand
+son coin de départ est le plus haut des quatre.
 
 Utilisation :
     python day03/solution.py
-
-Déroulement prévu par ce template :
-    1. Lire le petit exemple (example.txt) et tester la solution dessus.
-       La bonne réponse de l'exemple est connue : elle est dans l'énoncé.
-    2. Seulement si l'exemple passe, lire le vrai input (input.txt).
-       Sa réponse est inconnue : c'est elle qu'on soumet sur le site.
-
-Organisation du code :
-    - read_input() : lit un fichier texte, rien d'autre.
-    - parse()      : transforme le texte brut en données utilisables.
-    - part1()      : résout la partie 1 à partir des données parsées.
-    - part2()      : résout la partie 2 à partir des mêmes données.
-    - main()       : orchestre le tout (exemple d'abord, input ensuite).
 """
 from pathlib import Path
 

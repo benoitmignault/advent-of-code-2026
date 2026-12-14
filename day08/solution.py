@@ -1,22 +1,20 @@
-"""Advent of Code 2026 - Jour XX.
+"""Advent of Code 2026 - Jour 8 : Mot de passe.
 
-Template de départ pour chaque jour.
+Une chaîne de départ (seed) grandit par étapes : à l'étape n, on prend les n
+lettres qui commencent à la position n, on les renverse et on les ajoute à la
+fin. Le mot de passe est un extrait de la chaîne finale, à une position et
+d'une longueur données.
+
+Partie 1 : construire la chaîne par concaténation jusqu'à couvrir le mot de
+passe, puis l'extraire par slicing.
+
+Partie 2 : la position de départ augmente de 100000000000000, la chaîne
+complète est impossible à construire. On remonte chaque lettre du mot de
+passe vers l'arrière, d'étape en étape, jusqu'à la seed, avec isqrt pour
+sauter directement à la bonne étape.
 
 Utilisation :
-    python dayXX/solution.py
-
-Déroulement prévu par ce template :
-    1. Lire le petit exemple (example.txt) et tester la solution dessus.
-       La bonne réponse de l'exemple est connue : elle est dans l'énoncé.
-    2. Seulement si l'exemple passe, lire le vrai input (input.txt).
-       Sa réponse est inconnue : c'est elle qu'on soumet sur le site.
-
-Organisation du code :
-    - read_input() : lit un fichier texte, rien d'autre.
-    - parse()      : transforme le texte brut en données utilisables.
-    - part1()      : résout la partie 1 à partir des données parsées.
-    - part2()      : résout la partie 2 à partir des mêmes données.
-    - main()       : orchestre le tout (exemple d'abord, input ensuite).
+    python day08/solution.py
 """
 from math import isqrt
 from pathlib import Path
