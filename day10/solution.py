@@ -233,7 +233,25 @@ def part1(regions: list[list[str]]) -> int:
     return produit
 
 
-def part2(regions: list[list[str]]) -> int:    
+def part2(regions: list[list[str]]) -> int:
+    """Calcule le produit des minima en mode diffusion de chaque région.
+
+    Pour chaque région, minimum_broadcast() trouve le plus petit nombre
+    d'instructions diffusées pour placer tous les robots dans des abris en même
+    temps. La réponse est le produit de ces minima entre les régions.
+
+    **Paramètres**
+    regions (list[list[str]]): Les régions à traiter, chacune étant une liste de
+    lignes de caractères.
+
+    **Retour**
+    int: Le produit, entre les régions, du nombre minimal d'instructions en mode
+    diffusion de chaque région.
+
+    **Exemple**
+    Sur l'exemple de l'énoncé, les minima des trois régions sont 21, 16 et 34,
+    et part2 retourne 21 * 16 * 34 = 11424.
+    """
     produit = 1
     for region in regions:
         produit *= minimum_broadcast(region)
