@@ -1,22 +1,19 @@
-"""Advent of Code 2026 - Jour 10.
+"""Advent of Code 2026 - Jour 10 : Étendue glacée.
 
-Template de départ pour chaque jour.
+Chaque région contient des robots (@) qui doivent atteindre des abris (S)
+sans traverser les cristaux (#). Les régions sont séparées par des lignes
+vides dans le fichier d'entrée.
+
+Partie 1 : chaque robot reçoit ses propres instructions. On calcule sa plus
+courte distance vers un abri par DFS récursif (un candidat à la fois, chemin
+fermé derrière soi), on additionne par région, on multiplie entre régions.
+
+Partie 2 : mode diffusion, une instruction déplace tous les robots du groupe
+en même temps, chacun seulement s'il le peut. Recherche A* sur les états du
+groupe, guidée par la plus grande distance individuelle à un abri.
 
 Utilisation :
-    python dayXX/solution.py
-
-Déroulement prévu par ce template :
-    1. Lire le petit exemple (example.txt) et tester la solution dessus.
-       La bonne réponse de l'exemple est connue : elle est dans l'énoncé.
-    2. Seulement si l'exemple passe, lire le vrai input (input.txt).
-       Sa réponse est inconnue : c'est elle qu'on soumet sur le site.
-
-Organisation du code :
-    - read_input() : lit un fichier texte, rien d'autre.
-    - parse()      : transforme le texte brut en données utilisables.
-    - part1()      : résout la partie 1 à partir des données parsées.
-    - part2()      : résout la partie 2 à partir des mêmes données.
-    - main()       : orchestre le tout (exemple d'abord, input ensuite).
+    python day10/solution.py
 """
 
 from pathlib import Path
