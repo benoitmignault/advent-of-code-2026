@@ -308,7 +308,22 @@ def distances_abri(region: list[str]) -> dict[tuple[int, int], int]:
 
 
 
-def estimation(etat, distances):
+def estimation(etat: tuple[tuple[int, int], ...],
+               distances: dict[tuple[int, int], int]) -> int:
+    """Estime le nombre minimal d'instructions restantes pour un état.
+
+    C'est la plus grande distance d'un robot à son abri : même dans le meilleur
+    des cas, il faudra au moins ce nombre d'instructions. Cette estimation ne
+    surestime jamais le vrai restant, ce qui garantit que l'A* trouve le minimum.
+
+    **Paramètres**
+    etat (tuple[tuple[int, int], ...]): Les positions actuelles des robots.
+    distances (dict[tuple[int, int], int]): La distance de chaque case à l'abri
+    le plus proche, calculée par distances_abri().
+
+    **Retour**
+    int: Le nombre minimal d'instructions encore nécessaires, en estimation.
+    """
     return max(distances[position] for position in etat)
 
 
