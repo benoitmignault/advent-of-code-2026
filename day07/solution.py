@@ -1,24 +1,21 @@
-"""Advent of Code 2026 - Jour XX.
+"""Advent of Code 2026 - Jour 7 : Coulées de lave.
 
-Template de départ pour chaque jour.
+Des lieux sont définis par des instructions : position directe ("X is at
+123,456"), position relative à un autre lieu ("Y is -2,+8 from X") ou point
+milieu de deux lieux ("Z is between X and Y"). Certaines instructions sont
+des leurres qui ne se résolvent jamais.
+
+Partie 1 : propager les positions connues dans les instructions en attente,
+passe après passe, jusqu'à résoudre la position de SHOVEL. La boucle
+s'arrête sur l'objectif atteint, pas sur l'épuisement des instructions.
+
+Partie 2 : volontairement non résolue. La position de X exige de résoudre
+le système d'équations simultanément, au-delà de la propagation. Fermé avec
+la Partie 1 seulement, par décision assumée.
 
 Utilisation :
-    python dayXX/solution.py
-
-Déroulement prévu par ce template :
-    1. Lire le petit exemple (example.txt) et tester la solution dessus.
-       La bonne réponse de l'exemple est connue : elle est dans l'énoncé.
-    2. Seulement si l'exemple passe, lire le vrai input (input.txt).
-       Sa réponse est inconnue : c'est elle qu'on soumet sur le site.
-
-Organisation du code :
-    - read_input() : lit un fichier texte, rien d'autre.
-    - parse()      : transforme le texte brut en données utilisables.
-    - part1()      : résout la partie 1 à partir des données parsées.
-    - part2()      : résout la partie 2 à partir des mêmes données.
-    - main()       : orchestre le tout (exemple d'abord, input ensuite).
+    python day07/solution.py
 """
-
 from pathlib import Path
 
 # Dossier où se trouve CE fichier solution.py (ex. : day01/).
