@@ -134,8 +134,6 @@ def part1(instructions: list[list]) -> int:
             # Mais on doit trouver où se cache acc entre nb1 et nb2, 
             # mais opération est toujours entre les deux, donc on peut faire un test simple
             acc = appliquer_operation(acc, nb1, operation, nb2)
-        
-        print(f"Accumulateur apres les instructions: {acc}")
     
     return acc
 
