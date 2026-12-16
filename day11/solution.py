@@ -66,13 +66,13 @@ def parse(data: str) -> list[list]:
     # On va stocker toutes les instructions dans une liste, chaque instruction étant elle-même une liste de chaînes de caractères.
     instructions = []
     for line in data.splitlines():
-        # Création du tuple de la liste d'instructions
+        # On va stocker chaque instruction dans une liste temporaire
         instruction = []
         parts = line.split("=")
         # Si nous avons une condition "if" dans la partie droite de l'instruction, on la sépare
-        if "if" in parts[1]:
+        if " if " in parts[1]:
             # On sépare en deux parties : la partie avant "if" et la partie après "if"
-            sous_parts = parts[1].split("if")
+            sous_parts = parts[1].split(" if ")
             ops_accumulateur = sous_parts[0].strip(" ")
             # Boucle d'opération : acc reste, conversion des nombres
             for op in ops_accumulateur.split(" "):
