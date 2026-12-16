@@ -75,29 +75,44 @@ def parse(data: str) -> list[tuple]:
             # On sépare en deux parties : la partie avant "if" et la partie après "if"
             sous_parts = parts[1].split("if")
             ops_accumulateur = sous_parts[0].strip(" ")
-            # On commence par ajouter les opérations à accumuler dans l'instruction
+            # Boucle d'opération : acc reste, conversion des nombres
             for op in ops_accumulateur.split(" "):
-                instruction.append(op)
-                
-            # Ensuite, on rajoutera la condition "if" dans l'instruction
+                if op in ("acc", "+", "-", "<", ">"):
+                    instruction.append(op)
+                else:
+                    instruction.append(int(op))
+
+            # Boucle de condition : acc exclu AVANT l'ajout, un seul append
             condition_if = sous_parts[1].strip(" ")
             for op in condition_if.split(" "):
-                # ON va exclure le terme accumulateur de la condition "if" pour ne garder que la condition elle-même
-                if op != parts[0].strip(" "):
+                if op == parts[0].strip(" "):
+                    continue
+                if op in ("acc", "+", "-", "<", ">"):
                     instruction.append(op)
-        
+                else:
+                    instruction.append(int(op))                    
         else:
             # Il n'y a pas de condition "if", on prend toute la partie droite de l'instruction            
             ops_accumulateur = parts[1].strip(" ")
             for op in ops_accumulateur.split(" "):
-                instruction.append(op)
+                # Si op est un entier, on l'ajoute comme un entier
+                if op in ("acc", "+", "-", "<", ">"):
+                    instruction.append(op)
+                else:
+                    instruction.append(int(op))
+            
+            # Ajouter les valeurs none par deux fois pour la condition "if" qui n'existe pas
+            instruction.append(None) # La comparaison de la condition "if" n'existe pas
+            instruction.append(None) # La valeur de la condition "if" n'existe pas
         
         instructions.append(instruction)
                 
     return instructions
 
 
-def part1(lines: list[str]) -> int:
+
+
+def part1(lines: list[tuple[str, ...]]) -> int:
     """Résout la partie 1 du puzzle.
 
     Paramètres :
