@@ -44,27 +44,26 @@ def read_input(filename: str) -> str:
     return (BASE_DIR / filename).read_text(encoding="utf-8").strip()
 
 
+def parse(data: str) -> list[list]:
+    """Décode les instructions de l'entrepôt en listes à 5 positions.
 
+    Chaque ligne devient une liste [nb1, operation, nb2, signe, nb3] où nb1
+    ou nb2 peut être la chaîne "acc", operation vaut "+" ou "-", et signe
+    vaut "<", ">" ou None quand il n'y a pas de condition. Les nombres sont
+    convertis en int, y compris les négatifs.
 
-def parse(data: str) -> list[tuple]:
-    """Transforme le texte brut en une structure facile à parcourir.
+    **Paramètres**
+    data (str): Le texte brut retourné par read_input().
 
-    C'est ICI qu'on adapte le découpage selon le puzzle du jour :
-    par lignes (défaut), par nombres, par blocs séparés par une
-    ligne vide, en grille de caractères, etc.
+    **Retour**
+    list[list]: La liste des instructions décodées, dans l'ordre du fichier,
+    chaque instruction étant une liste de 5 éléments.
 
-    Paramètres :
-        data (str) : Le texte brut retourné par read_input().
-
-    Retour :
-        list[str] : Une liste contenant une entrée par ligne du texte.
-
-    Exemple :
-        >>> parse("ligne 1\nligne 2")
-        ['ligne 1', 'ligne 2']
+    **Exemple**
+    parse("acc = acc + 48 if acc < 460\\nacc = 1538 - acc") retourne
+    [["acc", "+", 48, "<", 460], [1538, "-", "acc", None, None]].
     """
-    # On va stocker toutes les instructions dans une liste, 
-    # chaque instruction étant elle-même une liste de chaînes de caractères.
+    # On va stocker toutes les instructions dans une liste, chaque instruction étant elle-même une liste de chaînes de caractères.
     instructions = []
     for line in data.splitlines():
         # Création du tuple de la liste d'instructions
