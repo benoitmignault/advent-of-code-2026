@@ -109,8 +109,6 @@ def parse(data: str) -> list[list]:
     return instructions
 
 
-
-
 def part1(lines: list[tuple[str, ...]]) -> int:
     """Résout la partie 1 du puzzle.
 
