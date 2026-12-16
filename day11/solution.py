@@ -160,6 +160,25 @@ def part1(instructions: list[list]) -> int:
 
 
 def appliquer_operation(acc, nb1, operation, nb2):
+    """Applique une opération d'instruction à l'accumulateur.
+
+    Exactement un des deux opérandes vaut la chaîne "acc" et désigne la
+    valeur courante de l'accumulateur ; l'autre est un nombre. L'ordre des
+    opérandes est celui de la ligne d'origine : pour la soustraction,
+    nb1 - acc et acc - nb2 sont deux opérations différentes.
+
+    **Paramètres**
+    acc (int): La valeur courante de l'accumulateur.
+    nb1 (int | str): Le premier opérande, un nombre ou la chaîne "acc".
+    operation (str): L'opération à appliquer, "+" ou "-".
+    nb2 (int | str): Le deuxième opérande, un nombre ou la chaîne "acc".
+
+    **Retour**
+    int: La nouvelle valeur de l'accumulateur après l'opération.
+
+    **Exemple**
+    appliquer_operation(2026, 1538, "-", "acc") retourne -488.
+    """
     if nb1 == "acc":
         if operation == "+":
             acc += nb2
