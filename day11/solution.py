@@ -110,7 +110,22 @@ def parse(data: str) -> list[list]:
 
 
 def part1(instructions: list[list]) -> int:
-    
+    """Exécute les instructions et retourne la valeur finale de l'accumulateur.
+
+    L'accumulateur part à 2026. Pour chaque instruction, la condition est
+    vérifiée si elle est présente : si elle est fausse, l'instruction est
+    sautée. Sinon, l'opération est appliquée à l'accumulateur.
+
+    **Paramètres**
+    instructions (list[list]): Les instructions décodées par parse(), chacune
+    étant une liste [nb1, operation, nb2, signe, nb3].
+
+    **Retour**
+    int: La valeur de l'accumulateur après la dernière instruction.
+
+    **Exemple**
+    Sur les 12 instructions de l'exemple de l'énoncé, retourne 3545.
+    """    
     # On initialise l'accumulateur
     acc = 2026
     for instruction in instructions:
