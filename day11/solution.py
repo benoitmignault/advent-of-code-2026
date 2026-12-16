@@ -61,7 +61,38 @@ def parse(data: str) -> list[str]:
         >>> parse("ligne 1\nligne 2")
         ['ligne 1', 'ligne 2']
     """
-    return data.splitlines()
+    # On va stocker toutes les instructions dans une liste, 
+    # chaque instruction étant elle-même une liste de chaînes de caractères.
+    instructions = []
+    for line in data.splitlines():
+        # Création du tuple de la liste d'instructions
+        instruction = []
+        parts = line.split("=")
+        # Si nous avons une condition "if" dans la partie droite de l'instruction, on la sépare
+        if "if" in parts[1]:
+            # On sépare en deux parties : la partie avant "if" et la partie après "if"
+            sous_parts = parts[1].split("if")
+            ops_accumulateur = sous_parts[0].strip(" ")
+            # On commence par ajouter les opérations à accumuler dans l'instruction
+            for op in ops_accumulateur.split(" "):
+                instruction.append(op)
+                
+            # Ensuite, on rajoutera la condition "if" dans l'instruction
+            condition_if = sous_parts[1].strip(" ")
+            for op in condition_if.split(" "):
+                # ON va exclure le terme accumulateur de la condition "if" pour ne garder que la condition elle-même
+                if op != parts[0].strip(" "):
+                    instruction.append(op)
+        
+        else:
+            # Il n'y a pas de condition "if", on prend toute la partie droite de l'instruction            
+            ops_accumulateur = parts[1].strip(" ")
+            for op in ops_accumulateur.split(" "):
+                instruction.append(op)
+        
+        instructions.append(instruction)
+                
+    return instructions
 
 
 def part1(lines: list[str]) -> int:
