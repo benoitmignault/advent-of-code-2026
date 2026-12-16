@@ -126,8 +126,52 @@ def part1(instructions: list[list]) -> int:
     À faire :
         Remplacer le ``return 0`` par le vrai calcul du jour.
     """
-    # TODO
-    return 0
+    # On initialise l'accumulateur
+    acc = 2026
+    for instruction in instructions:
+        # On récupère les éléments de l'instruction
+        nb1, operation, nb2, signe, nb3 = instruction
+        
+        print(f"Instruction: {instruction}")
+        
+        # On vérifie si la condition "if" est présente et si elle est vraie
+        if signe is not None and nb3 is not None:
+            # On vérifie la condition selon le signe
+            # Si la condition n'est pas respectée, on passe à l'instruction suivante
+            if signe == "<" and not (acc < nb3):
+                print(f"Accumulateur apres les instructions: {acc}")
+                continue
+            elif signe == ">" and not (acc > nb3):
+                print(f"Accumulateur apres les instructions: {acc}")
+                continue
+            # Si nous arrivons ici, c'est que la condition est respectée, 
+            # on effectue l'opération sur l'accumulateur
+            acc = appliquer_operation(acc, nb1, operation, nb2)
+        
+        else:            
+            # Si la condition "if" n'est pas présente, on effectue l'opération sur l'accumulateur
+            # Mais on doit trouver où se cache acc entre nb1 et nb2, 
+            # mais opération est toujours entre les deux, donc on peut faire un test simple
+            acc = appliquer_operation(acc, nb1, operation, nb2)
+        
+        print(f"Accumulateur apres les instructions: {acc}")
+    
+    return acc
+
+
+def appliquer_operation(acc, nb1, operation, nb2):
+    if nb1 == "acc":
+        if operation == "+":
+            acc += nb2
+        elif operation == "-":
+            acc -= nb2
+    elif nb2 == "acc":
+        if operation == "+":
+            acc += nb1
+        elif operation == "-":
+            acc = nb1 - acc  # On soustrait l'accumulateur de nb1 
+            
+    return acc
 
 
 def part2(lines: list[str]) -> int:
