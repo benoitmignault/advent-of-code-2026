@@ -110,39 +110,20 @@ def parse(data: str) -> list[list]:
 
 
 def part1(instructions: list[list]) -> int:
-    """Résout la partie 1 du puzzle.
-
-    Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse().
-                            Ce sont soit les lignes de l'exemple,
-                            soit les lignes du vrai input : la
-                            fonction ne fait aucune différence.
-
-    Retour :
-        int : La réponse de la partie 1.
-              (Changer le type de retour si le puzzle demande
-              autre chose, ex. : une chaîne de caractères.)
-
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
-    """
+    
     # On initialise l'accumulateur
     acc = 2026
     for instruction in instructions:
         # On récupère les éléments de l'instruction
         nb1, operation, nb2, signe, nb3 = instruction
         
-        print(f"Instruction: {instruction}")
-        
         # On vérifie si la condition "if" est présente et si elle est vraie
         if signe is not None and nb3 is not None:
             # On vérifie la condition selon le signe
             # Si la condition n'est pas respectée, on passe à l'instruction suivante
             if signe == "<" and not (acc < nb3):
-                print(f"Accumulateur apres les instructions: {acc}")
                 continue
             elif signe == ">" and not (acc > nb3):
-                print(f"Accumulateur apres les instructions: {acc}")
                 continue
             # Si nous arrivons ici, c'est que la condition est respectée, 
             # on effectue l'opération sur l'accumulateur
