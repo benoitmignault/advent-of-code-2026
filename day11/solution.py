@@ -187,78 +187,78 @@ def appliquer_operation(acc, nb1, operation, nb2):
     return acc
 
 
-def part2(instructions: list[list]) -> int:
-    """Résout la partie 2 du puzzle.
-
-    La partie 2 se débloque seulement après avoir réussi la partie 1
-    sur le site. Elle repart des MÊMES données, mais avec une règle
-    ou une question différente : on réutilise donc souvent une partie
-    du travail de part1(), sans le copier-coller au complet.
-
-    Paramètres :
-        lines (list[str]) : Les données déjà parsées par parse(),
-                            exactement comme pour part1().
-
-    Retour :
-        int : La réponse de la partie 2.
-
-    À faire :
-        Remplacer le ``return 0`` par le vrai calcul du jour.
-    """
-    # On démarre l'ensemble de valeurs possibles de l'accumulateur à 2026
-    ensemble = {2026} # set() pour éviter les doublons, on ne garde que les valeurs uniques
-    # On doit remonter les instructions à l'envers pour l'ensemble des possibilités
+def part2(instructions) -> int: 
+    intervalles = [(2026, 2026)]
+    
     for instruction in reversed(instructions):
-        new_ensemble = set()
         nb1, operation, nb2, signe, nb3 = instruction
-        # On test chacune des valeurs de ensemble pour voir 
-        # si elle passe la condition "if" et appliquer l'opération et 
-        # si pas de condition "if" on applique l'opération directement
-        for after_acc in ensemble:
-            if signe is not None and nb3 is not None:
-                # Quand c'est faux, on ne fait rien, on garde la valeur de l'accumulateur
-                # Chemin sauté : condition fausse, la valeur ne change pas
-                if signe == "<" and not (after_acc < nb3):
-                    new_ensemble.add(after_acc)
-                    
-                elif signe == ">" and not (after_acc > nb3):
-                    new_ensemble.add(after_acc)
-                    
-                # Chemin exécuté : on inverse, puis on vérifie la condition
-                # sur la valeur AVANT, parce qu'elle a été évaluée avant
-                # l'opération dans le sens normal du programme
-                before_acc = inverser_operation(after_acc, nb1, operation, nb2)
-                if signe == "<" and before_acc < nb3:
-                    new_ensemble.add(before_acc)
-                elif signe == ">" and before_acc > nb3:
-                    new_ensemble.add(before_acc)                
-                
-            else:
-                before_acc = inverser_operation(after_acc, nb1, operation, nb2)
-                new_ensemble.add(before_acc)
-                
-        # On met à jour l'ensemble avec les nouvelles valeurs possibles
-        ensemble = new_ensemble
-
-    return len(ensemble)  # On retourne le nombre de valeurs uniques possibles pour l'accumulateur
+        avant = []
+        
+        # Chemin sauté : condition fausse, les valeurs ne changent pas
+        if signe == "<":
+            avant += couper(intervalles, nb3, float("inf"))
+        elif signe == ">":
+            avant += couper(intervalles, float("-inf"), nb3)
+        
+        # Chemin exécuté : on inverse les blocs, puis on coupe
+        # selon la condition sur la valeur avant
+        inverses = inverser_intervalles(intervalles, nb1, operation, nb2)
+        if signe == "<":
+            inverses = couper(inverses, float("-inf"), nb3 - 1)
+        elif signe == ">":
+            inverses = couper(inverses, nb3 + 1, float("inf"))
+        avant += inverses
+        intervalles = fusionner(avant)
+        
+        # On fait la somme des longueurs des intervalles pour savoir combien de valeurs d'accumulateur sont possibles
+    return sum(fin - debut + 1 for debut, fin in intervalles)
 
 
-def inverser_operation(apres_acc, nb1, operation, nb2):
-    # retourne avant_acc
-    avant_acc = 0
-    if nb1 == "acc":
-        if operation == "+":
-            avant_acc = apres_acc - nb2
-        elif operation == "-":
-            avant_acc = apres_acc + nb2
-    elif nb2 == "acc":
-        if operation == "+":
-            # On inverse le signe de l'opération vue qu'on déplace nb1 pour isoler acc 
-            avant_acc = apres_acc - nb1
-        elif operation == "-":
-            avant_acc = nb1 - apres_acc  # On soustrait l'accumulateur de nb1 
-                
-    return avant_acc
+def fusionner(intervalles):
+    # On trie les blocs par leur début, du plus petit au plus grand
+    # les blocs sont rangés par début croissant. Sans ça, impossible de savoir lesquels se touchent.
+    intervalles = sorted(intervalles)
+    fusionnes = []
+    # déballage, comme tes instructions — chaque bloc donne son début et sa fin.
+    for debut, fin in intervalles:
+        # Si le dernier bloc collé touche ou recouvre celui-ci,
+        # le bloc actuel commence-t-il avant la fin du dernier, ou juste après ?
+        if fusionnes and debut <= fusionnes[-1][1] + 1: # Le + 1 couvre le cas « collés sans trou » : (415, 416) et (417, 420)            
+            dernier_debut, dernier_fin = fusionnes[-1]
+            #  le dernier bloc de la liste résultat, celui qu’on est en train de construire
+            fusionnes[-1] = (dernier_debut, max(dernier_fin, fin))
+        else:
+            fusionnes.append((debut, fin))
+            
+    return fusionnes
+
+
+def couper(intervalles, borne_basse, borne_haute):
+    # Garde seulement la partie des blocs entre borne_basse et borne_haute
+    resultat = []
+    for debut, fin in intervalles:
+        nouveau_debut = max(debut, borne_basse)
+        nouvelle_fin = min(fin, borne_haute)
+        if nouveau_debut <= nouvelle_fin:
+            resultat.append((nouveau_debut, nouvelle_fin))
+            
+    return resultat
+
+
+def inverser_intervalles(intervalles, nb1, operation, nb2):
+    resultat = []
+    for debut, fin in intervalles:
+        if nb1 == "acc" and operation == "+":
+            resultat.append((debut - nb2, fin - nb2))
+        elif nb1 == "acc" and operation == "-":
+            resultat.append((debut + nb2, fin + nb2))
+        elif nb2 == "acc" and operation == "+":
+            resultat.append((debut - nb1, fin - nb1))
+        elif nb2 == "acc" and operation == "-":
+            resultat.append((nb1 - fin, nb1 - debut))
+            
+    return resultat
+
 
 def main():
     """Point d'entrée du script : lance l'exemple, puis le vrai input.
