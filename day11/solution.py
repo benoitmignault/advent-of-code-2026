@@ -187,19 +187,46 @@ def appliquer_operation(acc, nb1, operation, nb2):
     return acc
 
 
-def part2(instructions) -> int: 
+def part2(instructions) -> int:
+    """Compte les valeurs de départ qui produisent le numéro 2026.
+
+    Le logiciel prend en fait un ID d'emplacement en entrée et
+    retourne un numéro d'article. On remonte donc le programme à
+    l'envers, de la dernière instruction à la première, en partant
+    de l'ensemble des valeurs possibles après la fin : {2026}.
+
+    Les valeurs possibles sont représentées par des intervalles
+    (debut, fin) plutôt que valeur par valeur, parce que leur nombre
+    explose sur le vrai programme. À chaque instruction remontée,
+    deux chemins sont essayés : le chemin sauté, où la condition
+    était fausse et la valeur n'a pas changé, et le chemin exécuté,
+    où l'opération est inversée puis coupée selon la condition sur
+    la valeur avant. Les intervalles sont fusionnés à chaque étape
+    pour qu'aucune valeur ne soit comptée deux fois.
+
+    Paramètres :
+        instructions : liste d'instructions décodées par parse(),
+            chacune de la forme [nb1, operation, nb2, signe, nb3].
+
+    Retour :
+        Nombre de valeurs de départ de l'accumulateur qui donnent
+        2026 après l'exécution complète du programme.
+
+    Exemple :
+        Sur le programme d'exemple de l'énoncé, retourne 40.
+    """
     intervalles = [(2026, 2026)]
-    
+
     for instruction in reversed(instructions):
         nb1, operation, nb2, signe, nb3 = instruction
         avant = []
-        
+
         # Chemin sauté : condition fausse, les valeurs ne changent pas
         if signe == "<":
             avant += couper(intervalles, nb3, float("inf"))
         elif signe == ">":
             avant += couper(intervalles, float("-inf"), nb3)
-        
+
         # Chemin exécuté : on inverse les blocs, puis on coupe
         # selon la condition sur la valeur avant
         inverses = inverser_intervalles(intervalles, nb1, operation, nb2)
