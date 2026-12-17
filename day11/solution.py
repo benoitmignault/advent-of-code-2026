@@ -215,6 +215,32 @@ def part2(instructions) -> int:
 
 
 def fusionner(intervalles):
+    """Colle les intervalles qui se touchent ou se chevauchent.
+
+    Les intervalles sont d'abord triés par début croissant, puis
+    parcourus un par un : si le bloc actuel commence avant la fin
+    du dernier bloc construit, ou juste après sans trou, les deux
+    sont collés en un seul bloc agrandi. Sinon, le bloc actuel est
+    séparé et ajouté tel quel.
+
+    C'est l'équivalent, pour les intervalles, du rôle du set dans la
+    première version de la Partie 2 : garantir qu'aucune valeur n'est
+    comptée deux fois, pour que la somme des longueurs des blocs
+    donne le nombre exact de valeurs possibles.
+
+    Paramètres :
+        intervalles : liste de tuples (debut, fin), bornes incluses,
+            dans n'importe quel ordre.
+
+    Retour :
+        Liste d'intervalles triés, disjoints et sans trou entre
+        voisins immédiats : deux blocs voisins sont toujours séparés
+        par au moins une valeur absente.
+
+    Exemple :
+        fusionner([(415, 420), (418, 424), (430, 430)])
+        retourne [(415, 424), (430, 430)].
+    """
     # On trie les blocs par leur début, du plus petit au plus grand
     # les blocs sont rangés par début croissant. Sans ça, impossible de savoir lesquels se touchent.
     intervalles = sorted(intervalles)
