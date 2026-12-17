@@ -44,24 +44,23 @@ def read_input(filename: str) -> str:
     return (BASE_DIR / filename).read_text(encoding="utf-8").strip()
 
 
-def parse(data: str) -> list[str]:
-    """Transforme le texte brut en une structure facile à parcourir.
-
-    C'est ICI qu'on adapte le découpage selon le puzzle du jour :
-    par lignes (défaut), par nombres, par blocs séparés par une
-    ligne vide, en grille de caractères, etc.
-
-    Paramètres :
-        data (str) : Le texte brut retourné par read_input().
-
-    Retour :
-        list[str] : Une liste contenant une entrée par ligne du texte.
-
-    Exemple :
-        >>> parse("ligne 1\nligne 2")
-        ['ligne 1', 'ligne 2']
-    """
-    return data.splitlines()
+def parse(data: str) -> dict[str, tuple[list[str], list[str]]]:
+    pieces = {}
+    # On enlève les lignes vides : il ne reste que les en-têtes et les dessins
+    lignes = [ligne for ligne in data.splitlines() if ligne.strip() != ""]
+    i = 0
+    while i < len(lignes):
+        # En-tête de la forme Room "T": — le nom est entre les guillemets
+        nom = lignes[i].split('"')[1]
+        # Les 5 lignes suivantes : le dessin récursif (noms de pièces)
+        recursif = lignes[i + 1:i + 6]
+        # Les 5 lignes d'après : le dessin ordinaire (murs et planchers)
+        ordinaire = lignes[i + 6:i + 11]
+        pieces[nom] = (recursif, ordinaire)
+        # On saute à la pièce suivante : 1 en-tête + 5 + 5 lignes
+        i += 11
+        
+    return pieces
 
 
 def part1(lines: list[str]) -> int:
