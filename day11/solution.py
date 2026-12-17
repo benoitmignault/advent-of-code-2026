@@ -187,7 +187,7 @@ def appliquer_operation(acc, nb1, operation, nb2):
     return acc
 
 
-def part2(lines: list[str]) -> int:
+def part2(instructions: list[list]) -> int:
     """Résout la partie 2 du puzzle.
 
     La partie 2 se débloque seulement après avoir réussi la partie 1
