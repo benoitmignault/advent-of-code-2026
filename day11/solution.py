@@ -234,11 +234,38 @@ def fusionner(intervalles):
 
 
 def couper(intervalles, borne_basse, borne_haute):
-    # Garde seulement la partie des blocs entre borne_basse et borne_haute
+    """Garde seulement la partie des intervalles entre deux bornes.
+
+    Chaque intervalle (debut, fin) est resserré entre borne_basse et
+    borne_haute : le début monte à borne_basse s'il est plus bas, la
+    fin descend à borne_haute si elle est plus haute. Un intervalle
+    complètement en dehors des bornes devient vide et disparaît.
+
+    Pendant la remontée de la Partie 2, cette fonction sépare les
+    valeurs selon la condition de l'instruction : le chemin sauté
+    garde les valeurs où la condition est fausse, le chemin exécuté
+    garde celles où elle était vraie avant l'opération.
+
+    Paramètres :
+        intervalles : liste de tuples (debut, fin), bornes incluses.
+        borne_basse : plus petite valeur gardée, ou float("-inf")
+            pour ne rien couper en bas.
+        borne_haute : plus grande valeur gardée, ou float("inf")
+            pour ne rien couper en haut.
+
+    Retour :
+        Liste d'intervalles resserrés entre les deux bornes.
+        Peut être vide si aucun intervalle ne survit.
+
+    Exemple :
+        couper([(415, 424)], 420, float("inf"))
+        retourne [(420, 424)].
+    """
     resultat = []
     for debut, fin in intervalles:
         nouveau_debut = max(debut, borne_basse)
         nouvelle_fin = min(fin, borne_haute)
+        
         if nouveau_debut <= nouvelle_fin:
             resultat.append((nouveau_debut, nouvelle_fin))
             
