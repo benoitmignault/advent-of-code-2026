@@ -52,13 +52,17 @@ def parse(data: str) -> dict[str, tuple[list[str], list[str]]]:
     while i < len(lignes):
         # En-tête de la forme Room "T": — le nom est entre les guillemets
         nom = lignes[i].split('"')[1]
-        # Les 5 lignes suivantes : le dessin récursif (noms de pièces)
-        recursif = lignes[i + 1:i + 6]
-        # Les 5 lignes d'après : le dessin ordinaire (murs et planchers)
-        ordinaire = lignes[i + 6:i + 11]
+        
+        # La taille se lit sur la première ligne du dessin récursif :
+        # 5 dans l'exemple, 19 dans le vrai input
+        taille = len(lignes[i + 1])
+        
+        recursif = lignes[i + 1:i + 1 + taille]
+        ordinaire = lignes[i + 1 + taille:i + 1 + 2 * taille]
+        
         pieces[nom] = (recursif, ordinaire)
-        # On saute à la pièce suivante : 1 en-tête + 5 + 5 lignes
-        i += 11
+        # On saute à la pièce suivante : 1 en-tête + 2 dessins
+        i += 1 + 2 * taille
         
     return pieces
 
