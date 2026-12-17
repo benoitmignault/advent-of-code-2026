@@ -205,9 +205,60 @@ def part2(lines: list[str]) -> int:
     À faire :
         Remplacer le ``return 0`` par le vrai calcul du jour.
     """
-    # TODO
-    return 0
+    # On démarre l'ensemble de valeurs possibles de l'accumulateur à 2026
+    ensemble = {2026} # set() pour éviter les doublons, on ne garde que les valeurs uniques
+    # On doit remonter les instructions à l'envers pour l'ensemble des possibilités
+    for instruction in reversed(instructions):
+        new_ensemble = set()
+        nb1, operation, nb2, signe, nb3 = instruction
+        # On test chacune des valeurs de ensemble pour voir 
+        # si elle passe la condition "if" et appliquer l'opération et 
+        # si pas de condition "if" on applique l'opération directement
+        for after_acc in ensemble:
+            if signe is not None and nb3 is not None:
+                # Quand c'est faux, on ne fait rien, on garde la valeur de l'accumulateur
+                # Chemin sauté : condition fausse, la valeur ne change pas
+                if signe == "<" and not (after_acc < nb3):
+                    new_ensemble.add(after_acc)
+                    
+                elif signe == ">" and not (after_acc > nb3):
+                    new_ensemble.add(after_acc)
+                    
+                # Chemin exécuté : on inverse, puis on vérifie la condition
+                # sur la valeur AVANT, parce qu'elle a été évaluée avant
+                # l'opération dans le sens normal du programme
+                before_acc = inverser_operation(after_acc, nb1, operation, nb2)
+                if signe == "<" and before_acc < nb3:
+                    new_ensemble.add(before_acc)
+                elif signe == ">" and before_acc > nb3:
+                    new_ensemble.add(before_acc)                
+                
+            else:
+                before_acc = inverser_operation(after_acc, nb1, operation, nb2)
+                new_ensemble.add(before_acc)
+                
+        # On met à jour l'ensemble avec les nouvelles valeurs possibles
+        ensemble = new_ensemble
 
+    return len(ensemble)  # On retourne le nombre de valeurs uniques possibles pour l'accumulateur
+
+
+def inverser_operation(apres_acc, nb1, operation, nb2):
+    # retourne avant_acc
+    avant_acc = 0
+    if nb1 == "acc":
+        if operation == "+":
+            avant_acc = apres_acc - nb2
+        elif operation == "-":
+            avant_acc = apres_acc + nb2
+    elif nb2 == "acc":
+        if operation == "+":
+            # On inverse le signe de l'opération vue qu'on déplace nb1 pour isoler acc 
+            avant_acc = apres_acc - nb1
+        elif operation == "-":
+            avant_acc = nb1 - apres_acc  # On soustrait l'accumulateur de nb1 
+                
+    return avant_acc
 
 def main():
     """Point d'entrée du script : lance l'exemple, puis le vrai input.
