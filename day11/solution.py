@@ -246,6 +246,33 @@ def couper(intervalles, borne_basse, borne_haute):
 
 
 def inverser_intervalles(intervalles, nb1, operation, nb2):
+    """Inverse une opération sur des intervalles de valeurs possibles.
+
+    Pendant la remontée de la Partie 2, chaque intervalle (debut, fin)
+    représente un bloc de valeurs que l'accumulateur peut avoir APRÈS
+    l'instruction. Cette fonction calcule les blocs de valeurs qu'il
+    pouvait avoir AVANT, en inversant l'opération sur les deux bornes.
+
+    Les quatre cas correspondent aux deux formes d'instruction et aux
+    deux opérations possibles. Le cas nb1 - acc échange les bornes,
+    parce que soustraire renverse l'ordre : la plus grande valeur après
+    donne la plus petite valeur avant.
+
+    Paramètres :
+        intervalles : liste de tuples (debut, fin), bornes incluses.
+        nb1 : premier opérande de l'instruction, "acc" ou un nombre.
+        operation : "+" ou "-".
+        nb2 : deuxième opérande de l'instruction, "acc" ou un nombre.
+
+    Retour :
+        Liste d'intervalles (debut, fin) des valeurs possibles avant
+        l'instruction. Les intervalles ne sont pas fusionnés ici ;
+        c'est le rôle de fusionner().
+
+    Exemple :
+        inverser_intervalles([(2026, 2026)], "acc", "+", -359)
+        retourne [(2385, 2385)].
+    """
     resultat = []
     for debut, fin in intervalles:
         if nb1 == "acc" and operation == "+":
