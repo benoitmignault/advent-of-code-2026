@@ -236,8 +236,9 @@ def part2(instructions) -> int:
             inverses = couper(inverses, nb3 + 1, float("inf"))
         avant += inverses
         intervalles = fusionner(avant)
-        
-        # On fait la somme des longueurs des intervalles pour savoir combien de valeurs d'accumulateur sont possibles
+
+    # On fait la somme des longueurs des intervalles pour savoir
+    # combien de valeurs d'accumulateur sont possibles
     return sum(fin - debut + 1 for debut, fin in intervalles)
 
 
