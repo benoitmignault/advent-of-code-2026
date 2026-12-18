@@ -345,13 +345,14 @@ def main():
     has_input = False
     position_data = {}
     pending_data = {}
+    instructions = []
 
     if (BASE_DIR / "input.txt").exists():
         position_data, pending_data = parse(read_input("input.txt"))
+        instructions = parse_instructions(read_input("input.txt"))
         has_input = True
     else:
         has_input = False
-        print("Input : fichier input.txt absent, étapes 2 et 4 indisponibles")
 
     # --- Étape 1 (active) : l'exemple, partie 1 ---
     print(positions_ex, pending_ex)
