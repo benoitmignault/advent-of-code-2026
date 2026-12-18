@@ -17,6 +17,7 @@ Utilisation :
     python day07/solution.py
 """
 from pathlib import Path
+from fractions import Fraction
 
 # Dossier où se trouve CE fichier solution.py (ex. : day01/).
 # On s'en sert pour ouvrir example.txt / input.txt qui sont à côté,
