@@ -59,11 +59,11 @@ If AI helped me understand a concept on a given day, I'll say so in that day's n
 
 ## Goals
 
-- [ ] Solve all 12 days, Part 1 and Part 2 — 24 stars ⭐
-- [ ] Start each puzzle at midnight, like a real advent calendar
-- [ ] Get more comfortable with Python: `collections`, sets, dicts, recursion, BFS/DFS, grids, parsing
-- [ ] Keep every solution readable, with the least magic possible — named variables over clever one-liners
-- [ ] Write a short recap of what I learned after December 12
+- [x] Solve all 12 days, Part 1 and Part 2 — 24 stars ⭐
+- [x] Start each puzzle at midnight, like a real advent calendar
+- [x] Get more comfortable with Python: `collections`, sets, dicts, recursion, BFS/DFS, grids, parsing
+- [x] Keep every solution readable, with the least magic possible — named variables over clever one-liners
+- [x] Write a short recap of what I learned after December 12
 
 ## Repository structure
 
@@ -96,20 +96,26 @@ Each `solution.py` runs Part 1 and Part 2 against the example first, then agains
 
 ## Progress
 
+**Finished December 17, 2026 — 24/24 stars.** Day 12's final star required
+going back to finish Day 7 Part 2 first.
+
 | Day | Part 1 | Part 2 | What I learned |
 |-----|:------:|:------:|----------------|
-|  1  |        |        |                |
-|  2  |        |        |                |
-|  3  |        |        |                |
-|  4  |        |        |                |
-|  5  |        |        |                |
-|  6  |        |        |                |
-|  7  |        |        |                |
-|  8  |        |        |                |
-|  9  |        |        |                |
-| 10  |        |        |                |
-| 11  |        |        |                |
-| 12  |        |        |                |
+|  1  |   ⭐   |   ⭐   | Guard legitimate absences, let abnormal ones fail fast |
+|  2  |   ⭐   |   ⭐   | Mutation vs rebinding, `remove(value)` vs `pop(index)`, `.copy()` |
+|  3  |   ⭐   |   ⭐   | Grid geometry, rotating a vector `(dr, dc) -> (dc, -dr)` |
+|  4  |   ⭐   |   ⭐   | Periodicity with `i % k`, remembering the first known letter per slot |
+|  5  |   ⭐   |   ⭐   | Level-by-level exploration with set deduplication — my first BFS |
+|  6  |   ⭐   |   ⭐   | Graph degrees, symmetrizing neighbors, trying all 8 symmetries |
+|  7  |   ⭐   |   ⭐   | Propagation, then simultaneous equations: Gaussian elimination with `Fraction`. A dict keyed by name silently drops repeated definitions — 159 of 802 equations |
+|  8  |   ⭐   |   ⭐   | Tracing backwards instead of building forwards, `isqrt` jumps |
+|  9  |   ⭐   |   ⭐   | Constraint deduction + backtracking; degree 2 everywhere is necessary, not sufficient |
+| 10  |   ⭐   |   ⭐   | Recursive DFS, joint-state BFS (23 GB!), then A* |
+| 11  |   ⭐   |   ⭐   | A mini-assembler run forwards, then backwards with interval arithmetic — 128 trillion starting values |
+| 12  |   ⭐   |   ⭐   | Fractal rooms: never build the map, compute door-to-door costs level by level (BFS, then Dijkstra) |
+
+The full story, day by day, is in each `dayXX/notes.md` — what I tried,
+what blocked me, and what I learned, including where AI mentoring helped.
 
 ## Private leaderboards
 
