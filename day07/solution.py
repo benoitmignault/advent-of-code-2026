@@ -371,8 +371,8 @@ def main():
     # --- Étape 4 : le vrai input, partie 2 ---
     # Impossible pour moi de rouler la partie 2 sur le vrai input, car elle dépend de lieux (Q, PB) qui ne sont jamais déterminés individuellement.
     # La résolution dépasse de trèsssssssss loin mes compétenses et même avec les explications de Muse IA, je doute y arriver.
-    #if has_input:
-        #print("Part 2:", part2(position_data, pending_data))
+    if has_input:
+        print("Part 2:", part2(instructions))
 
 
 # Cette condition signifie : « roule main() seulement si on lance
