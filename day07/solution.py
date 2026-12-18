@@ -101,6 +101,38 @@ def parse(data: str) -> tuple[dict[str, tuple[int, int]], dict[str, tuple]]:
     return positions, pending
 
 
+def parse_instructions(data: str) -> list[tuple]:
+    """Lit toutes les instructions, doublons compris.
+
+    Contrairement à parse(), qui range par nom dans des dictionnaires
+    et écrase les définitions répétées, cette fonction garde chaque
+    ligne : la Partie 2 a besoin du système d'équations complet.
+
+    Paramètres :
+        data (str) : Le texte brut retourné par read_input().
+    Retour :
+        list[tuple] : Une instruction par élément :
+            (nom, "at", x, y), (nom, "from", référence, dx, dy)
+            ou (nom, "between", lieu1, lieu2).
+    """
+    instructions = []
+    for line in data.splitlines():
+        if " is at " in line:
+            parts = line.split(" is at ")
+            coords = parts[1].split(",")
+            instructions.append((parts[0], "at", int(coords[0]), int(coords[1])))
+        elif " is between " in line:
+            parts = line.split(" is between ")
+            rest = parts[1].split(" and ")
+            instructions.append((parts[0], "between", rest[0], rest[1]))
+        elif " is " in line:
+            parts = line.split(" is ")
+            rest = parts[1].split(" from ")
+            offset = rest[0].split(",")
+            instructions.append((parts[0], "from", rest[1], int(offset[0]), int(offset[1])))
+    return instructions
+
+
 def part1(positions: dict[str, tuple[int, int]], pending: dict[str, tuple]) -> str:
     """Résout la partie 1 : trouve les coordonnées de SHOVEL en déléguant à resolve() avec la cible "SHOVEL".
 
