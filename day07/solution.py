@@ -248,8 +248,7 @@ def part2(instructions: list[tuple]) -> str:
             valeurs[nom] = (x, y)
 
     x, y = valeurs["X"]
-    print("X a un pivot :", "X" in pivots)
-    print("nombre de pivots :", len(pivots), "noms :", len(noms))
+    return f"{x},{y}"
     
     return f"{x},{y}"
 
