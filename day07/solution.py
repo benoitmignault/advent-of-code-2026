@@ -153,21 +153,105 @@ def part1(positions: dict[str, tuple[int, int]], pending: dict[str, tuple]) -> s
     return resolve(positions, pending, "SHOVEL")  
 
 
-def part2(positions: dict[str, tuple[int, int]], pending: dict[str, tuple]) -> str:
-    """Résout la partie 2 : trouve les coordonnées de X en déléguant à resolve() avec la cible "X".
+def part2(instructions: list[tuple]) -> str:
+    """Calcule les coordonnées du X à partir des instructions parsées.
 
-    Note : dans l'input réel, X dépend de lieux (Q, PB) qui ne sont jamais déterminés individuellement ;
-    les atteindre demanderait de résoudre toutes les instructions comme un système d'équations.
-    La résolution simple de resolve() ne suffit donc pas ici — partie mise de côté (voir notes.md).
+    Chaque instruction est une équation :
+        positions : A = (123, 456)
+        pending "from" : B - A = (-2, +8)
+        pending "between" : 2C - A - B = (0, 0)
+    La propagation de la Partie 1 ne peut pas atteindre X, parce que
+    les chaînes se mordent la queue. On résout donc le système complet
+    par élimination : chaque équation sert à exprimer une inconnue en
+    fonction des autres, jusqu'à ce qu'il ne reste que des inconnues
+    libres, qu'on fixe à zéro — X est déterminé malgré elles.
 
-    **Paramètres**
-    positions (dict[str, tuple[int, int]]): Les lieux déjà connus, nom → coordonnées (x, y).
-    pending (dict[str, tuple]): Les instructions en attente, nom → tuple d'instruction ("from", ...) ou ("between", ...).
-
-    **Retour**
-    str: Les coordonnées de X au format "x,y", si la résolution l'atteint.
+    **Paramètres** :
+        instructions : la liste des instructions, chaque instruction est un tuple.
+    Retour :
+        les coordonnées du X, sous la forme "x,y"
     """
-    return resolve(positions, pending, "X")
+    # --- Étape 1 : transformer chaque instruction en équation ---
+    equations = []
+    noms = set()
+    for info in instructions:
+        nom = info[0]
+        noms.add(nom)
+        if info[1] == "at":
+            # A = (123, 456)
+            _, _, x, y = info
+            equations.append(({nom: Fraction(1)}, (Fraction(x), Fraction(y))))
+        elif info[1] == "from":
+            # B - A = (-2, +8)
+            _, _, reference, dx, dy = info
+            noms.add(reference)
+            equations.append(({nom: Fraction(1), reference: Fraction(-1)},
+                            (Fraction(dx), Fraction(dy))))
+        else:
+            # 2C - A - B = (0, 0), parce que C = (A + B) / 2
+            _, _, a, b = info
+            noms.add(a)
+            noms.add(b)
+            equations.append(({nom: Fraction(2), a: Fraction(-1), b: Fraction(-1)},
+                            (Fraction(0), Fraction(0))))
+
+    # --- Étape 2 : élimination ---
+    # pivots[nom] = l'équation qui exprime ce nom en fonction des autres,
+    # avec un coefficient de 1 devant le nom
+    pivots = {}
+    for coefficients, membre_droite in equations:
+        coefficients = dict(coefficients)
+        membre_droite = list(membre_droite)
+        # Tant que l'équation contient un nom déjà exprimé,
+        # on remplace ce nom par son expression : c'est la substitution
+        while True:
+            connus = [nom for nom in coefficients if nom in pivots]
+            if not connus:
+                break
+            # On substitue d'abord l'expression la plus courte,
+            # pour garder les équations petites
+            nom = min(connus, key=lambda n: len(pivots[n][0]))
+            facteur = coefficients.pop(nom)
+            coeffs_pivot, droite_pivot = pivots[nom]
+            for autre, coeff in coeffs_pivot.items():
+                if autre == nom:
+                    continue
+                coefficients[autre] = coefficients.get(autre, Fraction(0)) - facteur * coeff
+                if coefficients[autre] == 0:
+                    del coefficients[autre]
+            membre_droite[0] -= facteur * droite_pivot[0]
+            membre_droite[1] -= facteur * droite_pivot[1]
+            
+        # S'il reste des inconnues, cette équation exprime l'une d'elles :
+        # on divise tout pour mettre un coefficient de 1 devant elle
+        if coefficients:
+            nom = min(coefficients)
+            facteur = coefficients[nom]
+            coefficients = {n: c / facteur for n, c in coefficients.items()}
+            membre_droite = (membre_droite[0] / facteur, membre_droite[1] / facteur)
+            pivots[nom] = (coefficients, membre_droite)
+
+    # --- Étape 3 : relecture des valeurs ---
+    # Les noms sans pivot sont libres : on les fixe à zéro.
+    # X est déterminé par le système, donc sa valeur ne dépend pas d'eux.
+    valeurs = {nom: (Fraction(0), Fraction(0)) for nom in noms}
+    
+    # On relit les expressions jusqu'à ce que tout se stabilise :
+    # chaque nom exprimé vaut son membre de droite moins les autres termes
+    for _ in range(len(pivots) + 2):
+        for nom, (coefficients, membre_droite) in pivots.items():
+            x, y = membre_droite
+            for autre, coeff in coefficients.items():
+                if autre != nom:
+                    x -= coeff * valeurs[autre][0]
+                    y -= coeff * valeurs[autre][1]
+            valeurs[nom] = (x, y)
+
+    x, y = valeurs["X"]
+    print("X a un pivot :", "X" in pivots)
+    print("nombre de pivots :", len(pivots), "noms :", len(noms))
+    
+    return f"{x},{y}"
 
 
 def resolve(positions: dict[str, tuple[int, int]], pending: dict[str, tuple], target: str) -> str:
