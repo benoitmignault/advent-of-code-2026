@@ -231,6 +231,32 @@ def part2(instructions: list[tuple]) -> str:
             membre_droite = (membre_droite[0] / facteur, membre_droite[1] / facteur)
             pivots[nom] = (coefficients, membre_droite)
 
+    # --- Validation : X doit être déterminé par le système ---
+    # On déplie l'expression de X en remplaçant chaque nom pivoté par
+    # son expression, jusqu'à ne garder que les variables libres.
+    # S'il reste un coefficient libre non nul, la valeur de X dépend
+    # d'un choix arbitraire : on refuse de retourner une coordonnée.
+    def coefficients_libres(nom, memo):
+        if nom not in pivots:
+            # Variable libre : elle se représente elle-même
+            return {nom: Fraction(1)}
+        if nom in memo:
+            return memo[nom]
+        coefficients, _ = pivots[nom]
+        resultat = {}
+        for autre, coeff in coefficients.items():
+            if autre == nom:
+                continue
+            for libre, c in coefficients_libres(autre, memo).items():
+                resultat[libre] = resultat.get(libre, Fraction(0)) - coeff * c
+                if resultat[libre] == 0:
+                    del resultat[libre]
+        memo[nom] = resultat
+        return resultat
+
+    if coefficients_libres("X", {}):
+        raise ValueError("X n'est pas déterminé de façon unique par les instructions")
+
     # --- Étape 3 : relecture des valeurs ---
     # Les noms sans pivot sont libres : on les fixe à zéro.
     # X est déterminé par le système, donc sa valeur ne dépend pas d'eux.
