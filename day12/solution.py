@@ -47,6 +47,13 @@ def read_input(filename: str) -> str:
 
 
 def parse(data: str) -> dict[str, tuple[list[str], list[str]]]:
+    """Lit le schéma des pièces.
+
+    Paramètres :
+        data : le texte complet du schéma
+    Retour :
+        un dictionnaire nom -> (plan récursif, dessin ordinaire)
+    """
     pieces = {}
     # On enlève les lignes vides : il ne reste que les en-têtes et les dessins
     lignes = [ligne for ligne in data.splitlines() if ligne.strip() != ""]
