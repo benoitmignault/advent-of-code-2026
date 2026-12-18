@@ -9,9 +9,12 @@ Partie 1 : propager les positions connues dans les instructions en attente,
 passe après passe, jusqu'à résoudre la position de SHOVEL. La boucle
 s'arrête sur l'objectif atteint, pas sur l'épuisement des instructions.
 
-Partie 2 : volontairement non résolue. La position de X exige de résoudre
-le système d'équations simultanément, au-delà de la propagation. Fermé avec
-la Partie 1 seulement, par décision assumée.
+Partie 2 : la position de X exige de résoudre les 802 instructions comme un
+système d'équations simultanées, par élimination de Gauss en arithmétique
+exacte (Fraction). Fermée le 7 décembre avec la Partie 1 seulement, puis
+reprise et résolue le 17 décembre après le Jour 12, dont la dernière étoile
+exigeait celle-ci. Attention : les définitions répétées d'un même nom sont
+des équations distinctes, il faut garder toutes les lignes.
 
 Utilisation :
     python day07/solution.py
@@ -392,8 +395,9 @@ def main():
     # print("Example - Part 2:", part2(positions_ex, pending_ex))
 
     # --- Étape 4 : le vrai input, partie 2 ---
-    # Impossible pour moi de rouler la partie 2 sur le vrai input, car elle dépend de lieux (Q, PB) qui ne sont jamais déterminés individuellement.
-    # La résolution dépasse de trèsssssssss loin mes compétenses et même avec les explications de Muse IA, je doute y arriver.
+    # X est déterminé par le système complet des 802 instructions,
+    # résolu par élimination dans part2(). L'exemple n'a pas de X,
+    # donc pas d'étape exemple pour la partie 2.
     if has_input:
         print("Part 2:", part2(instructions))
 
