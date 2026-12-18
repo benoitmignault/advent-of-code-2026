@@ -249,8 +249,6 @@ def part2(instructions: list[tuple]) -> str:
 
     x, y = valeurs["X"]
     return f"{x},{y}"
-    
-    return f"{x},{y}"
 
 
 def resolve(positions: dict[str, tuple[int, int]], pending: dict[str, tuple], target: str) -> str:
